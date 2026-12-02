@@ -2249,9 +2249,6 @@ button:hover::after {
   letter-spacing: 0;
   line-height: 1.46;
 }
-#moz-footer #tb-legal a {
-  text-decoration: underline;
-}
 @media (min-width: 64rem) {
   #moz-footer #tb-legal {
     grid-row: 2;
