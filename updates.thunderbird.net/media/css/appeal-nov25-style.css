@@ -1303,9 +1303,6 @@ a:hover:visited {
   letter-spacing: 0;
   line-height: 1.46;
 }
-#moz-footer #tb-legal a {
-  text-decoration: underline;
-}
 @media (min-width: 64rem) {
   #moz-footer #tb-legal {
     grid-row: 2;
@@ -1452,6 +1449,8 @@ body {
   .page-appeal-nov25 #appeal-body #appeal-heading {
     max-width: var(--appeal-content-width);
   }
+}
+@media (min-width: 48rem) {
 }
 @media (min-width: 80rem) {
   .page-appeal-nov25 #appeal-body #appeal-heading {
