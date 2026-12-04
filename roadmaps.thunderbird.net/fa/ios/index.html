@@ -977,20 +977,20 @@
 </div>
 <h2><i class="ph ph-pulse"></i>در جریان</h2>
 <ul>
-<li><strong>Full Email Writing and Reading Experience</strong>Implement the full reading and writing email experience on mobile. Compose, reading, and writing are in place; the remaining piece is rendering the inbox.</li>
-<li><strong>بررسی تقویم</strong>Exploring calendar support with a platform-agnostic approach alongside Android, while looking for some quick wins on iOS.</li>
+<li><strong>تجربهٔ کامل نوشتن و خواندن رایانامه</strong>پیاده‌سازی تجربهٔ کامل خواندن و نوشتن رایانامه در تلفن همراه. نوشتن و خواندن آماده است و بخش باقی‌مانده نمایش صندوق ورودی است.</li>
+<li><strong>بررسی تقویم</strong>بررسی پشتیبانی از تقویم با رویکردی مستقل از سکو در کنار اندروید، و در همین حال جست‌وجوی دستاوردهای سریع در iOS.</li>
 </ul>
 <h2><i class="ph ph-calendar-blank"></i>برنامه‌ریزی‌شده</h2>
 <ul>
-<li><strong>JMAP Support - Complete Implementation</strong>Support the JMAP protocol as one of the first extra protocols we ship with by default outside of IMAP. Currently we are prioritizing IMAP so the first release covers all email users. Now planned for 2027.</li>
-<li><strong>Database - Phase 2</strong>Split out from the protocol and framework work to provide more fully featured database operations. The first version of the app can ship using an in-memory cache with minimal database functionality.</li>
-<li><strong>Email Encryption Support</strong>Initial support for encrypted messages (OpenPGP and S/MIME with existing libraries). This was previously part of the Full Email Writing and Reading Experience initiative and is now planned for 2027. We are focusing on the core app experience first: encryption needs an app that reliably loads emails for reading and writing, and because every provider implements the mail standards (IMAP/SMTP/MIME) a little differently, we are making sure every case is covered and reliable before building on top of it.</li>
+<li><strong>پشتیبانی از JMAP - پیاده‌سازی کامل</strong>پشتیبانی از پروتکل JMAP به‌عنوان یکی از نخستین پروتکل‌های اضافه‌ای که به‌طور پیش‌گزیده، جدا از IMAP، عرضه می‌کنیم. در حال حاضر IMAP در اولویت است تا نخستین انتشار همهٔ کاربران رایانامه را پوشش دهد. اکنون برای ۲۰۲۷ برنامه‌ریزی شده است.</li>
+<li><strong>پایگاه داده - مرحلهٔ ۲</strong>از کار پروتکل و چارچوب جدا شد تا عملیات کامل‌تری برای پایگاه داده فراهم شود. نخستین نگارش برنامه می‌تواند با یک حافظهٔ نهان درون‌حافظه‌ای و حداقل کارکرد پایگاه داده عرضه شود.</li>
+<li><strong>پشتیبانی از رمزگذاری رایانامه</strong>پشتیبانی اولیه از پیام‌های رمزگذاری‌شده (OpenPGP و S/MIME با کتابخانه‌های موجود). این کار پیش‌تر بخشی از برنامهٔ «تجربهٔ کامل نوشتن و خواندن رایانامه» بود و اکنون برای ۲۰۲۷ برنامه‌ریزی شده است. نخست روی تجربهٔ اصلی برنامه تمرکز می‌کنیم: رمزگذاری به برنامه‌ای نیاز دارد که رایانامه‌ها را برای خواندن و نوشتن به‌طور قابل‌اعتماد بارگذاری کند، و چون هر فراهم‌کننده استانداردهای رایانامه (IMAP/SMTP/MIME) را کمی متفاوت پیاده می‌کند، پیش از ساختن بر روی آن مطمئن می‌شویم که همهٔ حالت‌ها پوشش داده شده و قابل‌اعتماد هستند.</li>
 </ul>
 <h2><i class="ph ph-rocket-launch"></i>عرضه‌شده</h2>
 <ul>
-<li><strong>Architecture</strong>Establish a robust and scalable architecture to begin the Thunderbird for iOS project and create the backend. This architecture will include strategies for code sharing across platforms, taking into account the Android and Desktop clients.<div class="date-badge">ژوئیه ۲۰۲۵</div></li>
-<li><strong>Autoconfiguration</strong>Add DNS MX lookup to autoconfig feature library and move SRV record lookup into autoconfig feature library and delete Autodiscover core library<div class="date-badge">September 2025</div></li>
-<li><strong>Account Creation Flow</strong>Implement a full automated and manual setup, including autodiscovery and OAuth.<div class="date-badge">مارس ۲۰۲۶</div></li>
+<li><strong>معماری</strong>ایجاد معماری محکم و مقیاس‌پذیر برای آغاز پروژهٔ Thunderbird برای iOS و ساختن بخش پشتیبان. این معماری راهبردهایی برای هم‌رسانی کد میان سکوها، با در نظر گرفتن کارخواه‌های اندروید و رومیزی، خواهد داشت.<div class="date-badge">ژوئیه ۲۰۲۵</div></li>
+<li><strong>پیکربندی خودکار</strong>افزودن جست‌وجوی DNS MX به کتابخانهٔ ویژگی پیکربندی خودکار، انتقال جست‌وجوی رکورد SRV به همین کتابخانه و حذف کتابخانهٔ هستهٔ Autodiscover<div class="date-badge">سپتامبر ۲۰۲۵</div></li>
+<li><strong>فرایند ساختن حساب</strong>پیاده‌سازی راه‌اندازی تمام‌خودکار و دستی، از جمله کشف خودکار و OAuth.<div class="date-badge">مارس ۲۰۲۶</div></li>
 <li><strong>iOS Create Protocol &amp; Framework</strong>Implement the IMAP protocol first as it's the most widespread protocol currently in use. We completed the protocol work and basic framework.<div class="date-badge">ژوئن ۲۰۲۶</div></li>
 <li><strong>JMAP Support - Exploration</strong>Initial exploration of the JMAP protocol is complete. The full scaffolding will be done as part of the complete implementation.<div class="date-badge">سپتامبر ۲۰۲۶</div></li>
 </ul>
