@@ -177,9 +177,9 @@
         <dt>Server-side Filtering</dt>
         <dd>Supports ManageSieve (RFC 5804) for uploading and activating server-side Sieve scripts from a compatible client. Rules execute at delivery time, even while your mail clients are offline.</dd>
         <dt>Unlimited calendars</dt>
-        <dd>No plan-level limit on calendar count. Synchronize via CalDAV (RFC 4791) or JMAP for Calendars, whose event model is JSCalendar; the JMAP calendar extension is currently an IETF Internet-Draft.</dd>
+        <dd>No plan-level limit on calendar count. Synchronise via CalDAV (RFC 4791) or JMAP for Calendars, whose event model is JSCalendar; the JMAP calendar extension is currently an IETF Internet-Draft.</dd>
         <dt>Unlimited contacts</dt>
-        <dd>No plan-level limit on contact count. Synchronize via CardDAV (RFC 6352) or JMAP for Contacts (RFC 9610), whose ContactCard objects use the JSContact format (RFC 9553).</dd>
+        <dd>No plan-level limit on contact count. Synchronise via CardDAV (RFC 6352) or JMAP for Contacts (RFC 9610), whose ContactCard objects use the JSContact format (RFC 9553).</dd>
       </dl>
     </details>
 
@@ -187,7 +187,7 @@
       <summary>Addresses & domains</summary>
       <dl>
         <dt>Custom domains</dt>
-        <dd>Bring up to three domains. Setup is guided, but DNS remains customer-managed: activation requires MX plus three hosted-DKIM CNAMEs; the wizard also supplies SPF, DMARC, service-discovery SRV, MTA-STS, and TLS-RPT records.</dd>
+        <dd>Bring up to three domains. Setup is guided, but DNS remains customer-managed: activation requires MX plus three hosted-DKIM CNAMEs; the wizard also supplies SPF, DMARC, service-discovery SRV, MTA-STS and TLS-RPT records.</dd>
         <dt>Aliases</dt>
         <dd>Aliases are additional delivery addresses on the same mailbox, not separate accounts. A matching @tb.pro address is provisioned automatically with your primary @thundermail.com address; custom-domain addresses are managed separately.</dd>
         <dt>Catch-all aliases and + addressing</dt>
@@ -199,7 +199,7 @@
       <summary>Appointment</summary>
       <dl>
         <dt>External calendar connection</dt>
-        <dd>Connect a CalDAV account via one-click "Connect with Thundermail" button or by server URL and credentials. Appointment performs service discovery, reads busy time, and writes confirmed bookings back to the source calendar; it is scheduling integration, not full calendar replication.</dd>
+        <dd>Connect a CalDAV account via one-click "Connect with Thundermail" button or by server URL and credentials. Appointment performs service discovery, reads busy time and writes confirmed bookings back to the source calendar; it is scheduling integration, not full calendar replication.</dd>
         <dt>Availability rules</dt>
         <dd>Recurring weekly rules support multiple time ranges per weekday and a selected time zone. One-off date overrides and blackout dates are not currently supported.</dd>
         <dt>Booking window</dt>
@@ -207,11 +207,11 @@
         <dt>Meeting duration</dt>
         <dd>Each schedule uses one fixed duration: 15, 30, 45, 60, 75, or 90 minutes. Slots are generated back-to-back after conflict filtering.</dd>
         <dt>Unified view</dt>
-        <dd>The week view overlays connected-calendar events, pending booking requests, and computed free slots. Manage your scheduled bookings without accidentally editing your calendar items.</dd>
+        <dd>The week view overlays connected-calendar events, pending booking requests and computed free slots. Manage your scheduled bookings without accidentally editing your calendar items.</dd>
         <dt>Booking management</dt>
-        <dd>Owners can approve or decline requests, enable automatic confirmation, and cancel bookings. Rescheduling and modification are not yet supported.</dd>
+        <dd>Owners can approve or decline requests, enable automatic confirmation and cancel bookings. Rescheduling and modification are not yet supported.</dd>
         <dt>Booking link</dt>
-        <dd>Public booking pages require no visitor account and use a customizable, rotatable apt.mt slug; rotating it invalidates the previous URL.</dd>
+        <dd>Public booking pages require no visitor account and use a customisable, rotatable apt.mt slug; rotating it invalidates the previous URL.</dd>
         <dt>Video meetings</dt>
         <dd>Zoom connects through OAuth; each confirmed booking can create a distinct Zoom meeting and join URL. A static meeting URL is also supported.</dd>
       </dl>
@@ -241,7 +241,7 @@
       <summary>Privacy & security</summary>
       <dl>
         <dt>Data hosting</dt>
-        <dd>All of your Thundermail data, including messages, calendars, contacts, Appointment bookings, and Send files, is stored on infrastructure located in Germany (eu-central-1).</dd>
+        <dd>All of your Thundermail data, including messages, calendars, contacts, Appointment bookings and Send files, is stored on infrastructure located in Germany (eu-central-1).</dd>
         <dt>App passwords</dt>
         <dd>Managed from the account dashboard. OAuth2-capable clients use Thunderbird Accounts sign-in. Legacy clients share one replaceable app password, stored only as an Argon2 hash; replacing it invalidates every client using it, and plaintext cannot be recovered.</dd>
         <dt>2-Factor Authentication</dt>
