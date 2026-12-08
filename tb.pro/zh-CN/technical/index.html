@@ -7,14 +7,14 @@
     
 
     
-    <title>Technical Specifications — Thundermail</title>
-    <meta name="description" content="Technical specifications for the Thundermail subscription.">
+    <title>技术规格 — Thundermail</title>
+    <meta name="description" content="Thundermail 订阅的技术规范。">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Thunderbird">
     <meta property="og:locale" content="zh_CN">
     <meta property="og:image" content="/media/img/thunderbird/thunderbird-256.png">
-    <meta property="og:title" content="Technical Specifications — Thundermail">
-    <meta property="og:description" content="Technical specifications for the Thundermail subscription.">
+    <meta property="og:title" content="技术规格 — Thundermail">
+    <meta property="og:description" content="Thundermail 订阅的技术规范。">
     <meta property="fb:page_id" content="348169218537151">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:domain" content="thunderbird.net">
@@ -155,113 +155,113 @@
   
 <div class="top-level">
   <section id="tech-specs" class="primary-block">
-    <h1>Subscription Technical Specs</h1>
+    <h1>订阅技术规范</h1>
 
     <p class="intro">
-      Here is a plain look at what's under the hood of Thundermail: how it connects, what's included, where your data lives, and how it's protected. If something below doesn't answer your question, our <a href="https://support.tb.pro/">support team</a> is happy to help.
+      在此让 Thundermail 底层有一个简单的外观它如何连接、包含哪些组件、您的数据存储在何处以及它是如何受到保护的。如果下面的内容没有回答您的问题我们的<a href="https://support.tb.pro/">支持团队</a>很乐意提供帮助。
     </p>
 
     <details class="spec-group">
-      <summary>Thundermail Features</summary>
+      <summary>Thundermail 功能</summary>
       <dl>
-        <dt>Protocols</dt>
-        <dd>Supports IMAP4rev1/rev2 over TLS, authenticated SMTP submission, and JMAP for Mail (RFC 8621) over HTTPS. JMAP batches operations and supports push updates, reducing round trips on high-latency connections.</dd>
-        <dt>Inbox model</dt>
-        <dd>Aliases and custom-domain addresses map to one mailbox rather than separate accounts. Use server-side Sieve rules or client filters to sort messages by recipient address.</dd>
-        <dt>Spam detection</dt>
-        <dd>Powered by Stalwart; classifies inbound mail server-side using rules, reputation signals, and statistical analysis. Thundermail tunes the scoring to reduce false positives.</dd>
-        <dt>Webmail</dt>
-        <dd>Open-source (MPL 2.0) JMAP web client with a browser-local SQLite cache backed by IndexedDB. Early alpha became available in July 2026.</dd>
-        <dt>SMTP Mail Relay</dt>
-        <dd>Authenticated SMTP submission is available on port 465 with implicit TLS and port 587 with STARTTLS. App passwords let clients, devices, and services send without using the main account password.</dd>
-        <dt>Server-side Filtering</dt>
-        <dd>Supports ManageSieve (RFC 5804) for uploading and activating server-side Sieve scripts from a compatible client. Rules execute at delivery time, even while your mail clients are offline.</dd>
-        <dt>Unlimited calendars</dt>
-        <dd>No plan-level limit on calendar count. Synchronize via CalDAV (RFC 4791) or JMAP for Calendars, whose event model is JSCalendar; the JMAP calendar extension is currently an IETF Internet-Draft.</dd>
-        <dt>Unlimited contacts</dt>
-        <dd>No plan-level limit on contact count. Synchronize via CardDAV (RFC 6352) or JMAP for Contacts (RFC 9610), whose ContactCard objects use the JSContact format (RFC 9553).</dd>
+        <dt>协议</dt>
+        <dd>支持基于 TLS 的 IMAP4rev1/rev2、经过身份验证的 SMTP 提交和基于 HTTPS 的 JMAP for Mail (RFC 8621)。 JMAP 批处理操作支持推送更新减少对高延迟连接的往返传输。</dd>
+        <dt>收件箱模型</dt>
+        <dd>马甲和自定义域地址对应到一个邮箱而不是不同的账户。使用服务器端 Sieve 规则或客户端过滤器按收件人地址对邮件进行排序。</dd>
+        <dt>垃圾检测</dt>
+        <dd>由 Stalwart 提供;使用规则、信誉信号和统计分析来对服务器端的入站邮件进行分类。 Thundermail 会调整评分以减少误报。</dd>
+        <dt>网页邮箱</dt>
+        <dd>开源 (MPL 2.0) JMAP 网页客户端带有由 IndexedDB 支持的浏览器本地 SQLite 缓存。早期 alpha 版已于 2026 年 7 月推出。</dd>
+        <dt>SMTP 邮件中继</dt>
+        <dd>使用隐式 TLS 时请在端口 465 或使用 STARTTLS 时可在端口 587 提交已验证的 SMTP。应用密码可让客户端、设备及服务无需主账户密码即可发送信息。</dd>
+        <dt>服务器端过滤</dt>
+        <dd>支持 ManageSieve (RFC 5804) 从兼容的客户端上传和激活服务器端的 Sieve 脚本。规则在发送时执行即使您的邮件客户端已离线。</dd>
+        <dt>无限日历</dt>
+        <dd>日历数量没有方案级限制。通过 CalDAV (RFC 4791) 或 JMAP 同步事件模型为 JSCalendar 的日历JMAP 日历扩展目前是 IETF 互联网草稿。</dd>
+        <dt>无限联系人</dt>
+        <dd>联系人数量没有方案级限制。通过 CardDAV (RFC 6352) 或 JMAP for Contacts (RFC 9610) 同步其 ContactCard 对象使用 JSContact 格式 (RFC 9553)。</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Addresses & domains</summary>
+      <summary>通讯录与域名</summary>
       <dl>
-        <dt>Custom domains</dt>
-        <dd>Bring up to three domains. Setup is guided, but DNS remains customer-managed: activation requires MX plus three hosted-DKIM CNAMEs; the wizard also supplies SPF, DMARC, service-discovery SRV, MTA-STS, and TLS-RPT records.</dd>
-        <dt>Aliases</dt>
-        <dd>Aliases are additional delivery addresses on the same mailbox, not separate accounts. A matching @tb.pro address is provisioned automatically with your primary @thundermail.com address; custom-domain addresses are managed separately.</dd>
-        <dt>Catch-all aliases and + addressing</dt>
-        <dd>Create one catch-all per verified custom domain to receive mail for otherwise undefined local parts. Catch-all is not available on the shared @thundermail.com or @tb.pro domains.</dd>
+        <dt>自定义域名</dt>
+        <dd>最多提供三个域名。已按向导进行设置但 DNS 仍由客户管理激活需要 MX 加上三个托管式 DKIM 的 CNAME该向导还提供 SPF、DMARC、服务发现 SRV、MTA-STS 和 TLS-RPT 记录。</dd>
+        <dt>马甲</dt>
+        <dd>别名是同一邮箱下多出的收件地址而不是不同账户。会自动为您的 @thundermail.com 主地址提供一个匹配的 @tb.pro 地址自定义域地址是单独管理的。</dd>
+        <dt>通用别名和 + 地址</dt>
+        <dd>每个已验证的自定义域创建一个 catch-all 服务以接收来自其他地方未定义的本地部分的邮件。无限收集功能不可用于共享的 @thundermail.com 或 @tb.pro 域名。</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Appointment</summary>
+      <summary>预约</summary>
       <dl>
-        <dt>External calendar connection</dt>
-        <dd>Connect a CalDAV account via one-click "Connect with Thundermail" button or by server URL and credentials. Appointment performs service discovery, reads busy time, and writes confirmed bookings back to the source calendar; it is scheduling integration, not full calendar replication.</dd>
-        <dt>Availability rules</dt>
-        <dd>Recurring weekly rules support multiple time ranges per weekday and a selected time zone. One-off date overrides and blackout dates are not currently supported.</dd>
-        <dt>Booking window</dt>
-        <dd>Choose immediate, 12-hour, or 1-5-day minimum notice and a 1-4-week booking horizon. Bounds use elapsed clock time, not business-day calculations.</dd>
-        <dt>Meeting duration</dt>
-        <dd>Each schedule uses one fixed duration: 15, 30, 45, 60, 75, or 90 minutes. Slots are generated back-to-back after conflict filtering.</dd>
-        <dt>Unified view</dt>
-        <dd>The week view overlays connected-calendar events, pending booking requests, and computed free slots. Manage your scheduled bookings without accidentally editing your calendar items.</dd>
-        <dt>Booking management</dt>
-        <dd>Owners can approve or decline requests, enable automatic confirmation, and cancel bookings. Rescheduling and modification are not yet supported.</dd>
-        <dt>Booking link</dt>
-        <dd>Public booking pages require no visitor account and use a customizable, rotatable apt.mt slug; rotating it invalidates the previous URL.</dd>
-        <dt>Video meetings</dt>
-        <dd>Zoom connects through OAuth; each confirmed booking can create a distinct Zoom meeting and join URL. A static meeting URL is also supported.</dd>
+        <dt>外部日历连接</dt>
+        <dd>通过“使用 Thundermail 连接”的一键式按钮或者通过服务器 URL 和登录凭据连接 CalDAV 账户。约会执行服务发现读取繁忙时间并将确认的预约写回源日历它是调度集成而不是完整日历复制。</dd>
+        <dt>可用性规则</dt>
+        <dd>每周规则支持每个工作日和选定时区的多个时间范围。目前不支持一次性覆盖日期和限制日期。</dd>
+        <dt>预订窗口</dt>
+        <dd>选择立即、12 小时或最短 1-5 天以及 1-4 周的预订范围。边界使用经过的时间而不是工作日计算的时间。</dd>
+        <dt>会议持续时间</dt>
+        <dd>每个计划使用一个固定的持续时间15、30、45、60、75 或 90 分钟。插槽在冲突过滤后连续生成。</dd>
+        <dt>综合视图</dt>
+        <dd>周视图会覆盖已连接日历事件、待定预订请求和计算中的空闲时间段。管理已安排的日程避免不小心编辑了您的日历项目。</dd>
+        <dt>预订管理</dt>
+        <dd>所有者可以批准或拒绝请求、启用自动确认以及取消订单。尚不支持重新安排和修改。</dd>
+        <dt>预订链接</dt>
+        <dd>公开预订页面无需访问者账户即可使用可定制、可旋转的 apt.mt 网址缩略名旋转它会使先前的 URL 失效。</dd>
+        <dt>视频会议</dt>
+        <dd>Zoom 通过 OAuth 连接每个已确认的预约都可以创建一个不同的 Zoom 会议和加入 URL。也支持静态会议 URL。</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Storage</summary>
+      <summary>存储</summary>
       <dl>
-        <dt>Mail storage</dt>
-        <dd>The Early Bird plan includes 30 GB per inbox; internally this is a 30 GiB Stalwart quota, with usage reported by the mail server.</dd>
-        <dt>Send storage</dt>
-        <dd>The Early Bird plan includes 60 GB of Send storage (60,000,000,000 bytes), with a 20 GB maximum per file.</dd>
+        <dt>邮件存储</dt>
+        <dd>早鸟票方案含每个收件箱 30 GB 的存储空间在内部这是一个 30 GiB Stalwart 配额其使用量由邮件服务器报告。</dd>
+        <dt>发送存储</dt>
+        <dd>早鸟价方案包含 60 GB 的“发送”存储空间60,000,000,000 字节每个文件最大 20 GB。</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Bundled services</summary>
+      <summary>捆绑服务</summary>
       <dl>
-        <dt>Appointment</dt>
-        <dd>Appointment is included with the subscription, providing availability sharing and self-service scheduling to reduce booking coordination by email.</dd>
-        <dt>Send</dt>
-        <dd>Send is included for end-to-end encrypted file sharing. Before upload, every file is encrypted with a unique 256-bit AES-GCM key; that key is wrapped with a per-folder 256-bit AES-KW key, and neither is stored in plaintext on the server.</dd>
+        <dt>预约</dt>
+        <dd>订阅中包含预约服务提供有空共享和自助式日程安排以减少通过电子邮件协调预订的情况。</dd>
+        <dt>发送</dt>
+        <dd>Send 包含在端到端的加密文件分享中。每个文件在上传前都将使用唯一的 256 位 AES-Gcm 密钥进行加密该密钥使用针对每个文件夹的 256 位 AES-KW 密钥封装并且两者都不是以明文形式存储在服务器上。</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Privacy & security</summary>
+      <summary>隐私与安全</summary>
       <dl>
-        <dt>Data hosting</dt>
-        <dd>All of your Thundermail data, including messages, calendars, contacts, Appointment bookings, and Send files, is stored on infrastructure located in Germany (eu-central-1).</dd>
-        <dt>App passwords</dt>
-        <dd>Managed from the account dashboard. OAuth2-capable clients use Thunderbird Accounts sign-in. Legacy clients share one replaceable app password, stored only as an Argon2 hash; replacing it invalidates every client using it, and plaintext cannot be recovered.</dd>
-        <dt>2-Factor Authentication</dt>
-        <dd>Protect your account with authenticator-app TOTP (RFC 6238) and one-time recovery codes. SMS and email recovery are not supported.</dd>
+        <dt>数据托管</dt>
+        <dd>您的所有 Thundermail 数据包括消息、日历、联系人、预约和发送文件都存储在位于德国的基础架构 (ea-central-1) 上。</dd>
+        <dt>应用专用密码</dt>
+        <dd>在账户面板中管理。支持 OAuth2 的客户端使用 Thunderbird 账户登录。旧版客户端共享同一个可替换的应用密码仅以 Argon2 散列形式存储替换它会使所有使用它的客户端失效并且明文无法恢复。</dd>
+        <dt>两步验证</dt>
+        <dd>使用 authenticator-app 的 TOTP (RFC 6238) 和一次性救援码保护您的账户。不支持找回短信和邮件。</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Access & setup</summary>
+      <summary>访问和设置</summary>
       <dl>
-        <dt>Thunderbird desktop</dt>
-        <dd>Beginning with Thunderbird 153 ESR, Account Hub provides one-click OAuth2 setup. The integration ships as a bundled system extension, so no separate add-on install is required; mail still uses IMAP and SMTP over TLS.</dd>
-        <dt>Mobile apps</dt>
-        <dd>Thunderbird for Android connects over IMAP and SMTP with TLS and OAuth2. JMAP support on Android is not yet shipped.</dd>
-        <dt>Webmail</dt>
-        <dd>Access webmail from the account dashboard using Thunderbird Accounts/OIDC; no client configuration or app password is required.</dd>
-        <dt>Third-party clients</dt>
-        <dd>Use IMAP on port 993 plus SMTP on port 465 over TLS, or JMAP Mail/Submission over HTTPS on port 443. OAuth2 is preferred; app passwords support legacy clients. POP is not offered.</dd>
-        <dt>Onboarding</dt>
-        <dd>The dashboard QR code imports TLS, OAuth2, server, username, and identity settings into Thunderbird for Android; it embeds no password or token. Thunderbird 153+ uses Account Hub for one-click desktop setup; custom-domain DNS remains guided and manual.</dd>
+        <dt>Thunderbird 桌面版</dt>
+        <dd>从 Thunderbird 153 ESR 开始账户中心提供一键式 OAuth2 设置。该集成作为捆绑的系统扩展提供因此不需要单独安装附加组件邮件 仍在使用 IMAP 和 SMTP over TLS。</dd>
+        <dt>移动应用</dt>
+        <dd>Thunderbird Android 版使用 TLS 和 OAuth2 通过 IMAP 和 SMTP 连接。 Android 上的 JMAP 支持尚未发布。</dd>
+        <dt>网页邮箱</dt>
+        <dd>从账户面板中的 Thunderbird 账户/OIDC 访问网页邮件不需要客户端配置或应用程序密码。</dd>
+        <dt>第三方客户端</dt>
+        <dd>使用 IMAP 的 993 端口加上 SMTP 的 465 端口或者 443 端口的 JMAP 邮件/提交。应用密码支持旧式客户端。不提供 POP。</dd>
+        <dt>快速入门</dt>
+        <dd>仪表盘的二维码可以将 TLS、OAuth2、服务器、用户名以及身份设置导入 Android 版 Thunderbird。它不嵌入密码或令牌。 Thunderbird 153+ 使用账户中心进行一键式桌面设置自定义域 DNS 保持指导和手动。</dd>
       </dl>
     </details>
   </section>
@@ -367,11 +367,11 @@
       <a href="/zh-CN/send">Send</a>
     </div>
     <div class="additional-tbpro-links">
-      <a href="https://status.tb.pro/">Status</a>
+      <a href="https://status.tb.pro/">状态</a>
       <span>|</span>
-      <a href="https://support.tb.pro/">Need help? Visit Support</a>
+      <a href="https://support.tb.pro/">需要帮助访问用户支持</a>
       <span>|</span>
-      <a href="https://ideas.tb.pro">Ideas?</a>
+      <a href="https://ideas.tb.pro">点子</a>
     </div>
   </div>
 

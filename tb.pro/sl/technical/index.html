@@ -7,14 +7,14 @@
     
 
     
-    <title>Technical Specifications — Thundermail</title>
-    <meta name="description" content="Technical specifications for the Thundermail subscription.">
+    <title>Tehnične specifikacije — Thundermail</title>
+    <meta name="description" content="Tehnične specifikacije naročnine na Thundermail.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Thunderbird">
     <meta property="og:locale" content="sl">
     <meta property="og:image" content="/media/img/thunderbird/thunderbird-256.png">
-    <meta property="og:title" content="Technical Specifications — Thundermail">
-    <meta property="og:description" content="Technical specifications for the Thundermail subscription.">
+    <meta property="og:title" content="Tehnične specifikacije — Thundermail">
+    <meta property="og:description" content="Tehnične specifikacije naročnine na Thundermail.">
     <meta property="fb:page_id" content="348169218537151">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:domain" content="thunderbird.net">
@@ -155,113 +155,113 @@
   
 <div class="top-level">
   <section id="tech-specs" class="primary-block">
-    <h1>Subscription Technical Specs</h1>
+    <h1>Naročniški tehnični podatki</h1>
 
     <p class="intro">
-      Here is a plain look at what's under the hood of Thundermail: how it connects, what's included, where your data lives, and how it's protected. If something below doesn't answer your question, our <a href="https://support.tb.pro/">support team</a> is happy to help.
+      Tukaj je preprost pogled na to, kaj se skriva pod pokrovom Thundermaila: kako se povezuje, kaj je vključeno, kje živijo vaši podatki in kako so zaščiteni. Če spodaj ne najdete odgovora na vaše vprašanje, vam bo <a href="https://support.tb.pro/">ekipa za podporo</a> z veseljem pomagala.
     </p>
 
     <details class="spec-group">
-      <summary>Thundermail Features</summary>
+      <summary>Zmogljivosti Thundermaila</summary>
       <dl>
-        <dt>Protocols</dt>
-        <dd>Supports IMAP4rev1/rev2 over TLS, authenticated SMTP submission, and JMAP for Mail (RFC 8621) over HTTPS. JMAP batches operations and supports push updates, reducing round trips on high-latency connections.</dd>
-        <dt>Inbox model</dt>
-        <dd>Aliases and custom-domain addresses map to one mailbox rather than separate accounts. Use server-side Sieve rules or client filters to sort messages by recipient address.</dd>
-        <dt>Spam detection</dt>
-        <dd>Powered by Stalwart; classifies inbound mail server-side using rules, reputation signals, and statistical analysis. Thundermail tunes the scoring to reduce false positives.</dd>
-        <dt>Webmail</dt>
-        <dd>Open-source (MPL 2.0) JMAP web client with a browser-local SQLite cache backed by IndexedDB. Early alpha became available in July 2026.</dd>
+        <dt>Protokoli</dt>
+        <dd>Podpira IMAP4rev1/rev2 preko TLS, overjeno oddajo SMTP in JMAP za pošto (RFC 8621) preko HTTPS. JMAP paketne operacije in podpira potisne posodobitve, kar zmanjšuje povratne poti na povezavah z visoko zakasnitvijo.</dd>
+        <dt>Model mape Prejeto</dt>
+        <dd>Vzdevki in naslovi domen po meri se preslikajo v en nabiralnik in ne v različna računa. Uporabljajte strežniška pravila Sieve ali filtre odjemalcev za razvrščanje sporočil po prejemnikovem naslovu.</dd>
+        <dt>Zaznavanje neželene pošte</dt>
+        <dd>Omogoča Stalwart; razvršča dohodno pošto na strežniškem področju z uporabo pravil, signalov ugleda in statistične analize. Thundermail prilagodi točkovanje, da zmanjša lažno spozitivne posnetke.</dd>
+        <dt>Spletna pošta</dt>
+        <dd>Odprtokoden (MPL 2.0) spletni odjemalec JMAP z lokalnim predpomnilnikom SQLite, podprtim z IndexedDB. Zgodnja različica alpha je postala na voljo julija 2026.</dd>
         <dt>SMTP Mail Relay</dt>
-        <dd>Authenticated SMTP submission is available on port 465 with implicit TLS and port 587 with STARTTLS. App passwords let clients, devices, and services send without using the main account password.</dd>
-        <dt>Server-side Filtering</dt>
-        <dd>Supports ManageSieve (RFC 5804) for uploading and activating server-side Sieve scripts from a compatible client. Rules execute at delivery time, even while your mail clients are offline.</dd>
-        <dt>Unlimited calendars</dt>
-        <dd>No plan-level limit on calendar count. Synchronize via CalDAV (RFC 4791) or JMAP for Calendars, whose event model is JSCalendar; the JMAP calendar extension is currently an IETF Internet-Draft.</dd>
-        <dt>Unlimited contacts</dt>
-        <dd>No plan-level limit on contact count. Synchronize via CardDAV (RFC 6352) or JMAP for Contacts (RFC 9610), whose ContactCard objects use the JSContact format (RFC 9553).</dd>
+        <dd>Overjena oddaja SMTP je na voljo v vratih 465 z implicitnim TLS in 587 s STARTTLS. Gesla za aplikacije omogočajo odjemalcem, napravam in storitvam pošiljanje brez uporabe glavnega gesla za račun.</dd>
+        <dt>Filtriranje na strani strežnika</dt>
+        <dd>Podpira ManageSieve (RFC 5804) za nalaganje in aktiviranje strežniških skriptov Sieve iz združljivega odjemalca. Pravila se izvedejo v času dostave, tudi ko so odjemalci nepovezani.</dd>
+        <dt>Neomejeno število koledarjev</dt>
+        <dd>Število koledarjev ni omejitev na ravni načrta. Sinhroniziraj preko CalDAV (RFC 4791) ali JMAP za koledarje, katerih model dogodka je JSCalendar; Razširitev koledarja JMAP je trenutno internetni osnutek IETF.</dd>
+        <dt>Neomejeno število stikov</dt>
+        <dd>Ni omejitve števila stikov na ravni načrta. Sinhronizirajte preko CardDAV (RFC 6352) ali JMAP za stike (RFC 9610), katerih objekti ContactCard uporabljajo obliko JSContact (RFC 9553).</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Addresses & domains</summary>
+      <summary>Naslovi in domene</summary>
       <dl>
-        <dt>Custom domains</dt>
-        <dd>Bring up to three domains. Setup is guided, but DNS remains customer-managed: activation requires MX plus three hosted-DKIM CNAMEs; the wizard also supplies SPF, DMARC, service-discovery SRV, MTA-STS, and TLS-RPT records.</dd>
-        <dt>Aliases</dt>
-        <dd>Aliases are additional delivery addresses on the same mailbox, not separate accounts. A matching @tb.pro address is provisioned automatically with your primary @thundermail.com address; custom-domain addresses are managed separately.</dd>
-        <dt>Catch-all aliases and + addressing</dt>
-        <dd>Create one catch-all per verified custom domain to receive mail for otherwise undefined local parts. Catch-all is not available on the shared @thundermail.com or @tb.pro domains.</dd>
+        <dt>Domene po meri</dt>
+        <dd>Prinesite do tri domene. Namestitev je vodena, vendar DNS še vedno vodijo stranke: za aktivacijo je potreben MX in trije gostovani-DKIM CNAME; čarovnik oskrbuje tudi zapise SPF, DMARC, SRV, MTA-STS in TLS-RPT.</dd>
+        <dt>vzdevki</dt>
+        <dd>vzdevki so dodatni naslovi za dostavo v istem nabiralniku, ne v različnih računih. Ustrezni naslov @tb.pro se samodejno dodeli vašemu glavnemu naslovu @thundermail.com; Naslove domen po meri se upravlja ločeno.</dd>
+        <dt>Vseobsegajoči vzdevki in naslavljanje</dt>
+        <dd>Ustvarite po en polnilnik za vsako potrjeno domeno po meri za prejemanje pošte sicer nedefiniranih krajevnih delov. Catch-all ni na voljo v skupnih domenah @thundermail.com ali @tb.pro.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Appointment</summary>
+      <summary>Sestanek</summary>
       <dl>
-        <dt>External calendar connection</dt>
-        <dd>Connect a CalDAV account via one-click "Connect with Thundermail" button or by server URL and credentials. Appointment performs service discovery, reads busy time, and writes confirmed bookings back to the source calendar; it is scheduling integration, not full calendar replication.</dd>
-        <dt>Availability rules</dt>
-        <dd>Recurring weekly rules support multiple time ranges per weekday and a selected time zone. One-off date overrides and blackout dates are not currently supported.</dd>
-        <dt>Booking window</dt>
-        <dd>Choose immediate, 12-hour, or 1-5-day minimum notice and a 1-4-week booking horizon. Bounds use elapsed clock time, not business-day calculations.</dd>
-        <dt>Meeting duration</dt>
-        <dd>Each schedule uses one fixed duration: 15, 30, 45, 60, 75, or 90 minutes. Slots are generated back-to-back after conflict filtering.</dd>
-        <dt>Unified view</dt>
-        <dd>The week view overlays connected-calendar events, pending booking requests, and computed free slots. Manage your scheduled bookings without accidentally editing your calendar items.</dd>
-        <dt>Booking management</dt>
-        <dd>Owners can approve or decline requests, enable automatic confirmation, and cancel bookings. Rescheduling and modification are not yet supported.</dd>
-        <dt>Booking link</dt>
-        <dd>Public booking pages require no visitor account and use a customizable, rotatable apt.mt slug; rotating it invalidates the previous URL.</dd>
-        <dt>Video meetings</dt>
-        <dd>Zoom connects through OAuth; each confirmed booking can create a distinct Zoom meeting and join URL. A static meeting URL is also supported.</dd>
+        <dt>Povezava z zunanjo koledarjo</dt>
+        <dd>Povežite račun CalDAV z enim klikom gumba "Poveži se s Thundermailom" ali prek URL-ja strežnika in poverilnic. Imenovanje izvede odkrivanje storitev, prebere čas zasedenosti in potrjene rezervacije zapiše nazaj v izvorni koledar; načrtuje integracijo, ne polno podvojevanje koledarja.</dd>
+        <dt>Pravila dostopnosti</dt>
+        <dd>Ponavljajoča se tedenska pravila podpirajo več časovnih območij na dan v tednu in izbrani časovni pas. Enkratne preglasitve datumov in datumi zatemnitve trenutno niso podprti.</dd>
+        <dt>Okno za rezervacijo</dt>
+        <dd>Izberite takojšnje, 12-urno ali najmanj 1–5 dni odpovednega roka in obdobje rezervacije 1–4 tednov. Meje uporabljajo pretečen čas, ne izračunov delovnih dni.</dd>
+        <dt>Trajanje sestanka</dt>
+        <dd>Vsak urnik uporablja eno določeno trajanje: 15, 30, 45, 60, 75 ali 90 minut. Reže se generirajo ena za drugo po filtriranju sporov.</dd>
+        <dt>Poenoten pogled</dt>
+        <dd>Tedenski pogled prekriva dogodke povezanih koledarjev, čakajoče zahteve za rezervacije in izračunane proste slone. Upravljajte načrtovane rezervacije, ne da bi po pomoti uredili elemente koledarja.</dd>
+        <dt>Upravljanje rezervacij</dt>
+        <dd>Lastniki lahko odobrijo ali zavrnejo zahteve, omogočijo samodejno potrditev in prekličejo rezervacije. Prestavljanje in spreminjanje še nista podprta.</dd>
+        <dt>Povezava za rezervacijo</dt>
+        <dd>Javne strani za rezervacije ne zahtevajo računa obiskovalca in uporabljajo prilagodljivo, vrtljivo rekleto apt.mt; Zasukanje prejšnjega URL postane neveljavno.</dd>
+        <dt>Video sestanki</dt>
+        <dd>Zoom se poveže preko OAuth; vsaka potrjena rezervacija lahko ustvari ločeno Zoom sestanek in se pridruži URL. Podprt je tudi statični URL sestanka.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Storage</summary>
+      <summary>Shramba</summary>
       <dl>
-        <dt>Mail storage</dt>
-        <dd>The Early Bird plan includes 30 GB per inbox; internally this is a 30 GiB Stalwart quota, with usage reported by the mail server.</dd>
-        <dt>Send storage</dt>
-        <dd>The Early Bird plan includes 60 GB of Send storage (60,000,000,000 bytes), with a 20 GB maximum per file.</dd>
+        <dt>Shramba pošte</dt>
+        <dd>Načrt Early Bird vključuje 30 GB na prejeto; interno je to kvota Stalwarta 30 GiB, o uporabi pa poroča poštni strežnik.</dd>
+        <dt>Pošlji shrambo</dt>
+        <dd>Naročnina Early Bird vključuje 60 GB shrambe Send (60.000.000.000 bajtov), z največ 20 GB na datoteko.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Bundled services</summary>
+      <summary>Povezane storitve</summary>
       <dl>
-        <dt>Appointment</dt>
-        <dd>Appointment is included with the subscription, providing availability sharing and self-service scheduling to reduce booking coordination by email.</dd>
-        <dt>Send</dt>
-        <dd>Send is included for end-to-end encrypted file sharing. Before upload, every file is encrypted with a unique 256-bit AES-GCM key; that key is wrapped with a per-folder 256-bit AES-KW key, and neither is stored in plaintext on the server.</dd>
+        <dt>Sestanek</dt>
+        <dd>Imenovanje je vključeno v naročnino, kar omogoča deljenje razpoložljivosti in samopostrežno časovno razvrščanje, kar zmanjšuje usklajevanje rezervacij po e-pošti.</dd>
+        <dt>Pošlji</dt>
+        <dd>Send je vključeno za deljenje šifriranih datotek od konca do konca. Pred nalaganjem je vsaka datoteka šifrirana z edinstvenim 256-bitnim ključem AES-GCM; ta ključ je ovit s 256-bitnim ključem AES-KW na mapo in nobeden ni shranjen v odprtem besedilu v strežniku.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Privacy & security</summary>
+      <summary>Zasebnost in varnost</summary>
       <dl>
-        <dt>Data hosting</dt>
-        <dd>All of your Thundermail data, including messages, calendars, contacts, Appointment bookings, and Send files, is stored on infrastructure located in Germany (eu-central-1).</dd>
-        <dt>App passwords</dt>
-        <dd>Managed from the account dashboard. OAuth2-capable clients use Thunderbird Accounts sign-in. Legacy clients share one replaceable app password, stored only as an Argon2 hash; replacing it invalidates every client using it, and plaintext cannot be recovered.</dd>
-        <dt>2-Factor Authentication</dt>
-        <dd>Protect your account with authenticator-app TOTP (RFC 6238) and one-time recovery codes. SMS and email recovery are not supported.</dd>
+        <dt>Gostovanje podatkov</dt>
+        <dd>Vsi vaši podatki Thundermaila, vključno s sporočili, koledarji, stiki, rezervacijami sestankov in datotekami za pošiljanje, so shranjeni v infrastrukturi v Nemčiji (eu-central-1).</dd>
+        <dt>Gesla za aplikacije</dt>
+        <dd>Upravlja se z nadzorne plošče računa. Odjemalci, ki podpirajo OAuth2, uporabljajo prijavo z računi Thunderbird. Starejši odjemalci delijo eno zamenljivo geslo za dostop do aplikacije, shranjeno le kot zgoščena vrednost Argon2; Če ga zamenjate, postanejo neveljavni vse odjemalce, ki ga uporabljajo, in golega besedila ni mogoče obnoviti.</dd>
+        <dt>2-faktorska overitev</dt>
+        <dd>Zaščitite svoj račun s TOTP (RFC 6238) aplikacije za overitev in enkratnimi obnovitvenimi kodami. Obnovitev sporočil SMS in e-pošte nista podprta.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Access & setup</summary>
+      <summary>Dostop in nastavitev</summary>
       <dl>
-        <dt>Thunderbird desktop</dt>
-        <dd>Beginning with Thunderbird 153 ESR, Account Hub provides one-click OAuth2 setup. The integration ships as a bundled system extension, so no separate add-on install is required; mail still uses IMAP and SMTP over TLS.</dd>
-        <dt>Mobile apps</dt>
-        <dd>Thunderbird for Android connects over IMAP and SMTP with TLS and OAuth2. JMAP support on Android is not yet shipped.</dd>
-        <dt>Webmail</dt>
-        <dd>Access webmail from the account dashboard using Thunderbird Accounts/OIDC; no client configuration or app password is required.</dd>
-        <dt>Third-party clients</dt>
-        <dd>Use IMAP on port 993 plus SMTP on port 465 over TLS, or JMAP Mail/Submission over HTTPS on port 443. OAuth2 is preferred; app passwords support legacy clients. POP is not offered.</dd>
-        <dt>Onboarding</dt>
-        <dd>The dashboard QR code imports TLS, OAuth2, server, username, and identity settings into Thunderbird for Android; it embeds no password or token. Thunderbird 153+ uses Account Hub for one-click desktop setup; custom-domain DNS remains guided and manual.</dd>
+        <dt>Thunderbird za namizje</dt>
+        <dd>Začenši s Thunderbirdom 153 ESR, Account Hub omogoča nastavitev OAuth2 z enim klikom. Integracija je dobavljena kot vključena sistemska razširitev, zato ločena namestitev dodatkov ni zahtevana; Mail še vedno uporablja IMAP in SMTP preko TLS.</dd>
+        <dt>Mobilne aplikacije</dt>
+        <dd>Thunderbird za Android se povezuje preko IMAP in SMTP s TLS in OAuth2. Podpora JMAP za Android še ni dobljena.</dd>
+        <dt>Spletna pošta</dt>
+        <dd>dostopajte do spletne pošte z nadzorne plošče računa z uporabo računov Thunderbird/OIDC; Konfiguracija odjemalca ali geslo za aplikacijo ni zahtevano.</dd>
+        <dt>Odjemalci tretjih strani</dt>
+        <dd>Uporabite IMAP na vratih 993 in SMTP na vratih 465 preko TLS ali JMAP Mail/Submission preko HTTPS na vratih 443. prednost ima OAuth2; Gesla za aplikacije podpirajo starejše odjemalce. POP ni na voljo.</dd>
+        <dt>Vvajanje</dt>
+        <dd>Koda QR nadzorne plošče uvozi nastavitve TLS, OAuth2, strežnika, uporabniškega imena in identitete v Thunderbird za Android; Vključeno ni gesla ali žetona. Thunderbird 153+ uporablja Account Hub za nastavitev namizja v enem kliku; DNS domene po meri ostaja voden in ročni.</dd>
       </dl>
     </details>
   </section>
@@ -367,11 +367,11 @@
       <a href="/sl/send">Send</a>
     </div>
     <div class="additional-tbpro-links">
-      <a href="https://status.tb.pro/">Status</a>
+      <a href="https://status.tb.pro/">Stanje</a>
       <span>|</span>
-      <a href="https://support.tb.pro/">Need help? Visit Support</a>
+      <a href="https://support.tb.pro/">Potrebujete pomoč? Obiščite podporo</a>
       <span>|</span>
-      <a href="https://ideas.tb.pro">Ideas?</a>
+      <a href="https://ideas.tb.pro">Zamisli?</a>
     </div>
   </div>
 
