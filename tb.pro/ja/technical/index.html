@@ -7,14 +7,14 @@
     
 
     
-    <title>Technical Specifications — Thundermail</title>
-    <meta name="description" content="Technical specifications for the Thundermail subscription.">
+    <title>技術仕様 — Thundermail</title>
+    <meta name="description" content="Thundermail のサブスクリプションで利用できるサービスの技術仕様です。">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Thunderbird">
     <meta property="og:locale" content="ja">
     <meta property="og:image" content="/media/img/thunderbird/thunderbird-256.png">
-    <meta property="og:title" content="Technical Specifications — Thundermail">
-    <meta property="og:description" content="Technical specifications for the Thundermail subscription.">
+    <meta property="og:title" content="技術仕様 — Thundermail">
+    <meta property="og:description" content="Thundermail のサブスクリプションで利用できるサービスの技術仕様です。">
     <meta property="fb:page_id" content="348169218537151">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:domain" content="thunderbird.net">
@@ -155,113 +155,113 @@
   
 <div class="top-level">
   <section id="tech-specs" class="primary-block">
-    <h1>Subscription Technical Specs</h1>
+    <h1>サブスクリプションの技術仕様</h1>
 
     <p class="intro">
-      Here is a plain look at what's under the hood of Thundermail: how it connects, what's included, where your data lives, and how it's protected. If something below doesn't answer your question, our <a href="https://support.tb.pro/">support team</a> is happy to help.
+      Thundermail の接続方法、プランの内容、データの保存先と保護の仕組みをご紹介します。疑問が解決しない場合は、<a href="https://support.tb.pro/">サポートチーム</a>にお問い合わせください。
     </p>
 
     <details class="spec-group">
-      <summary>Thundermail Features</summary>
+      <summary>Thundermail の機能</summary>
       <dl>
-        <dt>Protocols</dt>
-        <dd>Supports IMAP4rev1/rev2 over TLS, authenticated SMTP submission, and JMAP for Mail (RFC 8621) over HTTPS. JMAP batches operations and supports push updates, reducing round trips on high-latency connections.</dd>
-        <dt>Inbox model</dt>
-        <dd>Aliases and custom-domain addresses map to one mailbox rather than separate accounts. Use server-side Sieve rules or client filters to sort messages by recipient address.</dd>
-        <dt>Spam detection</dt>
-        <dd>Powered by Stalwart; classifies inbound mail server-side using rules, reputation signals, and statistical analysis. Thundermail tunes the scoring to reduce false positives.</dd>
-        <dt>Webmail</dt>
-        <dd>Open-source (MPL 2.0) JMAP web client with a browser-local SQLite cache backed by IndexedDB. Early alpha became available in July 2026.</dd>
-        <dt>SMTP Mail Relay</dt>
-        <dd>Authenticated SMTP submission is available on port 465 with implicit TLS and port 587 with STARTTLS. App passwords let clients, devices, and services send without using the main account password.</dd>
-        <dt>Server-side Filtering</dt>
-        <dd>Supports ManageSieve (RFC 5804) for uploading and activating server-side Sieve scripts from a compatible client. Rules execute at delivery time, even while your mail clients are offline.</dd>
-        <dt>Unlimited calendars</dt>
-        <dd>No plan-level limit on calendar count. Synchronize via CalDAV (RFC 4791) or JMAP for Calendars, whose event model is JSCalendar; the JMAP calendar extension is currently an IETF Internet-Draft.</dd>
-        <dt>Unlimited contacts</dt>
-        <dd>No plan-level limit on contact count. Synchronize via CardDAV (RFC 6352) or JMAP for Contacts (RFC 9610), whose ContactCard objects use the JSContact format (RFC 9553).</dd>
+        <dt>プロトコル</dt>
+        <dd>TLS 上の IMAP4rev1/rev2、認証付き SMTP によるメール送信、HTTPS 上の JMAP for Mail (RFC 8621) に対応しています。JMAP は複数の操作をまとめて処理し、プッシュ更新にも対応しているため、遅延の大きい回線でも通信の往復回数を減らせます。</dd>
+        <dt>受信トレイの仕組み</dt>
+        <dd>エイリアスや独自ドメインのアドレスに届いたメールは、すべて同じメールボックスに入ります。アドレスごとに別のアカウントが作られることはありません。サーバー側の Sieve ルールやメールクライアントのメッセージフィルターを使えば、宛先アドレス別に振り分けられます。</dd>
+        <dt>迷惑メールの検出</dt>
+        <dd>Stalwart がルール、送信元の評価情報、統計分析をもとに、受信メールをサーバー側で分類します。正当なメールを迷惑メールと誤判定することが少なくなるよう、Thundermail でスコアを調整しています。</dd>
+        <dt>ウェブメール</dt>
+        <dd>オープンソースの JMAP ウェブクライアント (MPL 2.0) です。ブラウザー内で SQLite キャッシュを使用し、そのデータを IndexedDB に保存します。2026 年 7 月に初期アルファ版を公開しました。</dd>
+        <dt>SMTP メールリレー</dt>
+        <dd>認証付き SMTP での送信には、暗黙の TLS を使うポート 465 と、STARTTLS を使うポート 587 を利用できます。アプリパスワードを使えば、アカウント自体のパスワードを使わずに、メールクライアント、端末、サービスから送信できます。</dd>
+        <dt>サーバー側のフィルター</dt>
+        <dd>ManageSieve (RFC 5804) に対応しており、対応するメールクライアントからサーバー側の Sieve スクリプトをアップロードして有効にできます。メールクライアントがオフラインでも、メールの配信時にルールが適用されます。</dd>
+        <dt>カレンダー数は無制限</dt>
+        <dd>プランによるカレンダー数の制限はありません。CalDAV (RFC 4791) または JMAP for Calendars で同期できます。後者は予定のデータモデルに JSCalendar を使用しています。この JMAP のカレンダー拡張は現在、IETF のインターネットドラフトです。</dd>
+        <dt>連絡先の登録数は無制限</dt>
+        <dd>プランによる連絡先の登録数の制限はありません。CardDAV (RFC 6352) または JMAP for Contacts (RFC 9610) で同期できます。JMAP for Contacts の ContactCard オブジェクトには JSContact 形式 (RFC 9553) を使用します。</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Addresses & domains</summary>
+      <summary>アドレスとドメイン</summary>
       <dl>
-        <dt>Custom domains</dt>
-        <dd>Bring up to three domains. Setup is guided, but DNS remains customer-managed: activation requires MX plus three hosted-DKIM CNAMEs; the wizard also supplies SPF, DMARC, service-discovery SRV, MTA-STS, and TLS-RPT records.</dd>
-        <dt>Aliases</dt>
-        <dd>Aliases are additional delivery addresses on the same mailbox, not separate accounts. A matching @tb.pro address is provisioned automatically with your primary @thundermail.com address; custom-domain addresses are managed separately.</dd>
-        <dt>Catch-all aliases and + addressing</dt>
-        <dd>Create one catch-all per verified custom domain to receive mail for otherwise undefined local parts. Catch-all is not available on the shared @thundermail.com or @tb.pro domains.</dd>
+        <dt>独自ドメイン</dt>
+        <dd>最大 3 つの独自ドメインを使えます。設定手順はウィザードが案内しますが、DNS は利用者が管理します。有効化には MX レコードと、ホスト型 DKIM 用の CNAME レコード 3 件が必要です。ウィザードには SPF、DMARC、サービス検出用の SRV、MTA-STS、TLS-RPT の各レコードも表示されます。</dd>
+        <dt>エイリアス</dt>
+        <dd>エイリアスは、同じメールボックスで受信するための追加のメールアドレスです。個別のアカウントではありません。メインの @thundermail.com アドレスを作成すると、@ より前の部分が同じ @tb.pro アドレスも自動的に作成されます。独自ドメインのアドレスは別に管理します。</dd>
+        <dt>キャッチオールアドレスとプラスアドレス</dt>
+        <dd>確認済みの独自ドメインごとにキャッチオールアドレスを 1 つ設定すると、そのドメインに存在しないアドレス宛てのメールも受信できます。共有ドメインの @thundermail.com と @tb.pro では、この機能は利用できません。</dd>
       </dl>
     </details>
 
     <details class="spec-group">
       <summary>Appointment</summary>
       <dl>
-        <dt>External calendar connection</dt>
-        <dd>Connect a CalDAV account via one-click "Connect with Thundermail" button or by server URL and credentials. Appointment performs service discovery, reads busy time, and writes confirmed bookings back to the source calendar; it is scheduling integration, not full calendar replication.</dd>
-        <dt>Availability rules</dt>
-        <dd>Recurring weekly rules support multiple time ranges per weekday and a selected time zone. One-off date overrides and blackout dates are not currently supported.</dd>
-        <dt>Booking window</dt>
-        <dd>Choose immediate, 12-hour, or 1-5-day minimum notice and a 1-4-week booking horizon. Bounds use elapsed clock time, not business-day calculations.</dd>
-        <dt>Meeting duration</dt>
-        <dd>Each schedule uses one fixed duration: 15, 30, 45, 60, 75, or 90 minutes. Slots are generated back-to-back after conflict filtering.</dd>
-        <dt>Unified view</dt>
-        <dd>The week view overlays connected-calendar events, pending booking requests, and computed free slots. Manage your scheduled bookings without accidentally editing your calendar items.</dd>
-        <dt>Booking management</dt>
-        <dd>Owners can approve or decline requests, enable automatic confirmation, and cancel bookings. Rescheduling and modification are not yet supported.</dd>
-        <dt>Booking link</dt>
-        <dd>Public booking pages require no visitor account and use a customizable, rotatable apt.mt slug; rotating it invalidates the previous URL.</dd>
-        <dt>Video meetings</dt>
-        <dd>Zoom connects through OAuth; each confirmed booking can create a distinct Zoom meeting and join URL. A static meeting URL is also supported.</dd>
+        <dt>外部カレンダーとの接続</dt>
+        <dd>「Connect with Thundermail」ボタンをクリックするか、サーバーの URL と認証情報を入力すると、CalDAV アカウントを接続できます。Appointment はサービスを自動検出し、予定が入っている時間帯を読み取って、確定した予約を元のカレンダーに追加します。日程調整に必要な情報を連携する仕組みで、カレンダー全体を複製するものではありません。</dd>
+        <dt>空き時間のルール</dt>
+        <dd>毎週繰り返すルールでは、タイムゾーンを選び、曜日ごとに複数の時間帯を設定できます。特定の日だけの例外設定や予約を受け付けない日の指定には、現在対応していません。</dd>
+        <dt>予約受付期間</dt>
+        <dd>予約を開始直前まで受け付けるか、開始の 12 時間前または 1～5 日前に締め切るかを選べます。どこまで先の予約を受け付けるかは、1～4 週間の範囲で設定できます。いずれも営業日ではなく、実際の経過時間で計算します。</dd>
+        <dt>会議の長さ</dt>
+        <dd>予約スケジュールごとに、会議の長さを 15、30、45、60、75、90 分のいずれかに固定します。ほかの予定と重なる時間を除き、空いている時間に連続して予約枠を作成します。</dd>
+        <dt>一覧表示</dt>
+        <dd>週表示では、接続したカレンダーの予定、保留中の予約リクエスト、空き時間から算出した予約枠を重ねて確認できます。元のカレンダーの予定を誤って編集することなく、予約を管理できます。</dd>
+        <dt>予約の管理</dt>
+        <dd>主催者は予約リクエストの承認や拒否、自動確定の設定、予約のキャンセルができます。日程変更や予約内容の編集には、まだ対応していません。</dd>
+        <dt>予約リンク</dt>
+        <dd>公開予約ページはアカウントなしで利用できます。apt.mt の URL の末尾は自由に設定でき、あとから変更することもできます。変更すると以前の URL は無効になります。</dd>
+        <dt>ビデオ会議</dt>
+        <dd>Zoom とは OAuth で接続します。予約が確定するたびに個別の Zoom ミーティングと参加 URL を作成できます。固定の会議 URL も使えます。</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Storage</summary>
+      <summary>ストレージ</summary>
       <dl>
-        <dt>Mail storage</dt>
-        <dd>The Early Bird plan includes 30 GB per inbox; internally this is a 30 GiB Stalwart quota, with usage reported by the mail server.</dd>
-        <dt>Send storage</dt>
-        <dd>The Early Bird plan includes 60 GB of Send storage (60,000,000,000 bytes), with a 20 GB maximum per file.</dd>
+        <dt>メール用ストレージ</dt>
+        <dd>早期登録プランでは、受信トレイ 1 個につき 30 GB のメール用ストレージを利用できます。内部では Stalwart の容量上限を 30 GiB に設定しており、使用量はメールサーバーが報告します。</dd>
+        <dt>Send 用ストレージ</dt>
+        <dd>早期登録プランには 60 GB (60,000,000,000 バイト) の Send 用ストレージが含まれます。ファイル 1 個あたりの上限は 20 GB です。</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Bundled services</summary>
+      <summary>プランに含まれるサービス</summary>
       <dl>
         <dt>Appointment</dt>
-        <dd>Appointment is included with the subscription, providing availability sharing and self-service scheduling to reduce booking coordination by email.</dd>
+        <dd>サブスクリプションには Appointment が含まれます。空き時間を共有して相手に予約してもらえるので、メールで日程を調整する手間を減らせます。</dd>
         <dt>Send</dt>
-        <dd>Send is included for end-to-end encrypted file sharing. Before upload, every file is encrypted with a unique 256-bit AES-GCM key; that key is wrapped with a per-folder 256-bit AES-KW key, and neither is stored in plaintext on the server.</dd>
+        <dd>サブスクリプションには、ファイルをエンドツーエンドで暗号化して共有できる Send が含まれます。アップロード前に、ファイルごとに異なる 256 ビットの AES-GCM 鍵でファイルを暗号化します。その鍵自体を、フォルダーごとに異なる 256 ビットの AES-KW 鍵で暗号化します。どちらの鍵もサーバーに平文で保存されることはありません。</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Privacy & security</summary>
+      <summary>プライバシーとセキュリティ</summary>
       <dl>
-        <dt>Data hosting</dt>
-        <dd>All of your Thundermail data, including messages, calendars, contacts, Appointment bookings, and Send files, is stored on infrastructure located in Germany (eu-central-1).</dd>
-        <dt>App passwords</dt>
-        <dd>Managed from the account dashboard. OAuth2-capable clients use Thunderbird Accounts sign-in. Legacy clients share one replaceable app password, stored only as an Argon2 hash; replacing it invalidates every client using it, and plaintext cannot be recovered.</dd>
-        <dt>2-Factor Authentication</dt>
-        <dd>Protect your account with authenticator-app TOTP (RFC 6238) and one-time recovery codes. SMS and email recovery are not supported.</dd>
+        <dt>データの保存場所</dt>
+        <dd>メール、カレンダー、連絡先、Appointment の予約、Send のファイルを含むすべての Thundermail データは、ドイツ (eu-central-1) のインフラに保存されます。</dd>
+        <dt>アプリパスワード</dt>
+        <dd>アプリパスワードはアカウントのダッシュボードで管理します。OAuth2 に対応するクライアントは Thunderbird アカウントでログインします。従来のクライアントは、再発行可能な 1 つのアプリパスワードを共有します。保存されるのは Argon2 ハッシュだけで、元のパスワードは復元できません。再発行すると、そのパスワードを使っていたすべてのクライアントで以前のパスワードが無効になります。</dd>
+        <dt>2 要素認証</dt>
+        <dd>認証アプリが生成する時間ベースのワンタイムパスワード (TOTP、RFC 6238) と、一度だけ使えるバックアップ認証コードでアカウントを保護します。SMS やメールによるアカウントの復旧には対応していません。</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Access & setup</summary>
+      <summary>アクセスと設定</summary>
       <dl>
-        <dt>Thunderbird desktop</dt>
-        <dd>Beginning with Thunderbird 153 ESR, Account Hub provides one-click OAuth2 setup. The integration ships as a bundled system extension, so no separate add-on install is required; mail still uses IMAP and SMTP over TLS.</dd>
-        <dt>Mobile apps</dt>
-        <dd>Thunderbird for Android connects over IMAP and SMTP with TLS and OAuth2. JMAP support on Android is not yet shipped.</dd>
-        <dt>Webmail</dt>
-        <dd>Access webmail from the account dashboard using Thunderbird Accounts/OIDC; no client configuration or app password is required.</dd>
-        <dt>Third-party clients</dt>
-        <dd>Use IMAP on port 993 plus SMTP on port 465 over TLS, or JMAP Mail/Submission over HTTPS on port 443. OAuth2 is preferred; app passwords support legacy clients. POP is not offered.</dd>
-        <dt>Onboarding</dt>
-        <dd>The dashboard QR code imports TLS, OAuth2, server, username, and identity settings into Thunderbird for Android; it embeds no password or token. Thunderbird 153+ uses Account Hub for one-click desktop setup; custom-domain DNS remains guided and manual.</dd>
+        <dt>デスクトップ版 Thunderbird</dt>
+        <dd>Thunderbird 153 ESR 以降では、アカウントハブからワンクリックで OAuth2 を設定できます。この連携機能はシステム拡張機能として同梱されているため、別途アドオンをインストールする必要はありません。メールの送受信には引き続き TLS 上の IMAP と SMTP を使用します。</dd>
+        <dt>モバイルアプリ</dt>
+        <dd>Android 版 Thunderbird は、TLS と OAuth2 を使用して IMAP および SMTP で接続します。Android 版はまだ JMAP に対応していません。</dd>
+        <dt>ウェブメール</dt>
+        <dd>Thunderbird アカウントでの認証 (OIDC) を使って、アカウントのダッシュボードからウェブメールを開けます。メールクライアントの設定やアプリパスワードは不要です。</dd>
+        <dt>サードパーティのメールクライアント</dt>
+        <dd>TLS 上の IMAP (ポート 993) と SMTP (ポート 465)、または HTTPS 上の JMAP Mail/Submission (ポート 443) を利用できます。認証には OAuth2 をおすすめします。従来のクライアントではアプリパスワードを利用できます。POP には対応していません。</dd>
+        <dt>初期設定</dt>
+        <dd>ダッシュボードの QR コードを読み取ると、TLS、OAuth2、サーバー、ユーザー名、差出人情報の設定を Android 版 Thunderbird に取り込めます。QR コードにパスワードやトークンは含まれません。デスクトップ版の Thunderbird 153 以降では、アカウントハブからワンクリックで設定できます。独自ドメインの DNS は、案内に従って手動で設定します。</dd>
       </dl>
     </details>
   </section>
@@ -367,11 +367,11 @@
       <a href="/ja/send">Send</a>
     </div>
     <div class="additional-tbpro-links">
-      <a href="https://status.tb.pro/">Status</a>
+      <a href="https://status.tb.pro/">稼働状況</a>
       <span>|</span>
-      <a href="https://support.tb.pro/">Need help? Visit Support</a>
+      <a href="https://support.tb.pro/">お困りの方はサポートへ</a>
       <span>|</span>
-      <a href="https://ideas.tb.pro">Ideas?</a>
+      <a href="https://ideas.tb.pro">ご提案はこちら</a>
     </div>
   </div>
 
