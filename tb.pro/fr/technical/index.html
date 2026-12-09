@@ -7,14 +7,14 @@
     
 
     
-    <title>Technical Specifications — Thundermail</title>
-    <meta name="description" content="Technical specifications for the Thundermail subscription.">
+    <title>Spécifications techniques — Thundermail</title>
+    <meta name="description" content="Spécifications techniques pour l’abonnement à Thundermail.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Thunderbird">
     <meta property="og:locale" content="fr">
     <meta property="og:image" content="/media/img/thunderbird/thunderbird-256.png">
-    <meta property="og:title" content="Technical Specifications — Thundermail">
-    <meta property="og:description" content="Technical specifications for the Thundermail subscription.">
+    <meta property="og:title" content="Spécifications techniques — Thundermail">
+    <meta property="og:description" content="Spécifications techniques pour l’abonnement à Thundermail.">
     <meta property="fb:page_id" content="348169218537151">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:domain" content="thunderbird.net">
@@ -155,113 +155,113 @@
   
 <div class="top-level">
   <section id="tech-specs" class="primary-block">
-    <h1>Subscription Technical Specs</h1>
+    <h1>Spécifications techniques de l’abonnement</h1>
 
     <p class="intro">
-      Here is a plain look at what's under the hood of Thundermail: how it connects, what's included, where your data lives, and how it's protected. If something below doesn't answer your question, our <a href="https://support.tb.pro/">support team</a> is happy to help.
+      Voici un aperçu du fonctionnement de Thundermail : comment il se connecte, ce qui est inclus, où stockent vos données et comment elles sont protégées. Si un des éléments ci-dessous ne répond pas à votre question, notre <a href="https://support.tb.pro/">équipe d'assistance</a> se fera un plaisir de vous aider.
     </p>
 
     <details class="spec-group">
-      <summary>Thundermail Features</summary>
+      <summary>Fonctionnalités de Thundermail</summary>
       <dl>
-        <dt>Protocols</dt>
-        <dd>Supports IMAP4rev1/rev2 over TLS, authenticated SMTP submission, and JMAP for Mail (RFC 8621) over HTTPS. JMAP batches operations and supports push updates, reducing round trips on high-latency connections.</dd>
-        <dt>Inbox model</dt>
-        <dd>Aliases and custom-domain addresses map to one mailbox rather than separate accounts. Use server-side Sieve rules or client filters to sort messages by recipient address.</dd>
-        <dt>Spam detection</dt>
-        <dd>Powered by Stalwart; classifies inbound mail server-side using rules, reputation signals, and statistical analysis. Thundermail tunes the scoring to reduce false positives.</dd>
+        <dt>Protocoles</dt>
+        <dd>Prise en charge d’IMAP4rev1/rev2 via TLS, de la soumission SMTP authentifiée et de JMAP pour le courrier (RFC 8621) via HTTPS. JMAP traite les opérations par lots et prend en charge les mises à jour push, réduisant ainsi les allers-retours sur les connexions à forte latence.</dd>
+        <dt>Modèle de boîte de réception</dt>
+        <dd>Les alias et les adresses de domaines personnalisés sont mappés sur une seule boîte aux lettres plutôt que sur des comptes séparés. Utiliser des règles Sieve côté serveur ou des filtres client pour trier les messages par adresse des destinataires.</dd>
+        <dt>Détection de contenu indésirable</dt>
+        <dd>Propulsé par Stalward ; classe le courrier entrant côté serveur à l’aide de règles, de signaux de réputation et d’analyses statistiques. Thundermail ajuste le score pour réduire les faux positifs.</dd>
         <dt>Webmail</dt>
-        <dd>Open-source (MPL 2.0) JMAP web client with a browser-local SQLite cache backed by IndexedDB. Early alpha became available in July 2026.</dd>
-        <dt>SMTP Mail Relay</dt>
-        <dd>Authenticated SMTP submission is available on port 465 with implicit TLS and port 587 with STARTTLS. App passwords let clients, devices, and services send without using the main account password.</dd>
-        <dt>Server-side Filtering</dt>
-        <dd>Supports ManageSieve (RFC 5804) for uploading and activating server-side Sieve scripts from a compatible client. Rules execute at delivery time, even while your mail clients are offline.</dd>
-        <dt>Unlimited calendars</dt>
-        <dd>No plan-level limit on calendar count. Synchronize via CalDAV (RFC 4791) or JMAP for Calendars, whose event model is JSCalendar; the JMAP calendar extension is currently an IETF Internet-Draft.</dd>
-        <dt>Unlimited contacts</dt>
-        <dd>No plan-level limit on contact count. Synchronize via CardDAV (RFC 6352) or JMAP for Contacts (RFC 9610), whose ContactCard objects use the JSContact format (RFC 9553).</dd>
+        <dd>Client web JMAP open source (MPL 2.0) avec un cache SQLite local au navigateur soutenu par IndexedDB. La version alpha anticipée est disponible en juillet 2026.</dd>
+        <dt>relais SMTP</dt>
+        <dd>L’envoi de SMTP authentifiés est disponible sur le port 465 avec TLS implicite et le port 587 avec STARTTLS. Les mots de passe pour les applications permettent aux clients, appareils et services d’envoyer des messages sans utiliser le mot de passe du compte principal.</dd>
+        <dt>Filtrage côté serveur</dt>
+        <dd>Prise en charge de GérerSieve (RFC 5804) pour l’envoi et l’activation de scripts Sieve côté serveur depuis un client compatible. Les règles s’exécutent au moment de la distribution, même lorsque vos clients de messagerie sont hors connexion.</dd>
+        <dt>Agendas illimités</dt>
+        <dd>Aucune limite au niveau du forfait pour le nombre d’agendas. Synchroniser via CalDAV (RFC 4791) ou JMAP pour les agendas, dont le modèle d’évènement est JSCalendar ; l’extension d’agenda JMAP est actuellement un IETF Internet-Draft.</dd>
+        <dt>Nombre illimité de contacts</dt>
+        <dd>Aucune limite du nombre de contacts au niveau du forfait. Synchroniser via CardDAV (RFC 6352) ou JMAP pour les contacts (RFC 9610), dont les objets ContactCard utilisent le format JSContact (RFC 9553).</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Addresses & domains</summary>
+      <summary>Adresses et domaines</summary>
       <dl>
-        <dt>Custom domains</dt>
-        <dd>Bring up to three domains. Setup is guided, but DNS remains customer-managed: activation requires MX plus three hosted-DKIM CNAMEs; the wizard also supplies SPF, DMARC, service-discovery SRV, MTA-STS, and TLS-RPT records.</dd>
-        <dt>Aliases</dt>
-        <dd>Aliases are additional delivery addresses on the same mailbox, not separate accounts. A matching @tb.pro address is provisioned automatically with your primary @thundermail.com address; custom-domain addresses are managed separately.</dd>
-        <dt>Catch-all aliases and + addressing</dt>
-        <dd>Create one catch-all per verified custom domain to receive mail for otherwise undefined local parts. Catch-all is not available on the shared @thundermail.com or @tb.pro domains.</dd>
+        <dt>Domaines personnalisés</dt>
+        <dd>Apportez jusqu’à trois domaines. La configuration est guidée, mais le DNS reste géré par le client : l’activation nécessite MX plus trois CNAME DKIM hébergés ; l’assistant fournit également les enregistrements SPF, DMARC, service-discovery SRV, MTA-STS et TLS-RPT.</dd>
+        <dt>Alias</dt>
+        <dd>Les alias sont des adresses de livraison supplémentaires sur la même boîte aux lettres, ne sont pas des comptes séparés. Une adresse @tb.pro correspondante est automatiquement configurée avec votre adresse principale @thundermail.com. Les adresses custom-domain sont gérées séparément.</dd>
+        <dt>Alias collecteurs et adressages +</dt>
+        <dd>Créez un domaine personnalisé pour recevoir du courrier pour les parties locales non définies par ailleurs. Fourre-tout n’est pas disponible sur les domaines partagés @thundermail.com ou @tb.pro.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Appointment</summary>
+      <summary>rendez-vous</summary>
       <dl>
-        <dt>External calendar connection</dt>
-        <dd>Connect a CalDAV account via one-click "Connect with Thundermail" button or by server URL and credentials. Appointment performs service discovery, reads busy time, and writes confirmed bookings back to the source calendar; it is scheduling integration, not full calendar replication.</dd>
-        <dt>Availability rules</dt>
-        <dd>Recurring weekly rules support multiple time ranges per weekday and a selected time zone. One-off date overrides and blackout dates are not currently supported.</dd>
-        <dt>Booking window</dt>
-        <dd>Choose immediate, 12-hour, or 1-5-day minimum notice and a 1-4-week booking horizon. Bounds use elapsed clock time, not business-day calculations.</dd>
-        <dt>Meeting duration</dt>
-        <dd>Each schedule uses one fixed duration: 15, 30, 45, 60, 75, or 90 minutes. Slots are generated back-to-back after conflict filtering.</dd>
-        <dt>Unified view</dt>
-        <dd>The week view overlays connected-calendar events, pending booking requests, and computed free slots. Manage your scheduled bookings without accidentally editing your calendar items.</dd>
-        <dt>Booking management</dt>
-        <dd>Owners can approve or decline requests, enable automatic confirmation, and cancel bookings. Rescheduling and modification are not yet supported.</dd>
-        <dt>Booking link</dt>
-        <dd>Public booking pages require no visitor account and use a customizable, rotatable apt.mt slug; rotating it invalidates the previous URL.</dd>
-        <dt>Video meetings</dt>
-        <dd>Zoom connects through OAuth; each confirmed booking can create a distinct Zoom meeting and join URL. A static meeting URL is also supported.</dd>
+        <dt>Connexion d’un agenda externe</dt>
+        <dd>Connectez un compte CalDAV via le bouton « Se connecter avec Thundermail » en un clic ou via l’adresse du serveur et les informations d’identification. Rendez-vous effectue une découverte de service, lit les heures d’activité et réinscrit les réservations confirmées dans l’agenda source. il s’agit de planifier l’intégration, et non la réplication complète de l’agenda.</dd>
+        <dt>Règles de disponibilité</dt>
+        <dd>Les règles hebdomadaires récurrentes prennent en charge plusieurs plages horaires par jour ouvré et un fuseau horaire sélectionné. Les remplacements de dates ponctuels et les dates d’interdiction ne sont actuellement pas pris en charge.</dd>
+        <dt>Période de réservation</dt>
+        <dd>Vous pouvez choisir parmi « Immédiat », « 12 heures », un « avis minimum » de 1 à 5 jours et un horizon de réservation de 1 à 4 semaines. Les limites utilisent le temps écoulé, non en jours ouvrés.</dd>
+        <dt>Durée de la réunion</dt>
+        <dd>Chaque programme utilise une durée fixe : 15, 30, 45, 60, 75 ou 90 minutes. Les slots sont générés dos à dos après un filtrage des conflits.</dd>
+        <dt>Vue unifiée</dt>
+        <dd>La vue hebdomadaire recouvre les évènements de l’agenda connecté, les demandes de réservation en attente et les créneaux disponibles. Gérez vos réservations sans modifier accidentellement des éléments de votre agenda.</dd>
+        <dt>Gestion des réservations</dt>
+        <dd>Les propriétaires peuvent approuver ou refuser des demandes, activer la confirmation automatique et annuler des réservations. La replanification et les modifications ne sont pas encore prises en charge.</dd>
+        <dt>Lien de réservation</dt>
+        <dd>Les pages publiques de réservation ne nécessitent pas de compte visiteur et utilisent un identifiant apt.mt personnalisable et tournant ; sa rotation invalide l’URL précédente.</dd>
+        <dt>Visioconférences</dt>
+        <dd>Zoom se connecte via OAuth. chaque réservation confirmée peut créer une réunion Zoom distincte et une URL de participation. Les URL de réunion statiques sont également prises en charge.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Storage</summary>
+      <summary>Stockage</summary>
       <dl>
-        <dt>Mail storage</dt>
-        <dd>The Early Bird plan includes 30 GB per inbox; internally this is a 30 GiB Stalwart quota, with usage reported by the mail server.</dd>
-        <dt>Send storage</dt>
-        <dd>The Early Bird plan includes 60 GB of Send storage (60,000,000,000 bytes), with a 20 GB maximum per file.</dd>
+        <dt>Stockage du courrier</dt>
+        <dd>Le forfait Early Bird comprend 30 Go par boîte de réception ; en interne, il s’agit d’un quota de 30 GiO, dont l’utilisation est rapportée par le serveur de courrier.</dd>
+        <dt>Stockage d’envoi</dt>
+        <dd>Le forfait Early Bird comprend 60 Go de stockage Send (60 000 000 000 d’octets), avec un maximum de 20 Go par fichier.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Bundled services</summary>
+      <summary>Services inclus</summary>
       <dl>
-        <dt>Appointment</dt>
-        <dd>Appointment is included with the subscription, providing availability sharing and self-service scheduling to reduce booking coordination by email.</dd>
-        <dt>Send</dt>
-        <dd>Send is included for end-to-end encrypted file sharing. Before upload, every file is encrypted with a unique 256-bit AES-GCM key; that key is wrapped with a per-folder 256-bit AES-KW key, and neither is stored in plaintext on the server.</dd>
+        <dt>rendez-vous</dt>
+        <dd>L’option Rendez-vous est incluse dans l’abonnement, ce qui permet un partage de la disponibilité et une planification en libre-service afin de réduire la synchronisation des réservations par e-mail.</dd>
+        <dt>Envoyer</dt>
+        <dd>L’envoi est inclus pour le partage de fichiers chiffrés de bout en bout. Avant l’envoi, chaque fichier est chiffré avec une clé AES-GCM unique de 256 bits. cette clé est inclue dans une clé AES-kw de 256 bits par dossier, et aucune de ces clés n’est stockée en texte brut sur le serveur.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Privacy & security</summary>
+      <summary>Vie privée et sécurité</summary>
       <dl>
-        <dt>Data hosting</dt>
-        <dd>All of your Thundermail data, including messages, calendars, contacts, Appointment bookings, and Send files, is stored on infrastructure located in Germany (eu-central-1).</dd>
-        <dt>App passwords</dt>
-        <dd>Managed from the account dashboard. OAuth2-capable clients use Thunderbird Accounts sign-in. Legacy clients share one replaceable app password, stored only as an Argon2 hash; replacing it invalidates every client using it, and plaintext cannot be recovered.</dd>
-        <dt>2-Factor Authentication</dt>
-        <dd>Protect your account with authenticator-app TOTP (RFC 6238) and one-time recovery codes. SMS and email recovery are not supported.</dd>
+        <dt>Hébergement de données</dt>
+        <dd>Toutes vos données Thundermail, y compris les messages, les agendas, les contacts, les prises de rendez-vous et l’envoi de fichiers, sont stockées sur une infrastructure située en Allemagne (eu-central-1)</dd>
+        <dt>Mots de passe d’application</dt>
+        <dd>Géré depuis le tableau de bord du compte. Les clients OAuth2-capables utilisent la connexion à un compte Thunderbird. Les clients obsolètes partagent un mot de passe d’application remplaçable, stocké uniquement sous forme d’empreinte Argon2 ; son remplacement invalide tous les clients qui l’utilisent et le texte brut ne peut pas être récupéré.</dd>
+        <dt>Authentification à deux facteurs</dt>
+        <dd>Protégez votre compte avec le TOTP de l’application d’authentification (RFC 6238) et des codes de récupération à usage unique. La récupération par SMS ou e-mail n’est pas prise en charge.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Access & setup</summary>
+      <summary>Accès et configuration</summary>
       <dl>
-        <dt>Thunderbird desktop</dt>
-        <dd>Beginning with Thunderbird 153 ESR, Account Hub provides one-click OAuth2 setup. The integration ships as a bundled system extension, so no separate add-on install is required; mail still uses IMAP and SMTP over TLS.</dd>
-        <dt>Mobile apps</dt>
-        <dd>Thunderbird for Android connects over IMAP and SMTP with TLS and OAuth2. JMAP support on Android is not yet shipped.</dd>
+        <dt>Thunderbird pour ordinateur</dt>
+        <dd>À partir de Thunderbird 153 ESR, Account Hub permet de configurer OAuth2 en un clic. L’intégration est fournie sous la forme d’une extension système, aucune installation de module complémentaire n’est donc nécessaire. le courrier utilise toujours IMAP et SMTP sur TLS.</dd>
+        <dt>Applications mobiles</dt>
+        <dd>Thunderbird pour Android se connecte via IMAP et SMTP avec TLS et OAuth2. La prise en charge de JMAP sur Android n’est pas encore disponible.</dd>
         <dt>Webmail</dt>
-        <dd>Access webmail from the account dashboard using Thunderbird Accounts/OIDC; no client configuration or app password is required.</dd>
-        <dt>Third-party clients</dt>
-        <dd>Use IMAP on port 993 plus SMTP on port 465 over TLS, or JMAP Mail/Submission over HTTPS on port 443. OAuth2 is preferred; app passwords support legacy clients. POP is not offered.</dd>
-        <dt>Onboarding</dt>
-        <dd>The dashboard QR code imports TLS, OAuth2, server, username, and identity settings into Thunderbird for Android; it embeds no password or token. Thunderbird 153+ uses Account Hub for one-click desktop setup; custom-domain DNS remains guided and manual.</dd>
+        <dd>accéder à la messagerie web depuis le tableau de bord du compte en utilisant Thunderbird Accounts/OIDC ; aucun mot de passe de configuration client ou d’application n’est nécessaire.</dd>
+        <dt>Clients tiers</dt>
+        <dd>Utilisez IMAP sur le port 993 plus SMTP sur le port 465 via TLS, ou JMAP Mail/Submission via HTTPS sur le port 443. OAuth2 est préféré ; les mots de passe d’application prennent en charge les clients obsolètes. POP n’est pas proposé.</dd>
+        <dt>Accueil</dt>
+        <dd>Le code QR du tableau de bord importe les paramètres TLS, OAuth2, le serveur, le nom d’utilisateur et l’identité dans Thunderbird pour Android. il n’inclut ni mot de passe ni jeton. Thunderbird 153 et plus utilise Account Hub pour la configuration sur ordinateur en un clic. Le DNS de custom-domain reste guide et manuel.</dd>
       </dl>
     </details>
   </section>
@@ -367,11 +367,11 @@
       <a href="/fr/send">Send</a>
     </div>
     <div class="additional-tbpro-links">
-      <a href="https://status.tb.pro/">Status</a>
+      <a href="https://status.tb.pro/">État</a>
       <span>|</span>
-      <a href="https://support.tb.pro/">Need help? Visit Support</a>
+      <a href="https://support.tb.pro/">Besoin d’aide ? Consultez l’assistance</a>
       <span>|</span>
-      <a href="https://ideas.tb.pro">Ideas?</a>
+      <a href="https://ideas.tb.pro">Des idées ?</a>
     </div>
   </div>
 

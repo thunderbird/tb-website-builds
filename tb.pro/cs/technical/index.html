@@ -7,14 +7,14 @@
     
 
     
-    <title>Technical Specifications — Thundermail</title>
-    <meta name="description" content="Technical specifications for the Thundermail subscription.">
+    <title>Technické specifikace — Thundermail</title>
+    <meta name="description" content="Technické specifikace předplatného Thundermailu.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Thunderbird">
     <meta property="og:locale" content="cs">
     <meta property="og:image" content="/media/img/thunderbird/thunderbird-256.png">
-    <meta property="og:title" content="Technical Specifications — Thundermail">
-    <meta property="og:description" content="Technical specifications for the Thundermail subscription.">
+    <meta property="og:title" content="Technické specifikace — Thundermail">
+    <meta property="og:description" content="Technické specifikace předplatného Thundermailu.">
     <meta property="fb:page_id" content="348169218537151">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:domain" content="thunderbird.net">
@@ -155,113 +155,113 @@
   
 <div class="top-level">
   <section id="tech-specs" class="primary-block">
-    <h1>Subscription Technical Specs</h1>
+    <h1>Technické specifikace pro předplatné</h1>
 
     <p class="intro">
-      Here is a plain look at what's under the hood of Thundermail: how it connects, what's included, where your data lives, and how it's protected. If something below doesn't answer your question, our <a href="https://support.tb.pro/">support team</a> is happy to help.
+      Zde je jednoduchý pohled na to, co se skrývá pod kapotou Thundermailu: jak se připojuje, co obsahuje, kde jsou vaše data a jak jsou chráněna. Pokud nic nenalezne odpověď na váš dotaz, náš <a href="https://support.tb.pro/">tým podpory</a> vám rád pomůže.
     </p>
 
     <details class="spec-group">
-      <summary>Thundermail Features</summary>
+      <summary>Funkce Thundermailu</summary>
       <dl>
-        <dt>Protocols</dt>
-        <dd>Supports IMAP4rev1/rev2 over TLS, authenticated SMTP submission, and JMAP for Mail (RFC 8621) over HTTPS. JMAP batches operations and supports push updates, reducing round trips on high-latency connections.</dd>
-        <dt>Inbox model</dt>
-        <dd>Aliases and custom-domain addresses map to one mailbox rather than separate accounts. Use server-side Sieve rules or client filters to sort messages by recipient address.</dd>
-        <dt>Spam detection</dt>
-        <dd>Powered by Stalwart; classifies inbound mail server-side using rules, reputation signals, and statistical analysis. Thundermail tunes the scoring to reduce false positives.</dd>
+        <dt>Protokoly</dt>
+        <dd>Podporuje IMAP4rev1/rev2 přes TLS, ověřené odesílání přes SMTP a JMAP pro poštu (RFC 8621) přes HTTPS. JMAP dávkuje operace a podporuje aktualizace push, čímž omezuje nutnost opakovaného zadávání chyb u spojení s velkou latencí.</dd>
+        <dt>Model s doručenou poštou</dt>
+        <dd>Aliasy a vlastní doménové adresy jsou mapovány do jedné poštovní schránky, nikoli do samostatných účtů. Pomocí pravidel Sieve na straně serveru nebo klientských filtrů seřaďte zprávy podle adresy příjemce.</dd>
+        <dt>Detekce spamu</dt>
+        <dd>Běží na Stalwart; klasifikuje příchozí poštu na straně serveru pomocí pravidel, signálů reputace a statistické analýzy. Thundermail upravuje hodnocení tak, aby omezilo počet falešných poplachů.</dd>
         <dt>Webmail</dt>
-        <dd>Open-source (MPL 2.0) JMAP web client with a browser-local SQLite cache backed by IndexedDB. Early alpha became available in July 2026.</dd>
+        <dd>Open-source (MPL 2.0) webový klient JMAP s mezipaměťí SQLite podporovanou IndexedDB. První alfa verze byla dostupná od července 2026.</dd>
         <dt>SMTP Mail Relay</dt>
-        <dd>Authenticated SMTP submission is available on port 465 with implicit TLS and port 587 with STARTTLS. App passwords let clients, devices, and services send without using the main account password.</dd>
-        <dt>Server-side Filtering</dt>
-        <dd>Supports ManageSieve (RFC 5804) for uploading and activating server-side Sieve scripts from a compatible client. Rules execute at delivery time, even while your mail clients are offline.</dd>
-        <dt>Unlimited calendars</dt>
-        <dd>No plan-level limit on calendar count. Synchronize via CalDAV (RFC 4791) or JMAP for Calendars, whose event model is JSCalendar; the JMAP calendar extension is currently an IETF Internet-Draft.</dd>
-        <dt>Unlimited contacts</dt>
-        <dd>No plan-level limit on contact count. Synchronize via CardDAV (RFC 6352) or JMAP for Contacts (RFC 9610), whose ContactCard objects use the JSContact format (RFC 9553).</dd>
+        <dd>Autentizované odesílání SMTP serveru je dostupné na portu 465 s implicitním TLS a portu 587 s STARTTLS. Hesla aplikací umožňují klientům, zařízením a službám odesílat bez hlavního hesla účtu.</dd>
+        <dt>Filtrování na straně serveru</dt>
+        <dd>Podporuje ManageSieve (RFC 5804) pro nahrávání a spouštění skriptů Sieve na straně serveru z kompatibilního klienta. Pravidla jsou platná při doručování, i když jsou poštovní klienti offline.</dd>
+        <dt>Neomezený počet kalendářů</dt>
+        <dd>Na úrovni plánu není žádný limit pro počet kalendářů. Synchronizace pomocí CalDAV (RFC 4791) nebo JMAP pro kalendáře, jejichž model události je JSCalendar; rozšíření kalendáře JMAP je aktuálně IETF Internet-Draft.</dd>
+        <dt>Neomezený počet kontaktů</dt>
+        <dd>Počet kontaktů není na úrovni plánu omezen. Synchronizujte pomocí CardDAV (RFC 6352) nebo JMAP pro kontakty (RFC 9610), jejichž objekty ContactCard používají formát JSContact (RFC 9553).</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Addresses & domains</summary>
+      <summary>Adresy a domény</summary>
       <dl>
-        <dt>Custom domains</dt>
-        <dd>Bring up to three domains. Setup is guided, but DNS remains customer-managed: activation requires MX plus three hosted-DKIM CNAMEs; the wizard also supplies SPF, DMARC, service-discovery SRV, MTA-STS, and TLS-RPT records.</dd>
-        <dt>Aliases</dt>
-        <dd>Aliases are additional delivery addresses on the same mailbox, not separate accounts. A matching @tb.pro address is provisioned automatically with your primary @thundermail.com address; custom-domain addresses are managed separately.</dd>
-        <dt>Catch-all aliases and + addressing</dt>
-        <dd>Create one catch-all per verified custom domain to receive mail for otherwise undefined local parts. Catch-all is not available on the shared @thundermail.com or @tb.pro domains.</dd>
+        <dt>Vlastní domény</dt>
+        <dd>Můžete použít až tři domény. Nastavení je s průvodcem, ale DNS zůstává ve správě zákazníka: k aktivaci je potřeba MX a tři hostované DKIM CNAME; průvodce také poskytne záznamy SPF, DMARC, service-discovery SRV, MTA-STS a TLS-RPT.</dd>
+        <dt>Aliasy</dt>
+        <dd>Aliasy jsou další doručovací adresy ve stejné schránce, ne samostatné účty. Odpovídající adrese @tb.pro je automaticky přidělena vaše primární adresa @thundermail.com; adresy vlastních domén jsou spravovány samostatně.</dd>
+        <dt>Všeobecné aliasy a adresování</dt>
+        <dd>Pro každou ověřenou vlastní doménu vytvořte jeden doménový koš na příjem pošty pro jinak nedefinované místní části. Catch-all není dostupný na sdílených doménách @thundermail.com nebo @tb.pro.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Appointment</summary>
+      <summary>Jmenování</summary>
       <dl>
-        <dt>External calendar connection</dt>
-        <dd>Connect a CalDAV account via one-click "Connect with Thundermail" button or by server URL and credentials. Appointment performs service discovery, reads busy time, and writes confirmed bookings back to the source calendar; it is scheduling integration, not full calendar replication.</dd>
-        <dt>Availability rules</dt>
-        <dd>Recurring weekly rules support multiple time ranges per weekday and a selected time zone. One-off date overrides and blackout dates are not currently supported.</dd>
-        <dt>Booking window</dt>
-        <dd>Choose immediate, 12-hour, or 1-5-day minimum notice and a 1-4-week booking horizon. Bounds use elapsed clock time, not business-day calculations.</dd>
-        <dt>Meeting duration</dt>
-        <dd>Each schedule uses one fixed duration: 15, 30, 45, 60, 75, or 90 minutes. Slots are generated back-to-back after conflict filtering.</dd>
-        <dt>Unified view</dt>
-        <dd>The week view overlays connected-calendar events, pending booking requests, and computed free slots. Manage your scheduled bookings without accidentally editing your calendar items.</dd>
-        <dt>Booking management</dt>
-        <dd>Owners can approve or decline requests, enable automatic confirmation, and cancel bookings. Rescheduling and modification are not yet supported.</dd>
-        <dt>Booking link</dt>
-        <dd>Public booking pages require no visitor account and use a customizable, rotatable apt.mt slug; rotating it invalidates the previous URL.</dd>
-        <dt>Video meetings</dt>
-        <dd>Zoom connects through OAuth; each confirmed booking can create a distinct Zoom meeting and join URL. A static meeting URL is also supported.</dd>
+        <dt>Připojení externího kalendáře</dt>
+        <dd>Připojte účet CalDAV jedním klepnutím na tlačítko "Připojit k Thundermailu" nebo pomocí URL serveru a přihlašovacích údajů. Appointment provádí vyhledávání služeb, čas zaneprázdnění a zapisuje potvrzené rezervace zpět do zdrojového kalendáře; Jedná se o integraci plánování, ne o plnou replikaci kalendáře.</dd>
+        <dt>Pravidla dostupnosti</dt>
+        <dd>Opakovaná týdenní pravidla podporují více časových rozsahů pro den v týdnu a vybranou časovou zónu. Jednorázové přepsání data a data blackoutu nejsou v současné době podporovány.</dd>
+        <dt>Rezervační okno</dt>
+        <dd>Vyberte si okamžité upozornění, 12 hodin nebo minimálně 1-5 dní předem a rezervační horizont 1-4 týdny. Hranice používá uplynulý čas, ne výpočet obchodních dnů.</dd>
+        <dt>Délka schůzky</dt>
+        <dd>Každý plán používá jednu pevnou dobu trvání: 15, 30, 45, 60, 75 nebo 90 minut. Automaty jsou generovány postupně po filtrování konfliktů.</dd>
+        <dt>Jednotné zobrazení</dt>
+        <dd>Týdenní zobrazení překrývá události připojeného kalendáře, čekající požadavky na rezervaci a vypočtená volná místa. Spravujte své naplánované rezervace bez nechtěné úpravy položek v kalendáři.</dd>
+        <dt>Správa rezervací</dt>
+        <dd>Vlastníci mohou schvalovat či zamítat požadavky, povolit automatické potvrzování a rušit rezervace. Změna plánu a úpravy zatím nejsou podporovány.</dd>
+        <dt>Odkaz na rezervaci</dt>
+        <dd>Stránky pro veřejné rezervace nevyžadují účet návštěvníka a používají přizpůsobitelný, otočitelný URL apt.mt; jejím otočením zneplatní předchozí URL.</dd>
+        <dt>Videokonference</dt>
+        <dd>Zoom se připojuje přes OAuth; každá potvrzená rezervace může vytvořit samostatnou schůzku a připojit se k ní. Podporované je také statické URL schůzky.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Storage</summary>
+      <summary>Úložiště</summary>
       <dl>
-        <dt>Mail storage</dt>
-        <dd>The Early Bird plan includes 30 GB per inbox; internally this is a 30 GiB Stalwart quota, with usage reported by the mail server.</dd>
-        <dt>Send storage</dt>
-        <dd>The Early Bird plan includes 60 GB of Send storage (60,000,000,000 bytes), with a 20 GB maximum per file.</dd>
+        <dt>Úložiště pošty</dt>
+        <dd>Předplatné Early Bird zahrnuje 30 GB pro každou doručenou poštu; interně je to 30 GiB Stalwart kvóta, přičemž využití je hlášeno poštovním serverem.</dd>
+        <dt>Odeslat úložiště</dt>
+        <dd>Plán Early Bird zahrnuje 60 GB úložiště pro Send (60 000 000 000 bajtů), s maximálně 20 GB na soubor.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Bundled services</summary>
+      <summary>Balíček služeb</summary>
       <dl>
-        <dt>Appointment</dt>
-        <dd>Appointment is included with the subscription, providing availability sharing and self-service scheduling to reduce booking coordination by email.</dd>
-        <dt>Send</dt>
-        <dd>Send is included for end-to-end encrypted file sharing. Before upload, every file is encrypted with a unique 256-bit AES-GCM key; that key is wrapped with a per-folder 256-bit AES-KW key, and neither is stored in plaintext on the server.</dd>
+        <dt>Jmenování</dt>
+        <dd>Schůzka je zahrnuta v předplatném a umožňuje sdílení dostupnosti a samoobslužné plánování pro snížení koordinace rezervací pomocí e-mailu.</dd>
+        <dt>Odeslat</dt>
+        <dd>Funkce Send je zahrnuta pro end-to-end šifrované sdílení souborů. Před nahráním je každý soubor zašifrován unikátním 256-bitovým klíčem AES-GCM; tento klíč je zabalen s 256-bitovým klíčem AES-KW pro každou složku a žádný z nich není na serveru uložen v prostém textu.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Privacy & security</summary>
+      <summary>Soukromí a zabezpečení</summary>
       <dl>
-        <dt>Data hosting</dt>
-        <dd>All of your Thundermail data, including messages, calendars, contacts, Appointment bookings, and Send files, is stored on infrastructure located in Germany (eu-central-1).</dd>
-        <dt>App passwords</dt>
-        <dd>Managed from the account dashboard. OAuth2-capable clients use Thunderbird Accounts sign-in. Legacy clients share one replaceable app password, stored only as an Argon2 hash; replacing it invalidates every client using it, and plaintext cannot be recovered.</dd>
-        <dt>2-Factor Authentication</dt>
-        <dd>Protect your account with authenticator-app TOTP (RFC 6238) and one-time recovery codes. SMS and email recovery are not supported.</dd>
+        <dt>Datový hosting</dt>
+        <dd>Všechna vaše data v Thundermailu, včetně zpráv, kalendářů, kontaktů, rezervovaných událostí a souborů služby Send, jsou uložena na infrastruktuře umístěné v Německu (eu-central-1).</dd>
+        <dt>Hesla aplikací</dt>
+        <dd>Spravováno z nástěnky účtu. Klienti podporující protokol OAuth2 se přihlašují pomocí účtu Thunderbirdu. Zastaralí klienti sdílejí jedno vyměnitelné heslo aplikace, které je uložené pouze jako Argon2 hash; Jeho nahrazení způsobí neplatnost každého klienta, který jej používá a holý text již nelze obnovit.</dd>
+        <dt>Dvoufaktorová autentizace</dt>
+        <dd>Chraňte svůj účet pomocí TOTP (RFC 6238) a jednorázových obnovovacích kódů. Obnova SMS a e-mailových zpráv není podporována.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Access & setup</summary>
+      <summary>Přístup a nastavení</summary>
       <dl>
-        <dt>Thunderbird desktop</dt>
-        <dd>Beginning with Thunderbird 153 ESR, Account Hub provides one-click OAuth2 setup. The integration ships as a bundled system extension, so no separate add-on install is required; mail still uses IMAP and SMTP over TLS.</dd>
-        <dt>Mobile apps</dt>
-        <dd>Thunderbird for Android connects over IMAP and SMTP with TLS and OAuth2. JMAP support on Android is not yet shipped.</dd>
+        <dt>Thunderbird pro počítač</dt>
+        <dd>Počínaje Thunderbirdem 153 ESR poskytuje Account Hub nastavení OAuth2 jediným klepnutím. Integrace je dodávána jako přibalené systémové rozšíření, není tedy vyžadována instalace žádné samostatné doplňku; mail stále používá IMAP a SMTP přes TLS.</dd>
+        <dt>Mobilní aplikace</dt>
+        <dd>Thunderbird pro Android se připojuje přes IMAP a SMTP, TLS a OAuth2. Podpora JMAP na Androidu ještě není dostupná.</dd>
         <dt>Webmail</dt>
-        <dd>Access webmail from the account dashboard using Thunderbird Accounts/OIDC; no client configuration or app password is required.</dd>
-        <dt>Third-party clients</dt>
-        <dd>Use IMAP on port 993 plus SMTP on port 465 over TLS, or JMAP Mail/Submission over HTTPS on port 443. OAuth2 is preferred; app passwords support legacy clients. POP is not offered.</dd>
-        <dt>Onboarding</dt>
-        <dd>The dashboard QR code imports TLS, OAuth2, server, username, and identity settings into Thunderbird for Android; it embeds no password or token. Thunderbird 153+ uses Account Hub for one-click desktop setup; custom-domain DNS remains guided and manual.</dd>
+        <dd>Přistupujte k poště z nástěnky účtu pomocí účtu Thunderbirdu/OIDC; není vyžadována žádná konfigurace klienta ani heslo aplikace.</dd>
+        <dt>Klienti třetích stran</dt>
+        <dd>Použít IMAP na portu 993 plus SMTP na portu 465 přes TLS, nebo JMAP Mail/Submission přes HTTPS na portu 443. Preferováno OAuth2; hesla aplikací podporují starší klienty. POP není nabízen.</dd>
+        <dt>Úvodní průvodce</dt>
+        <dd>QR kód na nástěnce naimportuje TLS, OAuth2, server, uživatelské jméno a identitu do Thunderbirdu pro Android. nemá vložené žádné heslo ani token. Thunderbird 153+ používá pro nastavení plochy jedním klepnutím Centrum účtů; DNS vlastní domény zůstává řízené a manuální.</dd>
       </dl>
     </details>
   </section>
@@ -367,11 +367,11 @@
       <a href="/cs/send">Send</a>
     </div>
     <div class="additional-tbpro-links">
-      <a href="https://status.tb.pro/">Status</a>
+      <a href="https://status.tb.pro/">Stav</a>
       <span>|</span>
-      <a href="https://support.tb.pro/">Need help? Visit Support</a>
+      <a href="https://support.tb.pro/">Potřebujete pomoc? Navštivte podporu</a>
       <span>|</span>
-      <a href="https://ideas.tb.pro">Ideas?</a>
+      <a href="https://ideas.tb.pro">Nápady?</a>
     </div>
   </div>
 

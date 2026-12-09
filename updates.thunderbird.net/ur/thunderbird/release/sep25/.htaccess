@@ -1,0 +1,2 @@
+RewriteEngine On
+RewriteRule .* /ur/thunderbird/release/sep25r/ [R]

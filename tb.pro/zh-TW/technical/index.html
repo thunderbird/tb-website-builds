@@ -7,14 +7,14 @@
     
 
     
-    <title>Technical Specifications — Thundermail</title>
-    <meta name="description" content="Technical specifications for the Thundermail subscription.">
+    <title>技術規格 — Thundermail</title>
+    <meta name="description" content="Thundermail 訂閱方案的技術規格。">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Thunderbird">
     <meta property="og:locale" content="zh_TW">
     <meta property="og:image" content="/media/img/thunderbird/thunderbird-256.png">
-    <meta property="og:title" content="Technical Specifications — Thundermail">
-    <meta property="og:description" content="Technical specifications for the Thundermail subscription.">
+    <meta property="og:title" content="技術規格 — Thundermail">
+    <meta property="og:description" content="Thundermail 訂閱方案的技術規格。">
     <meta property="fb:page_id" content="348169218537151">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:domain" content="thunderbird.net">
@@ -155,80 +155,80 @@
   
 <div class="top-level">
   <section id="tech-specs" class="primary-block">
-    <h1>Subscription Technical Specs</h1>
+    <h1>訂閱服務的技術規格</h1>
 
     <p class="intro">
       Here is a plain look at what's under the hood of Thundermail: how it connects, what's included, where your data lives, and how it's protected. If something below doesn't answer your question, our <a href="https://support.tb.pro/">support team</a> is happy to help.
     </p>
 
     <details class="spec-group">
-      <summary>Thundermail Features</summary>
+      <summary>Thundermail 功能</summary>
       <dl>
-        <dt>Protocols</dt>
-        <dd>Supports IMAP4rev1/rev2 over TLS, authenticated SMTP submission, and JMAP for Mail (RFC 8621) over HTTPS. JMAP batches operations and supports push updates, reducing round trips on high-latency connections.</dd>
+        <dt>通訊協定</dt>
+        <dd>支援以 TLS 使用 IMAP4rev1/rev2、驗證身分後的 SMTP 寄件，以及透過 HTTPS 使用 JMAP for Mail（RFC 8621）。JMAP 可批次處理操作並支援推播更新，減少高延遲連線的往返次數。</dd>
         <dt>Inbox model</dt>
         <dd>Aliases and custom-domain addresses map to one mailbox rather than separate accounts. Use server-side Sieve rules or client filters to sort messages by recipient address.</dd>
-        <dt>Spam detection</dt>
+        <dt>垃圾信偵測</dt>
         <dd>Powered by Stalwart; classifies inbound mail server-side using rules, reputation signals, and statistical analysis. Thundermail tunes the scoring to reduce false positives.</dd>
-        <dt>Webmail</dt>
-        <dd>Open-source (MPL 2.0) JMAP web client with a browser-local SQLite cache backed by IndexedDB. Early alpha became available in July 2026.</dd>
-        <dt>SMTP Mail Relay</dt>
+        <dt>網頁郵件</dt>
+        <dd>採用開放原始碼授權（MPL 2.0）的 JMAP 網頁用戶端，具備以 IndexedDB 為後端的瀏覽器本機 SQLite 快取。早期 Alpha 版本已於 2026 年 7 月推出。</dd>
+        <dt>SMTP 郵件轉寄</dt>
         <dd>Authenticated SMTP submission is available on port 465 with implicit TLS and port 587 with STARTTLS. App passwords let clients, devices, and services send without using the main account password.</dd>
-        <dt>Server-side Filtering</dt>
-        <dd>Supports ManageSieve (RFC 5804) for uploading and activating server-side Sieve scripts from a compatible client. Rules execute at delivery time, even while your mail clients are offline.</dd>
-        <dt>Unlimited calendars</dt>
+        <dt>伺服器端過濾</dt>
+        <dd>支援 ManageSieve（RFC 5804），可透過相容的用戶端上傳並啟用伺服器端 Sieve 指令碼。即使您的郵件用戶端離線，規則仍會在郵件送達時執行。</dd>
+        <dt>無限量行事曆</dt>
         <dd>No plan-level limit on calendar count. Synchronize via CalDAV (RFC 4791) or JMAP for Calendars, whose event model is JSCalendar; the JMAP calendar extension is currently an IETF Internet-Draft.</dd>
-        <dt>Unlimited contacts</dt>
+        <dt>無限量聯絡人</dt>
         <dd>No plan-level limit on contact count. Synchronize via CardDAV (RFC 6352) or JMAP for Contacts (RFC 9610), whose ContactCard objects use the JSContact format (RFC 9553).</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Addresses & domains</summary>
+      <summary>信箱與網域</summary>
       <dl>
-        <dt>Custom domains</dt>
+        <dt>自訂網域</dt>
         <dd>Bring up to three domains. Setup is guided, but DNS remains customer-managed: activation requires MX plus three hosted-DKIM CNAMEs; the wizard also supplies SPF, DMARC, service-discovery SRV, MTA-STS, and TLS-RPT records.</dd>
-        <dt>Aliases</dt>
-        <dd>Aliases are additional delivery addresses on the same mailbox, not separate accounts. A matching @tb.pro address is provisioned automatically with your primary @thundermail.com address; custom-domain addresses are managed separately.</dd>
-        <dt>Catch-all aliases and + addressing</dt>
-        <dd>Create one catch-all per verified custom domain to receive mail for otherwise undefined local parts. Catch-all is not available on the shared @thundermail.com or @tb.pro domains.</dd>
+        <dt>別名</dt>
+        <dd>別名是同一個信箱的額外收件地址，並非獨立帳號。系統會根據您的主要 @thundermail.com 地址，自動建立對應的 @tb.pro 地址；自訂網域地址則需另行管理。</dd>
+        <dt>Catch-all 別名與 + 號信箱</dt>
+        <dd>可針對每個驗證過的自訂網域建立 catch-all 信箱，用來接收寄往該網域中，所有其他未建立帳號的郵件。共用的 @thundermail.com 或 @tb.pro 網域不支援 catch-all 信箱功能。</dd>
       </dl>
     </details>
 
     <details class="spec-group">
       <summary>Appointment</summary>
       <dl>
-        <dt>External calendar connection</dt>
+        <dt>連結外部行事曆</dt>
         <dd>Connect a CalDAV account via one-click "Connect with Thundermail" button or by server URL and credentials. Appointment performs service discovery, reads busy time, and writes confirmed bookings back to the source calendar; it is scheduling integration, not full calendar replication.</dd>
-        <dt>Availability rules</dt>
-        <dd>Recurring weekly rules support multiple time ranges per weekday and a selected time zone. One-off date overrides and blackout dates are not currently supported.</dd>
-        <dt>Booking window</dt>
-        <dd>Choose immediate, 12-hour, or 1-5-day minimum notice and a 1-4-week booking horizon. Bounds use elapsed clock time, not business-day calculations.</dd>
-        <dt>Meeting duration</dt>
+        <dt>開放時間規則</dt>
+        <dd>每週循環規則支援為週間工作日設定多個時段，並可選擇時區。目前尚不支援單次日期覆蓋與不可預約日期。</dd>
+        <dt>可預約期間</dt>
+        <dd>可選擇立即、至少提前 12 小時或 1-5 天通知，並設定 1-4 週的可預約期間。時間範圍以實際經過時間計算，而非按工作日計算。</dd>
+        <dt>會議長度</dt>
         <dd>Each schedule uses one fixed duration: 15, 30, 45, 60, 75, or 90 minutes. Slots are generated back-to-back after conflict filtering.</dd>
-        <dt>Unified view</dt>
+        <dt>整合檢視畫面</dt>
         <dd>The week view overlays connected-calendar events, pending booking requests, and computed free slots. Manage your scheduled bookings without accidentally editing your calendar items.</dd>
-        <dt>Booking management</dt>
+        <dt>預約管理</dt>
         <dd>Owners can approve or decline requests, enable automatic confirmation, and cancel bookings. Rescheduling and modification are not yet supported.</dd>
-        <dt>Booking link</dt>
+        <dt>預約鏈結</dt>
         <dd>Public booking pages require no visitor account and use a customizable, rotatable apt.mt slug; rotating it invalidates the previous URL.</dd>
-        <dt>Video meetings</dt>
+        <dt>視訊會議</dt>
         <dd>Zoom connects through OAuth; each confirmed booking can create a distinct Zoom meeting and join URL. A static meeting URL is also supported.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Storage</summary>
+      <summary>儲存空間</summary>
       <dl>
-        <dt>Mail storage</dt>
+        <dt>郵件儲存空間</dt>
         <dd>The Early Bird plan includes 30 GB per inbox; internally this is a 30 GiB Stalwart quota, with usage reported by the mail server.</dd>
-        <dt>Send storage</dt>
+        <dt>Send 儲存空間</dt>
         <dd>The Early Bird plan includes 60 GB of Send storage (60,000,000,000 bytes), with a 20 GB maximum per file.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Bundled services</summary>
+      <summary>套裝服務</summary>
       <dl>
         <dt>Appointment</dt>
         <dd>Appointment is included with the subscription, providing availability sharing and self-service scheduling to reduce booking coordination by email.</dd>
@@ -238,13 +238,13 @@
     </details>
 
     <details class="spec-group">
-      <summary>Privacy & security</summary>
+      <summary>隱私權與安全性</summary>
       <dl>
-        <dt>Data hosting</dt>
+        <dt>資料託管</dt>
         <dd>All of your Thundermail data, including messages, calendars, contacts, Appointment bookings, and Send files, is stored on infrastructure located in Germany (eu-central-1).</dd>
-        <dt>App passwords</dt>
+        <dt>應用程式密碼</dt>
         <dd>Managed from the account dashboard. OAuth2-capable clients use Thunderbird Accounts sign-in. Legacy clients share one replaceable app password, stored only as an Argon2 hash; replacing it invalidates every client using it, and plaintext cannot be recovered.</dd>
-        <dt>2-Factor Authentication</dt>
+        <dt>兩階段驗證</dt>
         <dd>Protect your account with authenticator-app TOTP (RFC 6238) and one-time recovery codes. SMS and email recovery are not supported.</dd>
       </dl>
     </details>
@@ -252,11 +252,11 @@
     <details class="spec-group">
       <summary>Access & setup</summary>
       <dl>
-        <dt>Thunderbird desktop</dt>
+        <dt>Thunderbird 桌面版</dt>
         <dd>Beginning with Thunderbird 153 ESR, Account Hub provides one-click OAuth2 setup. The integration ships as a bundled system extension, so no separate add-on install is required; mail still uses IMAP and SMTP over TLS.</dd>
-        <dt>Mobile apps</dt>
+        <dt>行動應用程式</dt>
         <dd>Thunderbird for Android connects over IMAP and SMTP with TLS and OAuth2. JMAP support on Android is not yet shipped.</dd>
-        <dt>Webmail</dt>
+        <dt>網頁郵件</dt>
         <dd>Access webmail from the account dashboard using Thunderbird Accounts/OIDC; no client configuration or app password is required.</dd>
         <dt>Third-party clients</dt>
         <dd>Use IMAP on port 993 plus SMTP on port 465 over TLS, or JMAP Mail/Submission over HTTPS on port 443. OAuth2 is preferred; app passwords support legacy clients. POP is not offered.</dd>
@@ -367,11 +367,11 @@
       <a href="/zh-TW/send">Send</a>
     </div>
     <div class="additional-tbpro-links">
-      <a href="https://status.tb.pro/">Status</a>
+      <a href="https://status.tb.pro/">狀態</a>
       <span>|</span>
-      <a href="https://support.tb.pro/">Need help? Visit Support</a>
+      <a href="https://support.tb.pro/">需要幫忙嗎？請到技術支援站</a>
       <span>|</span>
-      <a href="https://ideas.tb.pro">Ideas?</a>
+      <a href="https://ideas.tb.pro">有點子想建議？</a>
     </div>
   </div>
 
