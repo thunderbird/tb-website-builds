@@ -7,13 +7,13 @@
     
 
     
-    <title>Technical Specifications — Thundermail</title>
+    <title>技術規格 — Thundermail</title>
     <meta name="description" content="Technical specifications for the Thundermail subscription.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Thunderbird">
     <meta property="og:locale" content="zh_TW">
     <meta property="og:image" content="/media/img/thunderbird/thunderbird-256.png">
-    <meta property="og:title" content="Technical Specifications — Thundermail">
+    <meta property="og:title" content="技術規格 — Thundermail">
     <meta property="og:description" content="Technical specifications for the Thundermail subscription.">
     <meta property="fb:page_id" content="348169218537151">
     <meta name="twitter:card" content="summary">
@@ -155,24 +155,24 @@
   
 <div class="top-level">
   <section id="tech-specs" class="primary-block">
-    <h1>Subscription Technical Specs</h1>
+    <h1>訂閱服務的技術規格</h1>
 
     <p class="intro">
       Here is a plain look at what's under the hood of Thundermail: how it connects, what's included, where your data lives, and how it's protected. If something below doesn't answer your question, our <a href="https://support.tb.pro/">support team</a> is happy to help.
     </p>
 
     <details class="spec-group">
-      <summary>Thundermail Features</summary>
+      <summary>Thundermail 功能</summary>
       <dl>
-        <dt>Protocols</dt>
+        <dt>通訊協定</dt>
         <dd>Supports IMAP4rev1/rev2 over TLS, authenticated SMTP submission, and JMAP for Mail (RFC 8621) over HTTPS. JMAP batches operations and supports push updates, reducing round trips on high-latency connections.</dd>
         <dt>Inbox model</dt>
         <dd>Aliases and custom-domain addresses map to one mailbox rather than separate accounts. Use server-side Sieve rules or client filters to sort messages by recipient address.</dd>
         <dt>Spam detection</dt>
         <dd>Powered by Stalwart; classifies inbound mail server-side using rules, reputation signals, and statistical analysis. Thundermail tunes the scoring to reduce false positives.</dd>
-        <dt>Webmail</dt>
+        <dt>網頁郵件</dt>
         <dd>Open-source (MPL 2.0) JMAP web client with a browser-local SQLite cache backed by IndexedDB. Early alpha became available in July 2026.</dd>
-        <dt>SMTP Mail Relay</dt>
+        <dt>SMTP 郵件轉寄</dt>
         <dd>Authenticated SMTP submission is available on port 465 with implicit TLS and port 587 with STARTTLS. App passwords let clients, devices, and services send without using the main account password.</dd>
         <dt>Server-side Filtering</dt>
         <dd>Supports ManageSieve (RFC 5804) for uploading and activating server-side Sieve scripts from a compatible client. Rules execute at delivery time, even while your mail clients are offline.</dd>
@@ -184,9 +184,9 @@
     </details>
 
     <details class="spec-group">
-      <summary>Addresses & domains</summary>
+      <summary>信箱與網域</summary>
       <dl>
-        <dt>Custom domains</dt>
+        <dt>自訂網域</dt>
         <dd>Bring up to three domains. Setup is guided, but DNS remains customer-managed: activation requires MX plus three hosted-DKIM CNAMEs; the wizard also supplies SPF, DMARC, service-discovery SRV, MTA-STS, and TLS-RPT records.</dd>
         <dt>Aliases</dt>
         <dd>Aliases are additional delivery addresses on the same mailbox, not separate accounts. A matching @tb.pro address is provisioned automatically with your primary @thundermail.com address; custom-domain addresses are managed separately.</dd>
@@ -256,7 +256,7 @@
         <dd>Beginning with Thunderbird 153 ESR, Account Hub provides one-click OAuth2 setup. The integration ships as a bundled system extension, so no separate add-on install is required; mail still uses IMAP and SMTP over TLS.</dd>
         <dt>Mobile apps</dt>
         <dd>Thunderbird for Android connects over IMAP and SMTP with TLS and OAuth2. JMAP support on Android is not yet shipped.</dd>
-        <dt>Webmail</dt>
+        <dt>網頁郵件</dt>
         <dd>Access webmail from the account dashboard using Thunderbird Accounts/OIDC; no client configuration or app password is required.</dd>
         <dt>Third-party clients</dt>
         <dd>Use IMAP on port 993 plus SMTP on port 465 over TLS, or JMAP Mail/Submission over HTTPS on port 443. OAuth2 is preferred; app passwords support legacy clients. POP is not offered.</dd>
