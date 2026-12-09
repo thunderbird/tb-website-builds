@@ -245,15 +245,15 @@
         <dt>App passwords</dt>
         <dd>Managed from the account dashboard. OAuth2-capable clients use Thunderbird Accounts sign-in. Legacy clients share one replaceable app password, stored only as an Argon2 hash; replacing it invalidates every client using it, and plaintext cannot be recovered.</dd>
         <dt>Kétlépcsős hitelesítés</dt>
-        <dd>Protect your account with authenticator-app TOTP (RFC 6238) and one-time recovery codes. SMS and email recovery are not supported.</dd>
+        <dd>Védje fiókját hitelesítő alkalmazással előállított TOTP-kódokkal (RFC 6238) és egyszer használatos helyreállítási kódokkal. Az SMS-ben és e-mailben történő helyreállítás nem támogatott.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Access & setup</summary>
+      <summary>Hozzáférés és beállítás</summary>
       <dl>
-        <dt>Thunderbird desktop</dt>
-        <dd>Beginning with Thunderbird 153 ESR, Account Hub provides one-click OAuth2 setup. The integration ships as a bundled system extension, so no separate add-on install is required; mail still uses IMAP and SMTP over TLS.</dd>
+        <dt>Asztali Thunderbird</dt>
+        <dd>A Thunderbird 153 ESR-től kezdve a Fiókközpont egyetlen kattintással elvégezhető OAuth2-beállítást kínál. Az integráció beépített rendszer-kiegészítőként érkezik, ezért nem kell külön kiegészítőt telepíteni; a levelezés továbbra is TLS-en keresztül használja az IMAP-ot és az SMTP-t.</dd>
         <dt>Mobile apps</dt>
         <dd>Thunderbird for Android connects over IMAP and SMTP with TLS and OAuth2. JMAP support on Android is not yet shipped.</dd>
         <dt>Webmail</dt>
