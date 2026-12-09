@@ -1490,7 +1490,7 @@ body {
 }
 @media (min-width: 30rem) and (max-width: 79.9375rem) {
   .page-appeal-nov26 #appeal-header {
-    padding-inline: max(2.25rem, calc((100% - var(--appeal-content-width)) / 2));
+    padding-inline: 2.25rem;
   }
 }
 @media (min-width: 64rem) {
@@ -1612,13 +1612,13 @@ body {
 }
 @media (min-width: 56rem) and (max-width: 79.9375rem) {
   .page-appeal-nov26 #illustration.illustration-cloud {
-    right: max(1.25rem, calc((100% - var(--appeal-content-width)) / 2 - 1rem));
+    right: 1.25rem;
   }
 }
 @media (min-width: 80rem) {
   .page-appeal-nov26 #illustration.illustration-cloud {
     top: 7.8125rem;
-    right: max(-5.125rem, calc(41.5rem - 50vw));
+    right: -5.125rem;
     width: 27.25rem;
   }
 }
@@ -1642,7 +1642,7 @@ body {
 }
 @media (min-width: 56rem) and (max-width: 79.9375rem) {
   .page-appeal-nov26 #illustration {
-    right: max(2.25rem, calc((100% - var(--appeal-content-width)) / 2));
+    right: 2.25rem;
   }
 }
 @media (min-width: 80rem) {
@@ -1953,7 +1953,7 @@ body {
   .page-appeal-nov26 .appeal-background-dec26 ~ .letter-container {
     max-width: 40.5rem;
     align-self: flex-start;
-    margin-inline-start: max(2.5rem, calc(50% - 37.5rem));
+    margin-inline-start: 2.5rem;
   }
 }
 .page-appeal-nov26 .appeal-background-dec26 ~ #appeal-header {

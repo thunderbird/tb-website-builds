@@ -177,18 +177,18 @@
         <dt>Server-side Filtering</dt>
         <dd>Supports ManageSieve (RFC 5804) for uploading and activating server-side Sieve scripts from a compatible client. Rules execute at delivery time, even while your mail clients are offline.</dd>
         <dt>Unlimited calendars</dt>
-        <dd>No plan-level limit on calendar count. Synchronize via CalDAV (RFC 4791) or JMAP for Calendars, whose event model is JSCalendar; the JMAP calendar extension is currently an IETF Internet-Draft.</dd>
-        <dt>Unlimited contacts</dt>
-        <dd>No plan-level limit on contact count. Synchronize via CardDAV (RFC 6352) or JMAP for Contacts (RFC 9610), whose ContactCard objects use the JSContact format (RFC 9553).</dd>
+        <dd>Количество календарей не ограничено тарифным планом. Синхронизация выполняется через CalDAV (RFC 4791) или JMAP for Calendars, где для модели событий используется JSCalendar; расширение календарей JMAP в настоящее время имеет статус интернет-проекта IETF.</dd>
+        <dt>Неограниченное число контактов</dt>
+        <dd>Количество контактов не ограничено тарифным планом. Синхронизация выполняется через CardDAV (RFC 6352) или JMAP for Contacts (RFC 9610), где объекты ContactCard используют формат JSContact (RFC 9553).</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Addresses & domains</summary>
+      <summary>Адреса и домены</summary>
       <dl>
-        <dt>Custom domains</dt>
-        <dd>Bring up to three domains. Setup is guided, but DNS remains customer-managed: activation requires MX plus three hosted-DKIM CNAMEs; the wizard also supplies SPF, DMARC, service-discovery SRV, MTA-STS, and TLS-RPT records.</dd>
-        <dt>Aliases</dt>
+        <dt>Пользовательские домены</dt>
+        <dd>Подключите до трёх доменов. Пошаговый мастер поможет с настройкой, однако управление DNS остаётся за клиентом: для активации необходимы запись MX и три записи CNAME для размещённого DKIM; мастер также предоставит записи SPF, DMARC, SRV для обнаружения служб, MTA-STS и TLS-RPT.</dd>
+        <dt>Псевдонимы</dt>
         <dd>Aliases are additional delivery addresses on the same mailbox, not separate accounts. A matching @tb.pro address is provisioned automatically with your primary @thundermail.com address; custom-domain addresses are managed separately.</dd>
         <dt>Catch-all aliases and + addressing</dt>
         <dd>Create one catch-all per verified custom domain to receive mail for otherwise undefined local parts. Catch-all is not available on the shared @thundermail.com or @tb.pro domains.</dd>
