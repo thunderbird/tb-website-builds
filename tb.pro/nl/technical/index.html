@@ -175,38 +175,38 @@
         <dt>SMTP-e-mailrelay</dt>
         <dd>Geauthenticeerde SMTP-indiening is beschikbaar op poort 465 met impliciete TLS en poort 587 met STARTTLS. Met app-wachtwoorden kunnen clients, apparaten en services berichten verzenden zonder het hoofdaccountwachtwoord te gebruiken.</dd>
         <dt>Filteren aan serverzijde</dt>
-        <dd>Supports ManageSieve (RFC 5804) for uploading and activating server-side Sieve scripts from a compatible client. Rules execute at delivery time, even while your mail clients are offline.</dd>
-        <dt>Unlimited calendars</dt>
-        <dd>No plan-level limit on calendar count. Synchronize via CalDAV (RFC 4791) or JMAP for Calendars, whose event model is JSCalendar; the JMAP calendar extension is currently an IETF Internet-Draft.</dd>
-        <dt>Unlimited contacts</dt>
-        <dd>No plan-level limit on contact count. Synchronize via CardDAV (RFC 6352) or JMAP for Contacts (RFC 9610), whose ContactCard objects use the JSContact format (RFC 9553).</dd>
+        <dd>Ondersteunt ManageSieve (RFC 5804) voor het uploaden en activeren van Sieve-scripts aan de serverzijde vanaf een compatibele client. Regels worden uitgevoerd bij aflevering, zelfs als uw e-mailclients offline zijn.</dd>
+        <dt>Onbeperkt aantal agenda’s</dt>
+        <dd>Geen limiet op het aantal agenda’s op abonnementsniveau. Synchroniseren via CalDAV (RFC 4791) of JMAP for Calendars, waarvan het gebeurtenismodel JSCalendar is; de JMAP-agenda-extensie is momenteel een IETF Internet-Draft.</dd>
+        <dt>Onbeperkt aantal contacten</dt>
+        <dd>Geen limiet op het aantal contacten op abonnementsniveau. Synchroniseren via CardDAV (RFC 6352) of JMAP for Contacts (RFC 9610), waarvan ContactCard-objecten de JSContact-indeling (RFC 9553) gebruiken.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Addresses & domains</summary>
+      <summary>Adressen en domeinen</summary>
       <dl>
-        <dt>Custom domains</dt>
-        <dd>Bring up to three domains. Setup is guided, but DNS remains customer-managed: activation requires MX plus three hosted-DKIM CNAMEs; the wizard also supplies SPF, DMARC, service-discovery SRV, MTA-STS, and TLS-RPT records.</dd>
-        <dt>Aliases</dt>
-        <dd>Aliases are additional delivery addresses on the same mailbox, not separate accounts. A matching @tb.pro address is provisioned automatically with your primary @thundermail.com address; custom-domain addresses are managed separately.</dd>
-        <dt>Catch-all aliases and + addressing</dt>
-        <dd>Create one catch-all per verified custom domain to receive mail for otherwise undefined local parts. Catch-all is not available on the shared @thundermail.com or @tb.pro domains.</dd>
+        <dt>Aangepaste domeinen</dt>
+        <dd>Voeg maximaal drie domeinen toe. De configuratie wordt begeleid, maar het DNS-beheer blijft bij de klant: voor activering zijn een MX-record en drie CNAME-records voor gehoste DKIM vereist; de wizard verstrekt ook records voor SPF, DMARC, service-discovery via SRV, MTA-STS en TLS-RPT.</dd>
+        <dt>Aliassen</dt>
+        <dd>Aliassen zijn extra afleveradressen in hetzelfde postvak, geen aparte accounts. Een overeenkomend @tb.pro-adres wordt automatisch aangemaakt met uw primaire @thundermail.com-adres; aangepast-domeinadressen worden apart beheerd.</dd>
+        <dt>Catch-all-aliassen en +-adressering</dt>
+        <dd>Stel per geverifieerd eigen domein één catch-alladres in om e-mail te ontvangen voor adressen die niet afzonderlijk zijn gedefinieerd. Catch-all is niet beschikbaar voor de gedeelde domeinen @thundermail.com en @tb.pro.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
       <summary>Appointment</summary>
       <dl>
-        <dt>External calendar connection</dt>
-        <dd>Connect a CalDAV account via one-click "Connect with Thundermail" button or by server URL and credentials. Appointment performs service discovery, reads busy time, and writes confirmed bookings back to the source calendar; it is scheduling integration, not full calendar replication.</dd>
-        <dt>Availability rules</dt>
-        <dd>Recurring weekly rules support multiple time ranges per weekday and a selected time zone. One-off date overrides and blackout dates are not currently supported.</dd>
-        <dt>Booking window</dt>
-        <dd>Choose immediate, 12-hour, or 1-5-day minimum notice and a 1-4-week booking horizon. Bounds use elapsed clock time, not business-day calculations.</dd>
-        <dt>Meeting duration</dt>
-        <dd>Each schedule uses one fixed duration: 15, 30, 45, 60, 75, or 90 minutes. Slots are generated back-to-back after conflict filtering.</dd>
-        <dt>Unified view</dt>
+        <dt>Externe agendaverbinding</dt>
+        <dd>Maak verbinding met een CalDAV-account via de knop ‘Verbinden met Thundermail’ in één klik of via de server-URL en referenties. Appointment voert servicedetectie uit, leest de tijd bezet en schrijft bevestigde boekingen terug naar de bronagenda; het plant integratie, geen volledige agendareplicatie.</dd>
+        <dt>Beschikbaarheidsregels</dt>
+        <dd>Terugkerende wekelijkse regels ondersteunen meerdere tijdsperioden per weekdag en een geselecteerde tijdzone. Eenmalige datumaanpassingen en black-outdatums worden momenteel niet ondersteund.</dd>
+        <dt>Boekingsvenster</dt>
+        <dd>Kies directe melding, melding 12 uur of minimaal 1-5 dagen van tevoren en een boekingshorizon van 1-4 weken. Begrenzingen gebruiken verstreken kloktijd, geen berekeningen voor werkdagen.</dd>
+        <dt>Vergaderduur</dt>
+        <dd>Elk schema gebruikt één vaste tijdsduur: 15, 30, 45, 60, 75 of 90 minuten. Tijdvakken worden na conflictfiltering direct achter elkaar aangemaakt.</dd>
+        <dt>Samengevoegde weergave</dt>
         <dd>The week view overlays connected-calendar events, pending booking requests, and computed free slots. Manage your scheduled bookings without accidentally editing your calendar items.</dd>
         <dt>Booking management</dt>
         <dd>Owners can approve or decline requests, enable automatic confirmation, and cancel bookings. Rescheduling and modification are not yet supported.</dd>
