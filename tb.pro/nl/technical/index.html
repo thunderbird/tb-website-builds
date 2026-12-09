@@ -7,14 +7,14 @@
     
 
     
-    <title>Technical Specifications — Thundermail</title>
-    <meta name="description" content="Technical specifications for the Thundermail subscription.">
+    <title>Technische specificaties — Thundermail</title>
+    <meta name="description" content="Technische specificaties voor het Thundermail-abonnement.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Thunderbird">
     <meta property="og:locale" content="nl">
     <meta property="og:image" content="/media/img/thunderbird/thunderbird-256.png">
-    <meta property="og:title" content="Technical Specifications — Thundermail">
-    <meta property="og:description" content="Technical specifications for the Thundermail subscription.">
+    <meta property="og:title" content="Technische specificaties — Thundermail">
+    <meta property="og:description" content="Technische specificaties voor het Thundermail-abonnement.">
     <meta property="fb:page_id" content="348169218537151">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:domain" content="thunderbird.net">
@@ -155,26 +155,26 @@
   
 <div class="top-level">
   <section id="tech-specs" class="primary-block">
-    <h1>Subscription Technical Specs</h1>
+    <h1>Technische abonnementsspecificaties</h1>
 
     <p class="intro">
-      Here is a plain look at what's under the hood of Thundermail: how it connects, what's included, where your data lives, and how it's protected. If something below doesn't answer your question, our <a href="https://support.tb.pro/">support team</a> is happy to help.
+      Hier is een duidelijk overzicht van wat er onder de motorkap van Thundermail zit: hoe het verbinding maakt, wat erin zit, waar uw gegevens zich bevinden en hoe het wordt beschermd. Als iets hieronder uw vraag niet beantwoordt, helpt ons <a href="https://support.tb.pro/">ondersteuningsteam</a> u graag verder.
     </p>
 
     <details class="spec-group">
-      <summary>Thundermail Features</summary>
+      <summary>Functies van Thundermail</summary>
       <dl>
-        <dt>Protocols</dt>
-        <dd>Supports IMAP4rev1/rev2 over TLS, authenticated SMTP submission, and JMAP for Mail (RFC 8621) over HTTPS. JMAP batches operations and supports push updates, reducing round trips on high-latency connections.</dd>
-        <dt>Inbox model</dt>
-        <dd>Aliases and custom-domain addresses map to one mailbox rather than separate accounts. Use server-side Sieve rules or client filters to sort messages by recipient address.</dd>
-        <dt>Spam detection</dt>
-        <dd>Powered by Stalwart; classifies inbound mail server-side using rules, reputation signals, and statistical analysis. Thundermail tunes the scoring to reduce false positives.</dd>
+        <dt>Protocollen</dt>
+        <dd>Ondersteunt IMAP4rev1/rev2 over TLS, geauthenticeerde SMTP-indiening en JMAP voor e-mail (RFC 8621) over HTTPS. JMAP groepeert bewerkingen en ondersteunt push-updates, waardoor retourtijden op verbindingen met hoge latentie worden verminderd.</dd>
+        <dt>Postvak IN-model</dt>
+        <dd>Aliassen en aangepaste-domeinadressen worden aan één postvak toegewezen in plaats van aan aparte accounts. Gebruik Sieve-regels of clientfilters aan de serverzijde om berichten te sorteren op ontvangeradres.</dd>
+        <dt>Spamdetectie</dt>
+        <dd>Mogelijk gemaakt door Stalwart; classificeert inkomende e-mail aan de serverzijde met behulp van regels, reputatiesignalen en statistische analyse. Thundermail stemt de score af om vals-positieven te verminderen.</dd>
         <dt>Webmail</dt>
-        <dd>Open-source (MPL 2.0) JMAP web client with a browser-local SQLite cache backed by IndexedDB. Early alpha became available in July 2026.</dd>
-        <dt>SMTP Mail Relay</dt>
-        <dd>Authenticated SMTP submission is available on port 465 with implicit TLS and port 587 with STARTTLS. App passwords let clients, devices, and services send without using the main account password.</dd>
-        <dt>Server-side Filtering</dt>
+        <dd>Opensource (MPL 2.0) JMAP-webclient met een browser-lokale SQLite-buffer, ondersteund door IndexedDB. Vroege alfa werd in juli 2026 beschikbaar.</dd>
+        <dt>SMTP-e-mailrelay</dt>
+        <dd>Geauthenticeerde SMTP-indiening is beschikbaar op poort 465 met impliciete TLS en poort 587 met STARTTLS. Met app-wachtwoorden kunnen clients, apparaten en services berichten verzenden zonder het hoofdaccountwachtwoord te gebruiken.</dd>
+        <dt>Filteren aan serverzijde</dt>
         <dd>Supports ManageSieve (RFC 5804) for uploading and activating server-side Sieve scripts from a compatible client. Rules execute at delivery time, even while your mail clients are offline.</dd>
         <dt>Unlimited calendars</dt>
         <dd>No plan-level limit on calendar count. Synchronize via CalDAV (RFC 4791) or JMAP for Calendars, whose event model is JSCalendar; the JMAP calendar extension is currently an IETF Internet-Draft.</dd>
@@ -369,9 +369,9 @@
     <div class="additional-tbpro-links">
       <a href="https://status.tb.pro/">Status</a>
       <span>|</span>
-      <a href="https://support.tb.pro/">Need help? Visit Support</a>
+      <a href="https://support.tb.pro/">Hulp nodig? Bezoek Support</a>
       <span>|</span>
-      <a href="https://ideas.tb.pro">Ideas?</a>
+      <a href="https://ideas.tb.pro">Ideeën?</a>
     </div>
   </div>
 
