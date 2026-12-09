@@ -7,14 +7,14 @@
     
 
     
-    <title>Technical Specifications — Thundermail</title>
-    <meta name="description" content="Technical specifications for the Thundermail subscription.">
+    <title>Technische Spezifikationen — Thundermail</title>
+    <meta name="description" content="Technische Spezifikationen des Thundermail-Abonnements.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Thunderbird">
     <meta property="og:locale" content="de">
     <meta property="og:image" content="/media/img/thunderbird/thunderbird-256.png">
-    <meta property="og:title" content="Technical Specifications — Thundermail">
-    <meta property="og:description" content="Technical specifications for the Thundermail subscription.">
+    <meta property="og:title" content="Technische Spezifikationen — Thundermail">
+    <meta property="og:description" content="Technische Spezifikationen des Thundermail-Abonnements.">
     <meta property="fb:page_id" content="348169218537151">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:domain" content="thunderbird.net">
@@ -155,28 +155,28 @@
   
 <div class="top-level">
   <section id="tech-specs" class="primary-block">
-    <h1>Subscription Technical Specs</h1>
+    <h1>Technische Spezifikationen des Abonnements</h1>
 
     <p class="intro">
-      Here is a plain look at what's under the hood of Thundermail: how it connects, what's included, where your data lives, and how it's protected. If something below doesn't answer your question, our <a href="https://support.tb.pro/">support team</a> is happy to help.
+      Hier erfahren Sie ganz unkompliziert, wie Thundermail im Hintergrund funktioniert: wie die Verbindung hergestellt wird, was enthalten ist, wo Ihre Daten gespeichert werden und wie sie geschützt sind. Falls Ihre Frage im Folgenden nicht beantwortet wird, hilft Ihnen unser <a href="https://support.tb.pro/">Support-Team</a> gerne weiter.
     </p>
 
     <details class="spec-group">
-      <summary>Thundermail Features</summary>
+      <summary>Funktionen von Thundermail</summary>
       <dl>
-        <dt>Protocols</dt>
-        <dd>Supports IMAP4rev1/rev2 over TLS, authenticated SMTP submission, and JMAP for Mail (RFC 8621) over HTTPS. JMAP batches operations and supports push updates, reducing round trips on high-latency connections.</dd>
-        <dt>Inbox model</dt>
-        <dd>Aliases and custom-domain addresses map to one mailbox rather than separate accounts. Use server-side Sieve rules or client filters to sort messages by recipient address.</dd>
-        <dt>Spam detection</dt>
-        <dd>Powered by Stalwart; classifies inbound mail server-side using rules, reputation signals, and statistical analysis. Thundermail tunes the scoring to reduce false positives.</dd>
+        <dt>Protokolle</dt>
+        <dd>Unterstützt IMAP4rev1/rev2 über TLS, authentifizierte SMTP-Einlieferung sowie JMAP for Mail (RFC 8621) über HTTPS. JMAP fasst Vorgänge zusammen und unterstützt Push-Aktualisierungen, wodurch bei Verbindungen mit hoher Latenz weniger Hin- und Rückübertragungen erforderlich sind.</dd>
+        <dt>Modell des Posteingangs</dt>
+        <dd>Aliasadressen und Adressen eigener Domains werden einem einzigen Postfach statt separaten Konten zugeordnet. Verwenden Sie serverseitige Sieve-Regeln oder Filter im E-Mail-Programm, um Nachrichten nach Empfängeradresse zu sortieren.</dd>
+        <dt>Spamerkennung</dt>
+        <dd>Unterstützt durch Stalwart; klassifiziert eingehende E-Mails serverseitig anhand von Regeln, Reputationssignalen und statistischen Analysen. Thundermail passt die Bewertung an, um Fehlalarme zu reduzieren.</dd>
         <dt>Webmail</dt>
-        <dd>Open-source (MPL 2.0) JMAP web client with a browser-local SQLite cache backed by IndexedDB. Early alpha became available in July 2026.</dd>
-        <dt>SMTP Mail Relay</dt>
-        <dd>Authenticated SMTP submission is available on port 465 with implicit TLS and port 587 with STARTTLS. App passwords let clients, devices, and services send without using the main account password.</dd>
-        <dt>Server-side Filtering</dt>
-        <dd>Supports ManageSieve (RFC 5804) for uploading and activating server-side Sieve scripts from a compatible client. Rules execute at delivery time, even while your mail clients are offline.</dd>
-        <dt>Unlimited calendars</dt>
+        <dd>Open-Source-JMAP-Webclient (MPL 2.0) mit einem browserinternen, auf IndexedDB basierenden SQLite-Cache. Eine frühe Alpha-Version ist seit Juli 2026 verfügbar.</dd>
+        <dt>SMTP-Mail-Relay</dt>
+        <dd>Die authentifizierte SMTP-Übermittlung ist über Port 465 mit implizitem TLS sowie über Port 587 mit STARTTLS möglich. Mithilfe von App-Passwörtern können Clients, Geräte und Dienste E-Mails versenden, ohne das Passwort des Hauptkontos zu verwenden.</dd>
+        <dt>Serverseitige Filterung</dt>
+        <dd>Unterstützt ManageSieve (RFC 5804), sodass kompatible Clients serverseitige Sieve-Skripte hochladen und aktivieren können. Die Regeln werden bei der Zustellung ausgeführt, selbst wenn Ihre E-Mail-Programme offline sind.</dd>
+        <dt>Unbegrenzt viele Kalender</dt>
         <dd>Keine tarifabhängige Begrenzung der Kalenderanzahl. Die Synchronisierung erfolgt über CalDAV (RFC 4791) oder JMAP for Calendars, dessen Ereignismodell JSCalendar ist; die JMAP-Kalendererweiterung liegt derzeit als IETF-Internet-Draft vor.</dd>
         <dt>Unbegrenzt viele Kontakte</dt>
         <dd>Keine tarifabhängige Begrenzung der Kontaktanzahl. Synchronisierung über CardDAV (RFC 6352) oder JMAP for Contacts (RFC 9610), dessen ContactCard-Objekte das JSContact-Format (RFC 9553) verwenden.</dd>
@@ -233,35 +233,35 @@
         <dt>Termin</dt>
         <dd>Appointment ist im Abonnement enthalten und ermöglicht es, Verfügbarkeiten zu teilen und Termine selbstständig zu buchen, sodass weniger Abstimmung per E-Mail erforderlich ist.</dd>
         <dt>Senden</dt>
-        <dd>Send is included for end-to-end encrypted file sharing. Before upload, every file is encrypted with a unique 256-bit AES-GCM key; that key is wrapped with a per-folder 256-bit AES-KW key, and neither is stored in plaintext on the server.</dd>
+        <dd>Send ist für End-zu-End-verschlüsselte Dateien inbegriffen. Vor dem Hochladen wird jede Datei mit einem eindeutigen 256-Bit-AES-GCM-Schlüssel verschlüsselt; dieser wird mit einem ordnerspezifischen 256-Bit-AES-KW-Schlüssel umschlossen, und keiner der beiden Schlüssel wird im Klartext auf dem Server gespeichert.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Privacy & security</summary>
+      <summary>Datenschutz & Sicherheit</summary>
       <dl>
-        <dt>Data hosting</dt>
-        <dd>All of your Thundermail data, including messages, calendars, contacts, Appointment bookings, and Send files, is stored on infrastructure located in Germany (eu-central-1).</dd>
-        <dt>App passwords</dt>
-        <dd>Managed from the account dashboard. OAuth2-capable clients use Thunderbird Accounts sign-in. Legacy clients share one replaceable app password, stored only as an Argon2 hash; replacing it invalidates every client using it, and plaintext cannot be recovered.</dd>
-        <dt>2-Factor Authentication</dt>
-        <dd>Protect your account with authenticator-app TOTP (RFC 6238) and one-time recovery codes. SMS and email recovery are not supported.</dd>
+        <dt>Hosting von Daten</dt>
+        <dd>Alle Ihre Thundermail-Daten, einschließlich Nachrichten, Kalender, Kontakte, Terminbuchungen und Send-Dateien, werden in einer Infrastruktur in Deutschland gespeichert (eu-central-1).</dd>
+        <dt>App-Passwörter</dt>
+        <dd>Die Verwaltung erfolgt über die Kontoübersicht. OAuth2-fähige Clients nutzen die Anmeldung über Thunderbird Accounts. Ältere Clients verwenden gemeinsam ein austauschbares App-Passwort, das ausschließlich als Argon2-Hash gespeichert wird; wird es ersetzt, verlieren alle damit verbundenen Clients den Zugriff, und das Passwort kann nicht im Klartext wiederhergestellt werden.</dd>
+        <dt>Zwei-Faktor-Authentifizierung</dt>
+        <dd>Schützen Sie Ihr Konto mit TOTP (RFC 6238) über eine Authenticator-App und einmalig verwendbaren Wiederherstellungscodes. Eine Wiederherstellung per SMS oder E-Mail wird nicht unterstützt.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Access & setup</summary>
+      <summary>Zugriff und Konfiguration</summary>
       <dl>
-        <dt>Thunderbird desktop</dt>
-        <dd>Beginning with Thunderbird 153 ESR, Account Hub provides one-click OAuth2 setup. The integration ships as a bundled system extension, so no separate add-on install is required; mail still uses IMAP and SMTP over TLS.</dd>
-        <dt>Mobile apps</dt>
-        <dd>Thunderbird for Android connects over IMAP and SMTP with TLS and OAuth2. JMAP support on Android is not yet shipped.</dd>
+        <dt>Thunderbird für Desktop</dt>
+        <dd>Ab Thunderbird 153 ESR ermöglicht die Kontenverwaltung die OAuth2-Einrichtung mit nur einem Klick. Die Integration ist als gebündelte Systemerweiterung enthalten, sodass kein separates Add-on installiert werden muss; E-Mails werden weiterhin per IMAP und SMTP über TLS übertragen.</dd>
+        <dt>Apps für Mobilgeräte</dt>
+        <dd>Thunderbird für Android stellt Verbindungen über IMAP und SMTP mit TLS und OAuth2 her. JMAP-Unterstützung ist unter Android noch nicht verfügbar.</dd>
         <dt>Webmail</dt>
-        <dd>Access webmail from the account dashboard using Thunderbird Accounts/OIDC; no client configuration or app password is required.</dd>
-        <dt>Third-party clients</dt>
-        <dd>Use IMAP on port 993 plus SMTP on port 465 over TLS, or JMAP Mail/Submission over HTTPS on port 443. OAuth2 is preferred; app passwords support legacy clients. POP is not offered.</dd>
-        <dt>Onboarding</dt>
-        <dd>The dashboard QR code imports TLS, OAuth2, server, username, and identity settings into Thunderbird for Android; it embeds no password or token. Thunderbird 153+ uses Account Hub for one-click desktop setup; custom-domain DNS remains guided and manual.</dd>
+        <dd>Greifen Sie über die Kontoübersicht mit Thunderbird Accounts/OIDC auf Webmail zu; eine Clientkonfiguration oder ein App-Passwort ist nicht erforderlich.</dd>
+        <dt>Clients von Drittanbietern</dt>
+        <dd>Verwenden Sie IMAP über Port 993 und SMTP über Port 465 mit TLS oder JMAP Mail/Submission über HTTPS auf Port 443. OAuth2 wird empfohlen; für ältere Clients stehen App-Passwörter zur Verfügung. POP wird nicht unterstützt.</dd>
+        <dt>Erste Schritte</dt>
+        <dd>Der QR-Code im Dashboard importiert TLS-, OAuth2-, Server-, Benutzernamen- und Identitätseinstellungen in Thunderbird für Android; er enthält weder ein Passwort noch ein Token. Ab Thunderbird 153 ermöglicht der Account Hub die Desktop-Einrichtung mit nur einem Klick; die DNS-Konfiguration für benutzerdefinierte Domains erfolgt weiterhin manuell mit Anleitung.</dd>
       </dl>
     </details>
   </section>
@@ -369,9 +369,9 @@
     <div class="additional-tbpro-links">
       <a href="https://status.tb.pro/">Status</a>
       <span>|</span>
-      <a href="https://support.tb.pro/">Need help? Visit Support</a>
+      <a href="https://support.tb.pro/">Sie brauchen Hilfe? Besuchen Sie den Support</a>
       <span>|</span>
-      <a href="https://ideas.tb.pro">Ideas?</a>
+      <a href="https://ideas.tb.pro">Ideen?</a>
     </div>
   </div>
 
