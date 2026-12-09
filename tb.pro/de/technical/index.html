@@ -177,62 +177,62 @@
         <dt>Server-side Filtering</dt>
         <dd>Supports ManageSieve (RFC 5804) for uploading and activating server-side Sieve scripts from a compatible client. Rules execute at delivery time, even while your mail clients are offline.</dd>
         <dt>Unlimited calendars</dt>
-        <dd>No plan-level limit on calendar count. Synchronize via CalDAV (RFC 4791) or JMAP for Calendars, whose event model is JSCalendar; the JMAP calendar extension is currently an IETF Internet-Draft.</dd>
-        <dt>Unlimited contacts</dt>
-        <dd>No plan-level limit on contact count. Synchronize via CardDAV (RFC 6352) or JMAP for Contacts (RFC 9610), whose ContactCard objects use the JSContact format (RFC 9553).</dd>
+        <dd>Keine tarifabhängige Begrenzung der Kalenderanzahl. Die Synchronisierung erfolgt über CalDAV (RFC 4791) oder JMAP for Calendars, dessen Ereignismodell JSCalendar ist; die JMAP-Kalendererweiterung liegt derzeit als IETF-Internet-Draft vor.</dd>
+        <dt>Unbegrenzt viele Kontakte</dt>
+        <dd>Keine tarifabhängige Begrenzung der Kontaktanzahl. Synchronisierung über CardDAV (RFC 6352) oder JMAP for Contacts (RFC 9610), dessen ContactCard-Objekte das JSContact-Format (RFC 9553) verwenden.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Addresses & domains</summary>
+      <summary>Adressen und Domains</summary>
       <dl>
-        <dt>Custom domains</dt>
-        <dd>Bring up to three domains. Setup is guided, but DNS remains customer-managed: activation requires MX plus three hosted-DKIM CNAMEs; the wizard also supplies SPF, DMARC, service-discovery SRV, MTA-STS, and TLS-RPT records.</dd>
-        <dt>Aliases</dt>
-        <dd>Aliases are additional delivery addresses on the same mailbox, not separate accounts. A matching @tb.pro address is provisioned automatically with your primary @thundermail.com address; custom-domain addresses are managed separately.</dd>
-        <dt>Catch-all aliases and + addressing</dt>
-        <dd>Create one catch-all per verified custom domain to receive mail for otherwise undefined local parts. Catch-all is not available on the shared @thundermail.com or @tb.pro domains.</dd>
+        <dt>Eigene Domains</dt>
+        <dd>Fügen Sie bis zu drei Domains hinzu. Die Einrichtung erfolgt schrittweise, die DNS-Verwaltung bleibt jedoch beim Kunden: Für die Aktivierung sind ein MX-Eintrag sowie drei gehostete DKIM-CNAME-Einträge erforderlich; der Assistent stellt außerdem SPF-, DMARC-, Service-Discovery-SRV-, MTA-STS- und TLS-RPT-Einträge bereit.</dd>
+        <dt>Aliasnamen</dt>
+        <dd>Aliasse sind zusätzliche Zustelladressen für dasselbe Postfach und keine eigenständigen Konten. Zusammen mit Ihrer primären @thundermail.com-Adresse wird automatisch eine entsprechende @tb.pro-Adresse eingerichtet; Adressen mit eigener Domain werden separat verwaltet.</dd>
+        <dt>Catch-all-Aliasse und + Adressierung</dt>
+        <dd>Erstellen Sie pro verifizierter benutzerdefinierter Domain eine Catch-all-Adresse, um E-Mails an ansonsten nicht definierte lokale Adressteile zu empfangen. Für die gemeinsam genutzten Domains @thundermail.com und @tb.pro ist diese Funktion nicht verfügbar.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Appointment</summary>
+      <summary>Termin</summary>
       <dl>
-        <dt>External calendar connection</dt>
-        <dd>Connect a CalDAV account via one-click "Connect with Thundermail" button or by server URL and credentials. Appointment performs service discovery, reads busy time, and writes confirmed bookings back to the source calendar; it is scheduling integration, not full calendar replication.</dd>
-        <dt>Availability rules</dt>
-        <dd>Recurring weekly rules support multiple time ranges per weekday and a selected time zone. One-off date overrides and blackout dates are not currently supported.</dd>
-        <dt>Booking window</dt>
-        <dd>Choose immediate, 12-hour, or 1-5-day minimum notice and a 1-4-week booking horizon. Bounds use elapsed clock time, not business-day calculations.</dd>
-        <dt>Meeting duration</dt>
-        <dd>Each schedule uses one fixed duration: 15, 30, 45, 60, 75, or 90 minutes. Slots are generated back-to-back after conflict filtering.</dd>
-        <dt>Unified view</dt>
-        <dd>The week view overlays connected-calendar events, pending booking requests, and computed free slots. Manage your scheduled bookings without accidentally editing your calendar items.</dd>
-        <dt>Booking management</dt>
-        <dd>Owners can approve or decline requests, enable automatic confirmation, and cancel bookings. Rescheduling and modification are not yet supported.</dd>
-        <dt>Booking link</dt>
-        <dd>Public booking pages require no visitor account and use a customizable, rotatable apt.mt slug; rotating it invalidates the previous URL.</dd>
-        <dt>Video meetings</dt>
-        <dd>Zoom connects through OAuth; each confirmed booking can create a distinct Zoom meeting and join URL. A static meeting URL is also supported.</dd>
+        <dt>Externe Kalenderverbindung</dt>
+        <dd>Verbinden Sie ein CalDAV-Konto über die Ein-Klick-Schaltfläche "Mit Thundermail verbinden" oder mithilfe der Server-URL und Ihrer Zugangsdaten. Thunderbird-Termin erkennt den Dienst automatisch, liest Belegungszeiten aus und trägt bestätigte Buchungen in den Quellkalender ein; es handelt sich um eine Terminplanungsintegration, nicht um eine vollständige Kalendersynchronisierung.</dd>
+        <dt>Regeln zur Verfügbarkeit</dt>
+        <dd>Wöchentlich wiederkehrende Regeln unterstützen mehrere Zeiträume pro Wochentag sowie eine ausgewählte Zeitzone. Einmalige Datumsabweichungen und Ausschlusstage werden derzeit nicht unterstützt.</dd>
+        <dt>Buchungszeitraum</dt>
+        <dd>Wählen Sie zwischen sofort, 12 Stunden oder mindestens 1-5 Tage Vorlaufzeit und einen Buchungsszeitraum von 1-4 Wochen. Die Zeitangaben beziehen sich auf die tatsächlich verstrichene Zeit und nicht auf Werktage.</dd>
+        <dt>Besprechungsdauer</dt>
+        <dd>Für jeden Zeitplan gilt eine feste Dauer: 15, 30, 45, 60, 75 oder 90 Minuten. Nach dem Herausfiltern von Überschneidungen werden die Zeitfenster lückenlos aneinandergereiht.</dd>
+        <dt>Zusammengefasste Ansicht</dt>
+        <dd>In der Wochenansicht werden Termine aus verknüpften Kalendern, offene Buchungsanfragen und berechnete freie Zeitfenster übereinander dargestellt. Verwalten Sie Ihre geplanten Buchungen, ohne dabei versehentlich Kalendereinträge zu ändern.</dd>
+        <dt>Buchungsverwaltung</dt>
+        <dd>Eigentümer können Anfragen annehmen oder ablehnen, automatische Bestätigungen aktivieren und Buchungen stornieren. Umbuchungen und Änderungen werden derzeit noch nicht unterstützt.</dd>
+        <dt>Buchungslink</dt>
+        <dd>Öffentliche Buchungsseiten erfordern kein Konto für Besucher und verwenden einen anpassbaren, austauschbaren apt.mt-Slug; wird dieser geändert, verliert die vorherige URL ihre Gültigkeit.</dd>
+        <dt>Videokonferenzen</dt>
+        <dd>Zoom wird über OAuth angebunden; für jede bestätigte Buchung können ein separates Zoom-Meeting und eine eigene Beitritts-URL erstellt werden. Auch eine statische Meeting-URL wird unterstützt.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Storage</summary>
+      <summary>Speicher</summary>
       <dl>
-        <dt>Mail storage</dt>
-        <dd>The Early Bird plan includes 30 GB per inbox; internally this is a 30 GiB Stalwart quota, with usage reported by the mail server.</dd>
-        <dt>Send storage</dt>
-        <dd>The Early Bird plan includes 60 GB of Send storage (60,000,000,000 bytes), with a 20 GB maximum per file.</dd>
+        <dt>E-Mail-Speicher</dt>
+        <dd>Der Early-Bird-Tarif umfasst 30 GB pro Postfach; intern entspricht dies einem Stalwart-Kontingent von 30 GiB, dessen Nutzung vom Mailserver gemeldet wird.</dd>
+        <dt>Send-Speicher</dt>
+        <dd>Der Early-Bird-Tarif umfasst 60 GB Send-Speicher (60.000.000.000 Byte), wobei jede Datei maximal 20 GB groß sein darf.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Bundled services</summary>
+      <summary>Kombinierte Dienste</summary>
       <dl>
-        <dt>Appointment</dt>
-        <dd>Appointment is included with the subscription, providing availability sharing and self-service scheduling to reduce booking coordination by email.</dd>
-        <dt>Send</dt>
+        <dt>Termin</dt>
+        <dd>Appointment ist im Abonnement enthalten und ermöglicht es, Verfügbarkeiten zu teilen und Termine selbstständig zu buchen, sodass weniger Abstimmung per E-Mail erforderlich ist.</dd>
+        <dt>Senden</dt>
         <dd>Send is included for end-to-end encrypted file sharing. Before upload, every file is encrypted with a unique 256-bit AES-GCM key; that key is wrapped with a per-folder 256-bit AES-KW key, and neither is stored in plaintext on the server.</dd>
       </dl>
     </details>
