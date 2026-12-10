@@ -160,28 +160,28 @@
     <h1>Spécifications techniques de l’abonnement</h1>
 
     <p class="intro">
-      Voici un aperçu du fonctionnement de Thundermail : comment il se connecte, ce qui est inclus, où stockent vos données et comment elles sont protégées. Si un des éléments ci-dessous ne répond pas à votre question, notre <a href="https://support.tb.pro/">équipe d'assistance</a> se fera un plaisir de vous aider.
+      Voici un aperçu clair des coulisses de Thundermail : son mode de connexion, les fonctionnalités incluses, l’emplacement de vos données et la manière dont elles sont protégées. Si les informations ci-dessous ne répondent pas à votre question, notre <a href="https://support.tb.pro/">équipe d’assistance</a> se fera un plaisir de vous aider.
     </p>
 
     <details class="spec-group">
       <summary>Fonctionnalités de Thundermail</summary>
       <dl>
         <dt>Protocoles</dt>
-        <dd>Prise en charge d’IMAP4rev1/rev2 via TLS, de la soumission SMTP authentifiée et de JMAP pour le courrier (RFC 8621) via HTTPS. JMAP traite les opérations par lots et prend en charge les mises à jour push, réduisant ainsi les allers-retours sur les connexions à forte latence.</dd>
+        <dd>Prise en charge d’IMAP4rev1/rev2 via TLS, de la soumission SMTP authentifiée et de JMAP pour les e-mails (RFC 8621) via HTTPS. JMAP traite les opérations par lots et prend en charge les mises à jour push, réduisant ainsi les allers-retours sur les connexions à forte latence.</dd>
         <dt>Modèle de boîte de réception</dt>
-        <dd>Les alias et les adresses de domaines personnalisés sont mappés sur une seule boîte aux lettres plutôt que sur des comptes séparés. Utiliser des règles Sieve côté serveur ou des filtres client pour trier les messages par adresse des destinataires.</dd>
-        <dt>Détection de contenu indésirable</dt>
-        <dd>Propulsé par Stalward ; classe le courrier entrant côté serveur à l’aide de règles, de signaux de réputation et d’analyses statistiques. Thundermail ajuste le score pour réduire les faux positifs.</dd>
-        <dt>Webmail</dt>
-        <dd>Client web JMAP open source (MPL 2.0) avec un cache SQLite local au navigateur soutenu par IndexedDB. La version alpha anticipée est disponible en juillet 2026.</dd>
-        <dt>relais SMTP</dt>
-        <dd>L’envoi de SMTP authentifiés est disponible sur le port 465 avec TLS implicite et le port 587 avec STARTTLS. Les mots de passe pour les applications permettent aux clients, appareils et services d’envoyer des messages sans utiliser le mot de passe du compte principal.</dd>
+        <dd>Les alias et les adresses associées à un domaine personnalisé renvoient vers une même boîte de réception, et non vers des comptes distincts. Utilisez des règles Sieve côté serveur ou des filtres dans votre client de messagerie pour trier les messages selon l’adresse du destinataire.</dd>
+        <dt>Détection des messages indésirables</dt>
+        <dd>Proposé par Stalwart, ce système classe les e-mails entrants côté serveur à l’aide de règles, d’indicateurs de réputation et d’analyses statistiques. Thundermail affine le calcul du score afin de limiter les faux positifs.</dd>
+        <dt>Messagerie web</dt>
+        <dd>Client web JMAP open source (MPL 2.0) avec un cache SQLite local au navigateur reposant sur IndexedDB. Une première version alpha a été publiée en juillet 2026.</dd>
+        <dt>Relais de messagerie SMTP</dt>
+        <dd>L’envoi SMTP authentifié est disponible sur le port 465 avec TLS implicite et sur le port 587 avec STARTTLS. Les mots de passe d’application permettent aux clients, aux appareils et aux services d’envoyer des messages sans utiliser le mot de passe principal du compte.</dd>
         <dt>Filtrage côté serveur</dt>
-        <dd>Prise en charge de GérerSieve (RFC 5804) pour l’envoi et l’activation de scripts Sieve côté serveur depuis un client compatible. Les règles s’exécutent au moment de la distribution, même lorsque vos clients de messagerie sont hors connexion.</dd>
-        <dt>Agendas illimités</dt>
-        <dd>Aucune limite au niveau du forfait pour le nombre d’agendas. Synchroniser via CalDAV (RFC 4791) ou JMAP pour les agendas, dont le modèle d’évènement est JSCalendar ; l’extension d’agenda JMAP est actuellement un IETF Internet-Draft.</dd>
+        <dd>Prend en charge ManageSieve (RFC 5804) pour envoyer et activer des scripts Sieve côté serveur depuis un client compatible. Les règles s’exécutent à la réception des messages, même lorsque vos clients de messagerie sont hors ligne.</dd>
+        <dt>Nombre illimité d’agendas</dt>
+        <dd>Aucune limite de nombre d’agendas liée au forfait. Synchronisation via CalDAV (RFC 4791) ou JMAP for Calendars, dont le modèle d’événements repose sur JSCalendar ; l’extension d’agenda JMAP fait actuellement l’objet d’un Internet-Draft de l’IETF.</dd>
         <dt>Nombre illimité de contacts</dt>
-        <dd>Aucune limite du nombre de contacts au niveau du forfait. Synchroniser via CardDAV (RFC 6352) ou JMAP pour les contacts (RFC 9610), dont les objets ContactCard utilisent le format JSContact (RFC 9553).</dd>
+        <dd>Aucune limite du nombre de contacts au niveau du forfait. Synchronisation via CardDAV (RFC 6352) ou JMAP for Contacts (RFC 9610), dont les objets ContactCard utilisent le format JSContact (RFC 9553).</dd>
       </dl>
     </details>
 
@@ -189,42 +189,42 @@
       <summary>Adresses et domaines</summary>
       <dl>
         <dt>Domaines personnalisés</dt>
-        <dd>Apportez jusqu’à trois domaines. La configuration est guidée, mais le DNS reste géré par le client : l’activation nécessite MX plus trois CNAME DKIM hébergés ; l’assistant fournit également les enregistrements SPF, DMARC, service-discovery SRV, MTA-STS et TLS-RPT.</dd>
+        <dd>Ajoutez jusqu’à trois domaines. La configuration est guidée, mais la gestion du DNS reste à votre charge : l’activation nécessite un enregistrement MX ainsi que trois CNAME DKIM hébergés ; l’assistant fournit également les enregistrements SPF, DMARC, SRV de découverte de services, MTA-STS et TLS-RPT.</dd>
         <dt>Alias</dt>
-        <dd>Les alias sont des adresses de livraison supplémentaires sur la même boîte aux lettres, ne sont pas des comptes séparés. Une adresse @tb.pro correspondante est automatiquement configurée avec votre adresse principale @thundermail.com. Les adresses custom-domain sont gérées séparément.</dd>
-        <dt>Alias collecteurs et adressages +</dt>
-        <dd>Créez un domaine personnalisé pour recevoir du courrier pour les parties locales non définies par ailleurs. Fourre-tout n’est pas disponible sur les domaines partagés @thundermail.com ou @tb.pro.</dd>
+        <dd>Les alias sont des adresses de réception supplémentaires associées à une même boîte de réception, et non des comptes distincts. Une adresse @tb.pro correspondante est créée automatiquement avec votre adresse principale @thundermail.com ; les adresses utilisant un domaine personnalisé sont gérées séparément.</dd>
+        <dt>Alias « catch-all » et adressage avec +</dt>
+        <dd>Créez une adresse catch-all par domaine personnalisé vérifié afin de recevoir les e-mails destinés à des parties locales qui ne sont pas définies. Cette fonctionnalité n’est pas disponible sur les domaines partagés @thundermail.com ou @tb.pro.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>rendez-vous</summary>
+      <summary>Appointment</summary>
       <dl>
         <dt>Connexion d’un agenda externe</dt>
-        <dd>Connectez un compte CalDAV via le bouton « Se connecter avec Thundermail » en un clic ou via l’adresse du serveur et les informations d’identification. Rendez-vous effectue une découverte de service, lit les heures d’activité et réinscrit les réservations confirmées dans l’agenda source. il s’agit de planifier l’intégration, et non la réplication complète de l’agenda.</dd>
+        <dd>Connectez un compte CalDAV en un clic à l’aide du bouton « Se connecter avec Thundermail », ou en saisissant l’adresse web du serveur et vos identifiants. Appointment détecte les services disponibles, consulte les périodes d’indisponibilité et ajoute les rendez-vous confirmés à l’agenda source ; il s’agit d’une intégration de planification, et non d’une réplication complète de l’agenda.</dd>
         <dt>Règles de disponibilité</dt>
-        <dd>Les règles hebdomadaires récurrentes prennent en charge plusieurs plages horaires par jour ouvré et un fuseau horaire sélectionné. Les remplacements de dates ponctuels et les dates d’interdiction ne sont actuellement pas pris en charge.</dd>
-        <dt>Période de réservation</dt>
-        <dd>Vous pouvez choisir parmi « Immédiat », « 12 heures », un « avis minimum » de 1 à 5 jours et un horizon de réservation de 1 à 4 semaines. Les limites utilisent le temps écoulé, non en jours ouvrés.</dd>
+        <dd>Les règles hebdomadaires récurrentes permettent de définir plusieurs plages horaires pour chaque jour de la semaine ainsi qu’un fuseau horaire. Les exceptions ponctuelles à une date donnée et les dates d’indisponibilité ne sont pas encore prises en charge.</dd>
+        <dt>Période de prise de rendez-vous</dt>
+        <dd>Choisissez un préavis minimal immédiat, de 12 heures ou de 1 à 5 jours, ainsi qu’une période de prise de rendez-vous de 1 à 4 semaines. Ces limites sont calculées en temps réel écoulé, et non en jours ouvrés.</dd>
         <dt>Durée de la réunion</dt>
-        <dd>Chaque programme utilise une durée fixe : 15, 30, 45, 60, 75 ou 90 minutes. Les slots sont générés dos à dos après un filtrage des conflits.</dd>
+        <dd>Chaque planning utilise une durée fixe : 15, 30, 45, 60, 75 ou 90 minutes. Les créneaux sont générés à la suite après élimination des conflits.</dd>
         <dt>Vue unifiée</dt>
-        <dd>La vue hebdomadaire recouvre les évènements de l’agenda connecté, les demandes de réservation en attente et les créneaux disponibles. Gérez vos réservations sans modifier accidentellement des éléments de votre agenda.</dd>
-        <dt>Gestion des réservations</dt>
-        <dd>Les propriétaires peuvent approuver ou refuser des demandes, activer la confirmation automatique et annuler des réservations. La replanification et les modifications ne sont pas encore prises en charge.</dd>
-        <dt>Lien de réservation</dt>
-        <dd>Les pages publiques de réservation ne nécessitent pas de compte visiteur et utilisent un identifiant apt.mt personnalisable et tournant ; sa rotation invalide l’URL précédente.</dd>
+        <dd>La vue hebdomadaire superpose les évènements des agendas connectés, les demandes de rendez-vous en attente et les créneaux libres calculés. Gérez vos rendez-vous planifiés sans risquer de modifier par inadvertance les éléments de votre agenda.</dd>
+        <dt>Gestion des rendez-vous</dt>
+        <dd>Les propriétaires peuvent approuver ou refuser des demandes, activer la confirmation automatique et annuler des rendez-vous. Le report et la modification ne sont pas encore prises en charge.</dd>
+        <dt>Lien pour prendre rendez-vous</dt>
+        <dd>Les pages de prise de rendez-vous publiques sont accessibles sans compte visiteur et utilisent un identifiant apt.mt personnalisable et renouvelable ; son renouvellement invalide l’adresse web précédente.</dd>
         <dt>Visioconférences</dt>
-        <dd>Zoom se connecte via OAuth. chaque réservation confirmée peut créer une réunion Zoom distincte et une URL de participation. Les URL de réunion statiques sont également prises en charge.</dd>
+        <dd>Zoom se connecte via OAuth. chaque rendez-vous confirmé peut créer une réunion Zoom distincte et une URL de participation. Les URL de réunion statiques sont également prises en charge.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
       <summary>Stockage</summary>
       <dl>
-        <dt>Stockage du courrier</dt>
-        <dd>Le forfait Early Bird comprend 30 Go par boîte de réception ; en interne, il s’agit d’un quota de 30 GiO, dont l’utilisation est rapportée par le serveur de courrier.</dd>
-        <dt>Stockage d’envoi</dt>
+        <dt>Stockage des e-mails</dt>
+        <dd>Le forfait Early Bird inclut 30 Go par boîte de réception ; en interne, cela correspond à un quota Stalwart de 30 Gio, dont l’utilisation est indiquée par le serveur de messagerie.</dd>
+        <dt>Stockage Send</dt>
         <dd>Le forfait Early Bird comprend 60 Go de stockage Send (60 000 000 000 d’octets), avec un maximum de 20 Go par fichier.</dd>
       </dl>
     </details>
@@ -232,20 +232,20 @@
     <details class="spec-group">
       <summary>Services inclus</summary>
       <dl>
-        <dt>rendez-vous</dt>
-        <dd>L’option Rendez-vous est incluse dans l’abonnement, ce qui permet un partage de la disponibilité et une planification en libre-service afin de réduire la synchronisation des réservations par e-mail.</dd>
-        <dt>Envoyer</dt>
-        <dd>L’envoi est inclus pour le partage de fichiers chiffrés de bout en bout. Avant l’envoi, chaque fichier est chiffré avec une clé AES-GCM unique de 256 bits. cette clé est inclue dans une clé AES-kw de 256 bits par dossier, et aucune de ces clés n’est stockée en texte brut sur le serveur.</dd>
+        <dt>Appointment</dt>
+        <dd>La fonctionnalité Appointment est incluse dans l’abonnement et permet de partager ses disponibilités et de planifier en libre-service, afin de limiter les échanges par e-mail liés à la prise de rendez-vous.</dd>
+        <dt>Send</dt>
+        <dd>Send est inclus et permet de partager des fichiers chiffrés de bout en bout. Avant l’envoi, chaque fichier est chiffré à l’aide d’une clé AES-GCM unique de 256 bits, elle-même encapsulée avec une clé AES-KW de 256 bits propre à chaque dossier, et aucune de ces clés n’est stockée en clair sur le serveur.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
       <summary>Vie privée et sécurité</summary>
       <dl>
-        <dt>Hébergement de données</dt>
-        <dd>Toutes vos données Thundermail, y compris les messages, les agendas, les contacts, les prises de rendez-vous et l’envoi de fichiers, sont stockées sur une infrastructure située en Allemagne (eu-central-1)</dd>
+        <dt>Hébergement des données</dt>
+        <dd>L’ensemble de vos données Thundermail, notamment vos messages, agendas, contacts, rendez-vous Appointment et fichiers Send, est stocké sur une infrastructure située en Allemagne (eu-central-1).</dd>
         <dt>Mots de passe d’application</dt>
-        <dd>Géré depuis le tableau de bord du compte. Les clients OAuth2-capables utilisent la connexion à un compte Thunderbird. Les clients obsolètes partagent un mot de passe d’application remplaçable, stocké uniquement sous forme d’empreinte Argon2 ; son remplacement invalide tous les clients qui l’utilisent et le texte brut ne peut pas être récupéré.</dd>
+        <dd>Gestion depuis le tableau de bord du compte. Les clients compatibles avec OAuth2 utilisent la connexion aux comptes Thunderbird. Les anciens clients partagent un même mot de passe d’application remplaçable, stocké uniquement sous forme de hachage Argon2 ; son remplacement invalide tous les clients qui l’utilisent, et sa valeur en clair ne peut pas être récupérée.</dd>
         <dt>Authentification à deux facteurs</dt>
         <dd>Protégez votre compte avec le TOTP de l’application d’authentification (RFC 6238) et des codes de récupération à usage unique. La récupération par SMS ou e-mail n’est pas prise en charge.</dd>
       </dl>
@@ -255,15 +255,15 @@
       <summary>Accès et configuration</summary>
       <dl>
         <dt>Thunderbird pour ordinateur</dt>
-        <dd>À partir de Thunderbird 153 ESR, Account Hub permet de configurer OAuth2 en un clic. L’intégration est fournie sous la forme d’une extension système, aucune installation de module complémentaire n’est donc nécessaire. le courrier utilise toujours IMAP et SMTP sur TLS.</dd>
+        <dd>À partir de Thunderbird 153 ESR, le Centre de comptes permet de configurer OAuth2 en un clic. L’intégration est incluse sous forme d’extension système, sans nécessiter l’installation d’un module complémentaire distinct ; la messagerie continue d’utiliser IMAP et SMTP via TLS.</dd>
         <dt>Applications mobiles</dt>
         <dd>Thunderbird pour Android se connecte via IMAP et SMTP avec TLS et OAuth2. La prise en charge de JMAP sur Android n’est pas encore disponible.</dd>
-        <dt>Webmail</dt>
-        <dd>accéder à la messagerie web depuis le tableau de bord du compte en utilisant Thunderbird Accounts/OIDC ; aucun mot de passe de configuration client ou d’application n’est nécessaire.</dd>
+        <dt>Messagerie web</dt>
+        <dd>Accédez à la messagerie web depuis le tableau de bord du compte avec les comptes Thunderbird/OIDC, sans configuration du client ni mot de passe d’application.</dd>
         <dt>Clients tiers</dt>
-        <dd>Utilisez IMAP sur le port 993 plus SMTP sur le port 465 via TLS, ou JMAP Mail/Submission via HTTPS sur le port 443. OAuth2 est préféré ; les mots de passe d’application prennent en charge les clients obsolètes. POP n’est pas proposé.</dd>
-        <dt>Accueil</dt>
-        <dd>Le code QR du tableau de bord importe les paramètres TLS, OAuth2, le serveur, le nom d’utilisateur et l’identité dans Thunderbird pour Android. il n’inclut ni mot de passe ni jeton. Thunderbird 153 et plus utilise Account Hub pour la configuration sur ordinateur en un clic. Le DNS de custom-domain reste guide et manuel.</dd>
+        <dd>Utilisez IMAP sur le port 993 et SMTP sur le port 465 avec TLS, ou JMAP Mail/Submission via HTTPS sur le port 443. OAuth2 est recommandé ; les mots de passe d’application assurent la compatibilité avec les anciens clients. POP n’est pas disponible.</dd>
+        <dt>Prise en main</dt>
+        <dd>Le code QR du tableau de bord permet d’importer dans Thunderbird pour Android les paramètres TLS et OAuth2, ainsi que ceux du serveur, du nom d’utilisateur et de l’identité ; il ne contient aucun mot de passe ni jeton. À partir de la version 153, Thunderbird utilise le Centre de comptes pour configurer l’application de bureau en un clic ; la configuration DNS des domaines personnalisés reste manuelle et guidée.</dd>
       </dl>
     </details>
   </section>
@@ -565,7 +565,7 @@
 
   </div>
   <div id="tb-legal">
-    <p>Thunderbird Technologies Corporation.       Faire partie de la famille Mozilla.       Certaines parties de ce contenu sont ©1998–2026 par des contributeurs individuels. Contenu disponible sous <a href="https://www.mozilla.org/foundation/licensing/website-content/" class="inline-link">licence Creative Commons</a>.</p>
+    <p>Thunderbird Technologies Corporation. Fait partie de la famille Mozilla. Certaines parties de ce contenu sont ©1998–2026 par des contributeurs individuels. Contenu disponible sous <a href="https://www.mozilla.org/foundation/licensing/website-content/" class="inline-link">licence Creative Commons</a>.</p>
     <p>
       <a href="https://github.com/thunderbird/thunderbird-website">Contribuer à ce site</a>
     </p>
