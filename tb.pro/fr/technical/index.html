@@ -160,17 +160,17 @@
     <h1>Spécifications techniques de l’abonnement</h1>
 
     <p class="intro">
-      Voici un aperçu du fonctionnement de Thundermail : comment il se connecte, ce qui est inclus, où stockent vos données et comment elles sont protégées. Si un des éléments ci-dessous ne répond pas à votre question, notre <a href="https://support.tb.pro/">équipe d'assistance</a> se fera un plaisir de vous aider.
+      Voici un aperçu clair des coulisses de Thundermail : son mode de connexion, les fonctionnalités incluses, l’emplacement de vos données et la manière dont elles sont protégées. Si les informations ci-dessous ne répondent pas à votre question, notre <a href="https://support.tb.pro/">équipe d’assistance</a> se fera un plaisir de vous aider.
     </p>
 
     <details class="spec-group">
       <summary>Fonctionnalités de Thundermail</summary>
       <dl>
         <dt>Protocoles</dt>
-        <dd>Prise en charge d’IMAP4rev1/rev2 via TLS, de la soumission SMTP authentifiée et de JMAP pour le courrier (RFC 8621) via HTTPS. JMAP traite les opérations par lots et prend en charge les mises à jour push, réduisant ainsi les allers-retours sur les connexions à forte latence.</dd>
+        <dd>Prise en charge d’IMAP4rev1/rev2 via TLS, de la soumission SMTP authentifiée et de JMAP pour les e-mails (RFC 8621) via HTTPS. JMAP traite les opérations par lots et prend en charge les mises à jour push, réduisant ainsi les allers-retours sur les connexions à forte latence.</dd>
         <dt>Modèle de boîte de réception</dt>
-        <dd>Les alias et les adresses de domaines personnalisés sont mappés sur une seule boîte aux lettres plutôt que sur des comptes séparés. Utiliser des règles Sieve côté serveur ou des filtres client pour trier les messages par adresse des destinataires.</dd>
-        <dt>Détection de contenu indésirable</dt>
+        <dd>Les alias et les adresses associées à un domaine personnalisé renvoient vers une même boîte de réception, et non vers des comptes distincts. Utilisez des règles Sieve côté serveur ou des filtres dans votre client de messagerie pour trier les messages selon l’adresse du destinataire.</dd>
+        <dt>Détection des messages indésirables</dt>
         <dd>Propulsé par Stalward ; classe le courrier entrant côté serveur à l’aide de règles, de signaux de réputation et d’analyses statistiques. Thundermail ajuste le score pour réduire les faux positifs.</dd>
         <dt>Webmail</dt>
         <dd>Client web JMAP open source (MPL 2.0) avec un cache SQLite local au navigateur soutenu par IndexedDB. La version alpha anticipée est disponible en juillet 2026.</dd>
