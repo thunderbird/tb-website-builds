@@ -181,7 +181,7 @@
         <dt>Nombre illimité d’agendas</dt>
         <dd>Aucune limite de nombre d’agendas liée au forfait. Synchronisation via CalDAV (RFC 4791) ou JMAP for Calendars, dont le modèle d’événements repose sur JSCalendar ; l’extension d’agenda JMAP fait actuellement l’objet d’un Internet-Draft de l’IETF.</dd>
         <dt>Nombre illimité de contacts</dt>
-        <dd>Aucune limite du nombre de contacts au niveau du forfait. Synchroniser via CardDAV (RFC 6352) ou JMAP pour les contacts (RFC 9610), dont les objets ContactCard utilisent le format JSContact (RFC 9553).</dd>
+        <dd>Aucune limite du nombre de contacts au niveau du forfait. Synchronisation via CardDAV (RFC 6352) ou JMAP for Contacts (RFC 9610), dont les objets ContactCard utilisent le format JSContact (RFC 9553).</dd>
       </dl>
     </details>
 
@@ -189,11 +189,11 @@
       <summary>Adresses et domaines</summary>
       <dl>
         <dt>Domaines personnalisés</dt>
-        <dd>Apportez jusqu’à trois domaines. La configuration est guidée, mais le DNS reste géré par le client : l’activation nécessite MX plus trois CNAME DKIM hébergés ; l’assistant fournit également les enregistrements SPF, DMARC, service-discovery SRV, MTA-STS et TLS-RPT.</dd>
+        <dd>Ajoutez jusqu’à trois domaines. La configuration est guidée, mais la gestion du DNS reste à votre charge : l’activation nécessite un enregistrement MX ainsi que trois CNAME DKIM hébergés ; l’assistant fournit également les enregistrements SPF, DMARC, SRV de découverte de services, MTA-STS et TLS-RPT.</dd>
         <dt>Alias</dt>
-        <dd>Les alias sont des adresses de livraison supplémentaires sur la même boîte aux lettres, ne sont pas des comptes séparés. Une adresse @tb.pro correspondante est automatiquement configurée avec votre adresse principale @thundermail.com. Les adresses custom-domain sont gérées séparément.</dd>
-        <dt>Alias collecteurs et adressages +</dt>
-        <dd>Créez un domaine personnalisé pour recevoir du courrier pour les parties locales non définies par ailleurs. Fourre-tout n’est pas disponible sur les domaines partagés @thundermail.com ou @tb.pro.</dd>
+        <dd>Les alias sont des adresses de réception supplémentaires associées à une même boîte de réception, et non des comptes distincts. Une adresse @tb.pro correspondante est créée automatiquement avec votre adresse principale @thundermail.com ; les adresses utilisant un domaine personnalisé sont gérées séparément.</dd>
+        <dt>Alias « catch-all » et adressage avec +</dt>
+        <dd>Créez une adresse catch-all par domaine personnalisé vérifié afin de recevoir les e-mails destinés à des parties locales qui ne sont pas définies. Cette fonctionnalité n’est pas disponible sur les domaines partagés @thundermail.com ou @tb.pro.</dd>
       </dl>
     </details>
 
@@ -203,8 +203,8 @@
         <dt>Connexion d’un agenda externe</dt>
         <dd>Connectez un compte CalDAV via le bouton « Se connecter avec Thundermail » en un clic ou via l’adresse du serveur et les informations d’identification. Rendez-vous effectue une découverte de service, lit les heures d’activité et réinscrit les réservations confirmées dans l’agenda source. il s’agit de planifier l’intégration, et non la réplication complète de l’agenda.</dd>
         <dt>Règles de disponibilité</dt>
-        <dd>Les règles hebdomadaires récurrentes prennent en charge plusieurs plages horaires par jour ouvré et un fuseau horaire sélectionné. Les remplacements de dates ponctuels et les dates d’interdiction ne sont actuellement pas pris en charge.</dd>
-        <dt>Période de réservation</dt>
+        <dd>Les règles hebdomadaires récurrentes permettent de définir plusieurs plages horaires pour chaque jour de la semaine ainsi qu’un fuseau horaire. Les exceptions ponctuelles à une date donnée et les dates d’indisponibilité ne sont pas encore prises en charge.</dd>
+        <dt>Période de prise de rendez-vous</dt>
         <dd>Vous pouvez choisir parmi « Immédiat », « 12 heures », un « avis minimum » de 1 à 5 jours et un horizon de réservation de 1 à 4 semaines. Les limites utilisent le temps écoulé, non en jours ouvrés.</dd>
         <dt>Durée de la réunion</dt>
         <dd>Chaque programme utilise une durée fixe : 15, 30, 45, 60, 75 ou 90 minutes. Les slots sont générés dos à dos après un filtrage des conflits.</dd>
