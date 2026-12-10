@@ -233,19 +233,19 @@
       <summary>Services inclus</summary>
       <dl>
         <dt>Appointment</dt>
-        <dd>L’option Rendez-vous est incluse dans l’abonnement, ce qui permet un partage de la disponibilité et une planification en libre-service afin de réduire la synchronisation des réservations par e-mail.</dd>
+        <dd>La fonctionnalité Appointment est incluse dans l’abonnement et permet de partager ses disponibilités et de planifier en libre-service, afin de limiter les échanges par e-mail liés à la prise de rendez-vous.</dd>
         <dt>Send</dt>
-        <dd>L’envoi est inclus pour le partage de fichiers chiffrés de bout en bout. Avant l’envoi, chaque fichier est chiffré avec une clé AES-GCM unique de 256 bits. cette clé est inclue dans une clé AES-kw de 256 bits par dossier, et aucune de ces clés n’est stockée en texte brut sur le serveur.</dd>
+        <dd>Send est inclus et permet de partager des fichiers chiffrés de bout en bout. Avant l’envoi, chaque fichier est chiffré à l’aide d’une clé AES-GCM unique de 256 bits, elle-même encapsulée avec une clé AES-KW de 256 bits propre à chaque dossier, et aucune de ces clés n’est stockée en clair sur le serveur.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
       <summary>Vie privée et sécurité</summary>
       <dl>
-        <dt>Hébergement de données</dt>
-        <dd>Toutes vos données Thundermail, y compris les messages, les agendas, les contacts, les prises de rendez-vous et l’envoi de fichiers, sont stockées sur une infrastructure située en Allemagne (eu-central-1)</dd>
+        <dt>Hébergement des données</dt>
+        <dd>L’ensemble de vos données Thundermail, notamment vos messages, agendas, contacts, rendez-vous Appointment et fichiers Send, est stocké sur une infrastructure située en Allemagne (eu-central-1).</dd>
         <dt>Mots de passe d’application</dt>
-        <dd>Géré depuis le tableau de bord du compte. Les clients OAuth2-capables utilisent la connexion à un compte Thunderbird. Les clients obsolètes partagent un mot de passe d’application remplaçable, stocké uniquement sous forme d’empreinte Argon2 ; son remplacement invalide tous les clients qui l’utilisent et le texte brut ne peut pas être récupéré.</dd>
+        <dd>Gestion depuis le tableau de bord du compte. Les clients compatibles avec OAuth2 utilisent la connexion aux comptes Thunderbird. Les anciens clients partagent un même mot de passe d’application remplaçable, stocké uniquement sous forme de hachage Argon2 ; son remplacement invalide tous les clients qui l’utilisent, et sa valeur en clair ne peut pas être récupérée.</dd>
         <dt>Authentification à deux facteurs</dt>
         <dd>Protégez votre compte avec le TOTP de l’application d’authentification (RFC 6238) et des codes de récupération à usage unique. La récupération par SMS ou e-mail n’est pas prise en charge.</dd>
       </dl>
@@ -255,15 +255,15 @@
       <summary>Accès et configuration</summary>
       <dl>
         <dt>Thunderbird pour ordinateur</dt>
-        <dd>À partir de Thunderbird 153 ESR, Account Hub permet de configurer OAuth2 en un clic. L’intégration est fournie sous la forme d’une extension système, aucune installation de module complémentaire n’est donc nécessaire. le courrier utilise toujours IMAP et SMTP sur TLS.</dd>
+        <dd>À partir de Thunderbird 153 ESR, le Centre de comptes permet de configurer OAuth2 en un clic. L’intégration est incluse sous forme d’extension système, sans nécessiter l’installation d’un module complémentaire distinct ; la messagerie continue d’utiliser IMAP et SMTP via TLS.</dd>
         <dt>Applications mobiles</dt>
         <dd>Thunderbird pour Android se connecte via IMAP et SMTP avec TLS et OAuth2. La prise en charge de JMAP sur Android n’est pas encore disponible.</dd>
         <dt>Messagerie web</dt>
-        <dd>accéder à la messagerie web depuis le tableau de bord du compte en utilisant Thunderbird Accounts/OIDC ; aucun mot de passe de configuration client ou d’application n’est nécessaire.</dd>
+        <dd>Accédez à la messagerie web depuis le tableau de bord du compte avec les comptes Thunderbird/OIDC, sans configuration du client ni mot de passe d’application.</dd>
         <dt>Clients tiers</dt>
-        <dd>Utilisez IMAP sur le port 993 plus SMTP sur le port 465 via TLS, ou JMAP Mail/Submission via HTTPS sur le port 443. OAuth2 est préféré ; les mots de passe d’application prennent en charge les clients obsolètes. POP n’est pas proposé.</dd>
-        <dt>Accueil</dt>
-        <dd>Le code QR du tableau de bord importe les paramètres TLS, OAuth2, le serveur, le nom d’utilisateur et l’identité dans Thunderbird pour Android. il n’inclut ni mot de passe ni jeton. Thunderbird 153 et plus utilise Account Hub pour la configuration sur ordinateur en un clic. Le DNS de custom-domain reste guide et manuel.</dd>
+        <dd>Utilisez IMAP sur le port 993 et SMTP sur le port 465 avec TLS, ou JMAP Mail/Submission via HTTPS sur le port 443. OAuth2 est recommandé ; les mots de passe d’application assurent la compatibilité avec les anciens clients. POP n’est pas disponible.</dd>
+        <dt>Prise en main</dt>
+        <dd>Le code QR du tableau de bord permet d’importer dans Thunderbird pour Android les paramètres TLS et OAuth2, ainsi que ceux du serveur, du nom d’utilisateur et de l’identité ; il ne contient aucun mot de passe ni jeton. À partir de la version 153, Thunderbird utilise le Centre de comptes pour configurer l’application de bureau en un clic ; la configuration DNS des domaines personnalisés reste manuelle et guidée.</dd>
       </dl>
     </details>
   </section>
