@@ -175,9 +175,9 @@
         <dt>Webová pošta</dt>
         <dd>Webový klient JMAP s otvoreným zdrojovým kódom (MPL 2.0) a lokálnou vyrovnávacou pamäťou SQLite v prehliadači, ktorá využíva IndexedDB. Prvá alfa verzia bola sprístupnená v júli 2026.</dd>
         <dt>SMTP Mail Relay</dt>
-        <dd>Authenticated SMTP submission is available on port 465 with implicit TLS and port 587 with STARTTLS. App passwords let clients, devices, and services send without using the main account password.</dd>
-        <dt>Server-side Filtering</dt>
-        <dd>Supports ManageSieve (RFC 5804) for uploading and activating server-side Sieve scripts from a compatible client. Rules execute at delivery time, even while your mail clients are offline.</dd>
+        <dd>Overené odosielanie cez SMTP je dostupné na porte 465 s implicitným TLS a na porte 587 so STARTTLS. Heslá aplikácií umožňujú klientom, zariadeniam a službám odosielať správy bez použitia hlavného hesla účtu.</dd>
+        <dt>Filtrovanie na serveri</dt>
+        <dd>Podporuje ManageSieve (RFC 5804), ktorý umožňuje nahrávať a aktivovať serverové skripty Sieve z kompatibilného klienta. Pravidlá sa vykonajú pri doručení, aj keď sú vaše e-mailové klienty offline.</dd>
         <dt>Kalendáre bez obmedzenia</dt>
         <dd>Počet kalendárov nie je na úrovni plánu obmedzený. Synchronizujte ich cez CalDAV (RFC 4791) alebo JMAP for Calendars, ktorého model udalostí je JSCalendar. Kalendárové rozšírenie JMAP je v súčasnosti internetovým návrhom IETF.</dd>
         <dt>Neobmedzený počet kontaktov</dt>
@@ -205,7 +205,7 @@
         <dt>Pravidlá dostupnosti</dt>
         <dd>Opakované týždenné pravidlá umožňujú nastaviť viacero časových rozsahov pre každý deň v týždni a zvoliť časové pásmo. Jednorazové výnimky pre konkrétne dátumy ani dátumy úplného zablokovania momentálne nie sú podporované.</dd>
         <dt>Obdobie na rezerváciu</dt>
-        <dd>Choose immediate, 12-hour, or 1-5-day minimum notice and a 1-4-week booking horizon. Bounds use elapsed clock time, not business-day calculations.</dd>
+        <dd>Vyberte si okamžitú rezerváciu, minimálne 12‑hodinový alebo 1- až 5‑dňový predstih a rezervačný horizont 1 až 4 týždne. Lehoty sa počítajú podľa skutočne uplynutého času, nie podľa pracovných dní.</dd>
         <dt>Dĺžka stretnutia</dt>
         <dd>Každý rozvrh má jednu pevnú dĺžku: 15, 30, 45, 60, 75 alebo 90 minút. Po odfiltrovaní konfliktov sa časové úseky vytvárajú bezprostredne za sebou.</dd>
         <dt>Zjednotené zobrazenie</dt>
@@ -220,43 +220,43 @@
     </details>
 
     <details class="spec-group">
-      <summary>Storage</summary>
+      <summary>Úložisko</summary>
       <dl>
-        <dt>Mail storage</dt>
-        <dd>The Early Bird plan includes 30 GB per inbox; internally this is a 30 GiB Stalwart quota, with usage reported by the mail server.</dd>
-        <dt>Send storage</dt>
-        <dd>The Early Bird plan includes 60 GB of Send storage (60,000,000,000 bytes), with a 20 GB maximum per file.</dd>
+        <dt>Úložisko pošty</dt>
+        <dd>Program Early Bird zahŕňa 30 GB na každú schránku. Interne ide o kvótu Stalwart s veľkosťou 30 GiB, pričom využitie hlási poštový server.</dd>
+        <dt>Úložisko pre Send</dt>
+        <dd>Program Early Bird zahŕňa 60 GB úložiska služby Send (60 000 000 000 bajtov), pričom maximálna veľkosť jedného súboru je 20 GB.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Bundled services</summary>
+      <summary>Balíčky služieb</summary>
       <dl>
         <dt>Appointment</dt>
-        <dd>Appointment is included with the subscription, providing availability sharing and self-service scheduling to reduce booking coordination by email.</dd>
+        <dd>Predplatné zahŕňa aj službu Appointment na dohadovanie termínov so zdieľaním dostupnosti a samoobslužným plánovaním, vďaka čomu sa obmedzí koordinácia rezervácií e‑mailom.</dd>
         <dt>Send</dt>
-        <dd>Send is included for end-to-end encrypted file sharing. Before upload, every file is encrypted with a unique 256-bit AES-GCM key; that key is wrapped with a per-folder 256-bit AES-KW key, and neither is stored in plaintext on the server.</dd>
+        <dd>Súčasťou je aj funkcia Send na zdieľanie súborov s koncovým šifrovaním. Každý súbor sa pred nahraním zašifruje jedinečným 256-bitovým kľúčom AES‑GCM. Tento kľúč sa následne zašifruje samostatným 256‑bitovým kľúčom AES‑KW pre daný priečinok, pričom ani jeden z nich sa na serveri neukladá v nezašifrovanej podobe.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Privacy & security</summary>
+      <summary>Súkromie a bezpečnosť</summary>
       <dl>
-        <dt>Data hosting</dt>
-        <dd>All of your Thundermail data, including messages, calendars, contacts, Appointment bookings, and Send files, is stored on infrastructure located in Germany (eu-central-1).</dd>
-        <dt>App passwords</dt>
-        <dd>Managed from the account dashboard. OAuth2-capable clients use Thunderbird Accounts sign-in. Legacy clients share one replaceable app password, stored only as an Argon2 hash; replacing it invalidates every client using it, and plaintext cannot be recovered.</dd>
-        <dt>2-Factor Authentication</dt>
-        <dd>Protect your account with authenticator-app TOTP (RFC 6238) and one-time recovery codes. SMS and email recovery are not supported.</dd>
+        <dt>Hosting dát</dt>
+        <dd>Všetky vaše údaje v službe Thundermail vrátane správ, kalendárov, kontaktov, rezervácií termínov a odosielaných súborov sú uložené v infraštruktúre umiestnenej v Nemecku (eu‑central‑1).</dd>
+        <dt>Heslá pre aplikácie</dt>
+        <dd>Spravujú sa na ovládacom paneli účtu. Klienti podporujúci OAuth2 používajú prihlásenie cez účty Thunderbirdu. Staršie klienty zdieľajú jedno nahraditeľné heslo aplikácie uložené iba vo forme hashu Argon2. Po jeho nahradení prestane fungovať vo všetkých klientoch, ktoré ho používajú, a jeho pôvodnú textovú podobu nemožno obnoviť.</dd>
+        <dt>Dvojstupňové overenie</dt>
+        <dd>Zabezpečte svoj účet pomocou TOTP v overovacej aplikácii (RFC 6238) a jednorazových obnovovacích kódov. Obnovenie cez SMS ani e‑mail nie je podporované.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Access & setup</summary>
+      <summary>Prístup a nastavenie</summary>
       <dl>
-        <dt>Thunderbird desktop</dt>
-        <dd>Beginning with Thunderbird 153 ESR, Account Hub provides one-click OAuth2 setup. The integration ships as a bundled system extension, so no separate add-on install is required; mail still uses IMAP and SMTP over TLS.</dd>
-        <dt>Mobile apps</dt>
+        <dt>Thunderbird pre počítače</dt>
+        <dd>Od verzie Thunderbird 153 ESR umožňuje Centrum účtov nastaviť OAuth2 jediným kliknutím. Integrácia je súčasťou systému ako pribalené rozšírenie, takže nie je potrebné samostatne inštalovať doplnok. Pošta naďalej používa protokoly IMAP a SMTP cez TLS.</dd>
+        <dt>Mobilné aplikácie</dt>
         <dd>Thunderbird pre Android sa pripája prostredníctvom protokolov IMAP a SMTP s využitím TLS a OAuth2. Podpora protokolu JMAP zatiaľ vo verzii pre Android nie je dostupná.</dd>
         <dt>Webová pošta</dt>
         <dd>K webmailu môžete pristupovať z ovládacieho panela účtu cez Thunderbird Accounts/OIDC. Nie je potrebné konfigurovať klienta ani používať heslo aplikácie.</dd>
