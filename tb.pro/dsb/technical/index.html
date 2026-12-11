@@ -7,14 +7,14 @@
     
 
     
-    <title>Technical Specifications — Thundermail</title>
-    <meta name="description" content="Technical specifications for the Thundermail subscription.">
+    <title>Techniske specifikacije — Thundermail</title>
+    <meta name="description" content="Techniske specifikacije za abonement Thundermail.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Thunderbird">
     <meta property="og:locale" content="dsb">
     <meta property="og:image" content="/media/img/thunderbird/thunderbird-256.png">
-    <meta property="og:title" content="Technical Specifications — Thundermail">
-    <meta property="og:description" content="Technical specifications for the Thundermail subscription.">
+    <meta property="og:title" content="Techniske specifikacije — Thundermail">
+    <meta property="og:description" content="Techniske specifikacije za abonement Thundermail.">
     <meta property="fb:page_id" content="348169218537151">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:domain" content="thunderbird.net">
@@ -129,7 +129,7 @@
             </span>
           </button>
           <form class="bolt-button-wrapper" action="https://accounts-stage.tb.pro/login/" id="signin-button">
-            <button class="button-brand-small-outline-label">Sign in</button>
+            <button class="button-brand-small-outline-label">Pśizjawiś</button>
           </form>
         </div>
         <div id="nav-menu">
@@ -157,16 +157,16 @@
   
 <div class="top-level">
   <section id="tech-specs" class="primary-block">
-    <h1>Subscription Technical Specs</h1>
+    <h1>Techniske specifikacije abonementa</h1>
 
     <p class="intro">
       Here is a plain look at what's under the hood of Thundermail: how it connects, what's included, where your data lives, and how it's protected. If something below doesn't answer your question, our <a href="https://support.tb.pro/">support team</a> is happy to help.
     </p>
 
     <details class="spec-group">
-      <summary>Thundermail Features</summary>
+      <summary>Funkcije Thundermail</summary>
       <dl>
-        <dt>Protocols</dt>
+        <dt>Protokole</dt>
         <dd>Supports IMAP4rev1/rev2 over TLS, authenticated SMTP submission, and JMAP for Mail (RFC 8621) over HTTPS. JMAP batches operations and supports push updates, reducing round trips on high-latency connections.</dd>
         <dt>Inbox model</dt>
         <dd>Aliases and custom-domain addresses map to one mailbox rather than separate accounts. Use server-side Sieve rules or client filters to sort messages by recipient address.</dd>
@@ -178,19 +178,19 @@
         <dd>Authenticated SMTP submission is available on port 465 with implicit TLS and port 587 with STARTTLS. App passwords let clients, devices, and services send without using the main account password.</dd>
         <dt>Server-side Filtering</dt>
         <dd>Supports ManageSieve (RFC 5804) for uploading and activating server-side Sieve scripts from a compatible client. Rules execute at delivery time, even while your mail clients are offline.</dd>
-        <dt>Unlimited calendars</dt>
+        <dt>Njewobgranicowane kalendery</dt>
         <dd>No plan-level limit on calendar count. Synchronize via CalDAV (RFC 4791) or JMAP for Calendars, whose event model is JSCalendar; the JMAP calendar extension is currently an IETF Internet-Draft.</dd>
-        <dt>Unlimited contacts</dt>
+        <dt>Njewobgranicowane kontakty</dt>
         <dd>No plan-level limit on contact count. Synchronize via CardDAV (RFC 6352) or JMAP for Contacts (RFC 9610), whose ContactCard objects use the JSContact format (RFC 9553).</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Addresses & domains</summary>
+      <summary>Adrese a domeny</summary>
       <dl>
-        <dt>Custom domains</dt>
+        <dt>Swójske domeny</dt>
         <dd>Bring up to three domains. Setup is guided, but DNS remains customer-managed: activation requires MX plus three hosted-DKIM CNAMEs; the wizard also supplies SPF, DMARC, service-discovery SRV, MTA-STS, and TLS-RPT records.</dd>
-        <dt>Aliases</dt>
+        <dt>Aliase</dt>
         <dd>Aliases are additional delivery addresses on the same mailbox, not separate accounts. A matching @tb.pro address is provisioned automatically with your primary @thundermail.com address; custom-domain addresses are managed separately.</dd>
         <dt>Catch-all aliases and + addressing</dt>
         <dd>Create one catch-all per verified custom domain to receive mail for otherwise undefined local parts. Catch-all is not available on the shared @thundermail.com or @tb.pro domains.</dd>
@@ -200,29 +200,29 @@
     <details class="spec-group">
       <summary>Appointment</summary>
       <dl>
-        <dt>External calendar connection</dt>
+        <dt>Eksterny kalenderowy zwisk</dt>
         <dd>Connect a CalDAV account via one-click "Connect with Thundermail" button or by server URL and credentials. Appointment performs service discovery, reads busy time, and writes confirmed bookings back to the source calendar; it is scheduling integration, not full calendar replication.</dd>
-        <dt>Availability rules</dt>
+        <dt>Pšawidła k-dispoziciji-měśa</dt>
         <dd>Recurring weekly rules support multiple time ranges per weekday and a selected time zone. One-off date overrides and blackout dates are not currently supported.</dd>
-        <dt>Booking window</dt>
+        <dt>Wokno zaknigłowanja</dt>
         <dd>Choose immediate, 12-hour, or 1-5-day minimum notice and a 1-4-week booking horizon. Bounds use elapsed clock time, not business-day calculations.</dd>
-        <dt>Meeting duration</dt>
+        <dt>Traśe zmakanja</dt>
         <dd>Each schedule uses one fixed duration: 15, 30, 45, 60, 75, or 90 minutes. Slots are generated back-to-back after conflict filtering.</dd>
-        <dt>Unified view</dt>
+        <dt>Zjadnośony naglěd</dt>
         <dd>The week view overlays connected-calendar events, pending booking requests, and computed free slots. Manage your scheduled bookings without accidentally editing your calendar items.</dd>
-        <dt>Booking management</dt>
+        <dt>Zastojanje zaknigłowanja</dt>
         <dd>Owners can approve or decline requests, enable automatic confirmation, and cancel bookings. Rescheduling and modification are not yet supported.</dd>
-        <dt>Booking link</dt>
+        <dt>Wótkaz zaknigłowanja</dt>
         <dd>Public booking pages require no visitor account and use a customizable, rotatable apt.mt slug; rotating it invalidates the previous URL.</dd>
-        <dt>Video meetings</dt>
+        <dt>Wideokonference</dt>
         <dd>Zoom connects through OAuth; each confirmed booking can create a distinct Zoom meeting and join URL. A static meeting URL is also supported.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Storage</summary>
+      <summary>Składowak</summary>
       <dl>
-        <dt>Mail storage</dt>
+        <dt>E-mailowy składowak</dt>
         <dd>The Early Bird plan includes 30 GB per inbox; internally this is a 30 GiB Stalwart quota, with usage reported by the mail server.</dd>
         <dt>Send storage</dt>
         <dd>The Early Bird plan includes 60 GB of Send storage (60,000,000,000 bytes), with a 20 GB maximum per file.</dd>
@@ -234,35 +234,35 @@
       <dl>
         <dt>Appointment</dt>
         <dd>Appointment is included with the subscription, providing availability sharing and self-service scheduling to reduce booking coordination by email.</dd>
-        <dt>Send</dt>
+        <dt>Pósłaś</dt>
         <dd>Send is included for end-to-end encrypted file sharing. Before upload, every file is encrypted with a unique 256-bit AES-GCM key; that key is wrapped with a per-folder 256-bit AES-KW key, and neither is stored in plaintext on the server.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Privacy & security</summary>
+      <summary>Priwatnosć a wěstota</summary>
       <dl>
-        <dt>Data hosting</dt>
+        <dt>Hosting datow</dt>
         <dd>All of your Thundermail data, including messages, calendars, contacts, Appointment bookings, and Send files, is stored on infrastructure located in Germany (eu-central-1).</dd>
-        <dt>App passwords</dt>
+        <dt>Gronidła nałoženjow</dt>
         <dd>Managed from the account dashboard. OAuth2-capable clients use Thunderbird Accounts sign-in. Legacy clients share one replaceable app password, stored only as an Argon2 hash; replacing it invalidates every client using it, and plaintext cannot be recovered.</dd>
-        <dt>2-Factor Authentication</dt>
+        <dt>Dwójofaktorowa awtentifikacija</dt>
         <dd>Protect your account with authenticator-app TOTP (RFC 6238) and one-time recovery codes. SMS and email recovery are not supported.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Access & setup</summary>
+      <summary>Pśistup a konfiguracija</summary>
       <dl>
-        <dt>Thunderbird desktop</dt>
+        <dt>Thunderbird za desktop</dt>
         <dd>Beginning with Thunderbird 153 ESR, Account Hub provides one-click OAuth2 setup. The integration ships as a bundled system extension, so no separate add-on install is required; mail still uses IMAP and SMTP over TLS.</dd>
-        <dt>Mobile apps</dt>
+        <dt>Mobilne nałoženja</dt>
         <dd>Thunderbird for Android connects over IMAP and SMTP with TLS and OAuth2. JMAP support on Android is not yet shipped.</dd>
         <dt>Webmail</dt>
         <dd>Access webmail from the account dashboard using Thunderbird Accounts/OIDC; no client configuration or app password is required.</dd>
-        <dt>Third-party clients</dt>
+        <dt>Klienty tśeśich póbitowarjow</dt>
         <dd>Use IMAP on port 993 plus SMTP on port 465 over TLS, or JMAP Mail/Submission over HTTPS on port 443. OAuth2 is preferred; app passwords support legacy clients. POP is not offered.</dd>
-        <dt>Onboarding</dt>
+        <dt>Rozpokazanje</dt>
         <dd>The dashboard QR code imports TLS, OAuth2, server, username, and identity settings into Thunderbird for Android; it embeds no password or token. Thunderbird 153+ uses Account Hub for one-click desktop setup; custom-domain DNS remains guided and manual.</dd>
       </dl>
     </details>
@@ -371,9 +371,9 @@
     <div class="additional-tbpro-links">
       <a href="https://status.tb.pro/">Status</a>
       <span>|</span>
-      <a href="https://support.tb.pro/">Need help? Visit Support</a>
+      <a href="https://support.tb.pro/">Trjebaśo pomoc? Woglědajśo se k Pomocy</a>
       <span>|</span>
-      <a href="https://ideas.tb.pro">Ideas?</a>
+      <a href="https://ideas.tb.pro">Ideje?</a>
     </div>
   </div>
 
@@ -441,7 +441,7 @@
   </select>
     </div>
     <details>
-      <summary>Page language: Dolnoserbšćina</summary>
+      <summary>Rěc boka: Dolnoserbšćina</summary>
       <ul>
         
         <li><a href="/ast/technical/" lang="ast"
