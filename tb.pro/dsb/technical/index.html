@@ -190,7 +190,7 @@
       <dl>
         <dt>Swójske domeny</dt>
         <dd>Bring up to three domains. Setup is guided, but DNS remains customer-managed: activation requires MX plus three hosted-DKIM CNAMEs; the wizard also supplies SPF, DMARC, service-discovery SRV, MTA-STS, and TLS-RPT records.</dd>
-        <dt>Aliases</dt>
+        <dt>Aliase</dt>
         <dd>Aliases are additional delivery addresses on the same mailbox, not separate accounts. A matching @tb.pro address is provisioned automatically with your primary @thundermail.com address; custom-domain addresses are managed separately.</dd>
         <dt>Catch-all aliases and + addressing</dt>
         <dd>Create one catch-all per verified custom domain to receive mail for otherwise undefined local parts. Catch-all is not available on the shared @thundermail.com or @tb.pro domains.</dd>
@@ -200,21 +200,21 @@
     <details class="spec-group">
       <summary>Appointment</summary>
       <dl>
-        <dt>External calendar connection</dt>
+        <dt>Eksterny kalenderowy zwisk</dt>
         <dd>Connect a CalDAV account via one-click "Connect with Thundermail" button or by server URL and credentials. Appointment performs service discovery, reads busy time, and writes confirmed bookings back to the source calendar; it is scheduling integration, not full calendar replication.</dd>
-        <dt>Availability rules</dt>
+        <dt>Pšawidła k-dispoziciji-měśa</dt>
         <dd>Recurring weekly rules support multiple time ranges per weekday and a selected time zone. One-off date overrides and blackout dates are not currently supported.</dd>
-        <dt>Booking window</dt>
+        <dt>Wokno zaknigłowanja</dt>
         <dd>Choose immediate, 12-hour, or 1-5-day minimum notice and a 1-4-week booking horizon. Bounds use elapsed clock time, not business-day calculations.</dd>
-        <dt>Meeting duration</dt>
+        <dt>Traśe zmakanja</dt>
         <dd>Each schedule uses one fixed duration: 15, 30, 45, 60, 75, or 90 minutes. Slots are generated back-to-back after conflict filtering.</dd>
-        <dt>Unified view</dt>
+        <dt>Zjadnośony naglěd</dt>
         <dd>The week view overlays connected-calendar events, pending booking requests, and computed free slots. Manage your scheduled bookings without accidentally editing your calendar items.</dd>
-        <dt>Booking management</dt>
+        <dt>Zastojanje zaknigłowanja</dt>
         <dd>Owners can approve or decline requests, enable automatic confirmation, and cancel bookings. Rescheduling and modification are not yet supported.</dd>
-        <dt>Booking link</dt>
+        <dt>Wótkaz zaknigłowanja</dt>
         <dd>Public booking pages require no visitor account and use a customizable, rotatable apt.mt slug; rotating it invalidates the previous URL.</dd>
-        <dt>Video meetings</dt>
+        <dt>Wideokonference</dt>
         <dd>Zoom connects through OAuth; each confirmed booking can create a distinct Zoom meeting and join URL. A static meeting URL is also supported.</dd>
       </dl>
     </details>
