@@ -201,18 +201,18 @@
       <summary>Tikšanās</summary>
       <dl>
         <dt>Ārējā kalendāra savienojums</dt>
-        <dd>Savienojies ar CalDAV kontu ar viena klikšķa pogu “Savienot ar Thundermail” vai ar servera URL un pieteikšanās datiem. Apmeklējumu rīks veic pakalpojumu atklāšanu, nolasa aizņemto laiku un ieraksta apstiprinātās aizņemšanas atpakaļ avota kalendārā. Tā ir plānošanas iekļaušana, nevis pilnīga kalendāra atdarināšana.</dd>
+        <dd>Savienojies ar CalDAV kontu ar viena klikšķa pogu “Savienot ar Thundermail” vai ar servera URL un pieteikšanās datiem. Appointment veic pakalpojumu atklāšanu, nolasa aizņemto laiku un ieraksta apstiprinātās aizņemšanas atpakaļ avota kalendārā. Tā ir plānošanas iekļaušana, nevis pilnīga kalendāra atdarināšana.</dd>
         <dt>Pieejamības noteikumi</dt>
         <dd>Atkārtotas iknedēļas kārtulas atbalsta vairākus laika diapazonus katrai nedēļas dienai un atlasītajai laika joslai. Vienreizēju datumu ignorēšana un izslēgšanas datumi pašlaik netiek atbalstīti.</dd>
-        <dt>Rezervēšanas logs</dt>
+        <dt>Aizņemšanas logs</dt>
         <dd>Izvēlieties tūlītēju, 12 stundu vai 1–5 dienu minimālo paziņojumu un 1–4 nedēļu rezervācijas horizontu. Robežas izmanto pagājušo pulksteņa laiku, nevis darba dienu aprēķinus.</dd>
         <dt>Sapulces ilgums</dt>
         <dd>Katrā grafikā tiek izmantots viens fiksēts ilgums: 15, 30, 45, 60, 75 vai 90 minūtes. Laika nišas tiek ģenerētas vienu pēc otras pēc konfliktu filtrēšanas.</dd>
         <dt>Vienots skats</dt>
         <dd>Nedēļas skatā ir redzami saistītā kalendāra notikumi, neapstiprinātie aizņemšanas pieprasījumi un aprēķinātās brīvās vietas. Pārvaldi paredzētās aizņemšanas bez nejaušas kalendāra vienumu labošanas!</dd>
-        <dt>Rezervāciju pārvaldība</dt>
+        <dt>Aizņemšanu pārvaldība</dt>
         <dd>Īpašnieki var apstiprināt vai noraidīt pieprasījumus, iespējot automātisku apstiprināšanu un atcelt rezervācijas. Pārplānošana un modificēšana vēl netiek atbalstīta.</dd>
-        <dt>Rezervācijas saite</dt>
+        <dt>Aizņemšanas saite</dt>
         <dd>Publiskām rezervēšanas lapām nav nepieciešams apmeklētāja konts, un tajās tiek izmantota pielāgojama, rotējama apt.mt saite; tās pagriešana padara iepriekšējo URL nederīgu.</dd>
         <dt>Video sapulces</dt>
         <dd>Zoom izveido savienojumu, izmantojot OAuth; katra apstiprināta rezervācija var izveidot atsevišķu Zoom sapulci un pievienošanās URL. Tiek atbalstīts arī statisks sapulces URL.</dd>
@@ -233,7 +233,7 @@
       <summary>Pakalpojumu komplekti</summary>
       <dl>
         <dt>Tikšanās</dt>
-        <dd>Tikšanās ir iekļauta abonementā, nodrošinot pieejamības koplietošanu un pašapkalpošanās plānošanu, lai samazinātu rezervāciju koordinēšanu pa epastu.</dd>
+        <dd>Appointment ir iekļauts abonementā, nodrošinot pieejamības kopīgošanu un pašapkalpošanās plānošanu, lai samazinātu aizņemšanas saskaņošanu e-pastā.</dd>
         <dt>Sūtīt</dt>
         <dd>Pilnībā šifrētai failu koplietošanai ir iekļauta sūtīšana. Pirms augšupielādes katrs fails tiek šifrēts ar unikālu 256 bitu AES-GCM atslēgu; šī atslēga ir ietverta katrai mapei paredzētā 256 bitu AES-KW atslēgā, un neviena no tām netiek saglabāta serverī vienkāršā tekstā.</dd>
       </dl>
@@ -243,11 +243,11 @@
       <summary>Privātums un drošība</summary>
       <dl>
         <dt>Datu glabāšana</dt>
-        <dd>Visi jūsu Thundermail dati, tostarp ziņojumi, kalendāri, kontaktpersonas, tikšanās pieraksti un nosūtītie faili, tiek glabāti infrastruktūrā, kas atrodas Vācijā (eu-central-1).</dd>
+        <dd>Visi Tavi Thundermail dati, tostarp ziņojumi, kalendāri, kontaktpersonas, Appointment aizņemšānas un Send datnes, tiek glabāti infrastruktūrā, kas atrodas Vācijā (eu-central-1).</dd>
         <dt>Lietotņu paroles</dt>
         <dd>Pārvaldīts no konta informācijas paneļa. OAuth2 atbalstoši klienti izmanto Thunderbird kontu pieteikšanos. Mantotie klienti koplieto vienu nomaināmu lietotnes paroli, kas tiek glabāta tikai kā Argon2 jaucējkoda; tās aizstāšana padara nederīgus visus klientus, kas to izmanto, un vienkāršu tekstu nevar atgūt.</dd>
         <dt>2-pakāpju autentifikācija</dt>
-        <dd>Aizsargājiet savu kontu ar autentifikācijas lietotnes TOTP (RFC 6238) un vienreizējiem atkopšanas kodiem. SMS un epasta atkopšana netiek atbalstīta.</dd>
+        <dd>Aizsargā savu kontu ar autentificēšanas lietotnes TOTP (RFC 6238) un vienreizējiem atkopes kodiem! Atkope SMS un e-pastā netiek atbalstīta.</dd>
       </dl>
     </details>
 
@@ -259,7 +259,7 @@
         <dt>Lietotnes mobilajām ierīcēm</dt>
         <dd>Thunderbird Android versija savienojumam izmanto IMAP un SMTP ar TLS un OAuth2. JMAP atbalsts Android versijā vēl nav ieviests.</dd>
         <dt>Tīmekļa pasts</dt>
-        <dd>Piekļūstiet tīmekļa epastam no konta informācijas paneļa, izmantojot Thunderbird kontus/OIDC; nav nepieciešama klienta konfigurācija vai lietotnes parole.</dd>
+        <dd>Piekļūsti tīmekļa pastam no konta informācijas paneļa ar Thunderbird Accounts/OIDC. Nav nepieciešama klienta konfigurēšana vai lietotnes parole.</dd>
         <dt>Trešo pušu klienti</dt>
         <dd>Izmantojiet IMAP 993. portā un SMTP 465. portā, izmantojot TLS, vai JMAP Mail/Submission, izmantojot HTTPS 443. portā. Priekšroka tiek dota OAuth2; lietotņu paroles atbalsta mantotos klientus. POP netiek piedāvāts.</dd>
         <dt>Ievadapmācība</dt>
@@ -558,7 +558,7 @@
   <div class="moz-nav-links">
     
 <a href="/en-US/privacy">Privātuma pamatnostādnes</a>
-<a href="/en-US/terms">Juridiskā informācija</a>
+<a href="/en-US/terms">Juridiskie teksti</a>
 <a href="https://www.mozilla.org/en-US/about/legal/report-infringement/">Nosūtīt DMCA paziņojumu</a>
 <a href="https://www.mozilla.org/about/legal/fraud-report/">Ziņot par krāpšanu</a>
 <a href="https://www.mozilla.org/about/governance/policies/participation/">Līdzdalības vadlīnijas</a>
@@ -566,10 +566,10 @@
   </div>
   <div id="tb-legal">
     <p>Thunderbird Technologies Corporation.
-  Ar lepnumu esam daļa no Mozilla saimes.
-  Daļa no šī satura ir ©1998–2026,
-  ko veidojuši individuāli autori. Saturs ir pieejams saskaņā
-  ar <a href="https://www.mozilla.org/foundation/licensing/website-content/" class="inline-link">Creative Commons licenci</a>.</p>
+      Ar lepnumu esam daļa no Mozilla saimes.
+      Daļa no šī satura ir no atsevišķiem līdzdalībniekiem ©1998–2026.
+      Saturs ir pieejams saskaņā ar
+      <a href="https://www.mozilla.org/foundation/licensing/website-content/" class="inline-link">Creative Commons licenci</a>.</p>
     <p>
       <a href="https://github.com/thunderbird/thunderbird-website">Līdzdarboties šajā vietnē</a>
     </p>
