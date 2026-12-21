@@ -1,0 +1,4 @@
+ErrorDocument 404 /en-US/404.html
+RewriteEngine On
+RewriteRule ^favicon.ico$ /media/img/thunderbird/favicon.ico
+RewriteRule ^(?:ach|an|as|az|bn|en-ZA|ff|gu-IN|hi-IN|kn|lij|ltg|mai|mk|ml|mr|my|ne-NP|oc|or|si|son|ta|te|ur|xh|zu)(?:/(.*))?$ /en-US/$1 [R=302,L]
