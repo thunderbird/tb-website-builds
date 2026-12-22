@@ -169,14 +169,14 @@
         <dt>Protokoli</dt>
         <dd>Atbalsta IMAP4rev1/rev2, izmantojot TLS, autentificētu SMTP iesniegšanu un JMAP for Mail (RFC 8621), izmantojot HTTPS. JMAP pakešapstrādes darbības un atbalsta push atjauninājumus, samazinot turp un atpakaļ savienojumus ar augstu latentumu.</dd>
         <dt>Iesūtnes modelis</dt>
-        <dd>Aizstājvārdi un pielāgotas domēna adreses ir saistītas ar vienu pastkasti, nevis atsevišķiem kontiem. Izmantojiet servera puses Sieve noteikumus vai klienta filtrus, lai kārtotu ziņojumus pēc saņēmēja adreses.</dd>
+        <dd>Aizstājvārdi un pielāgotas domēna adreses ir kartētas ar vienu pastkasti, nevis atsevišķiem kontiem. Jāizmanto servera puses Sieve noteikumi vai klienta atsijātāji, lai kārtotu ziņojumus pēc saņēmēja adreses.</dd>
         <dt>Surogātpasta noteikšana</dt>
         <dd>Darbojas ar Stalwart; klasificē ienākošo pastu servera pusē, izmantojot noteikumus, reputācijas signālus un statistisko analīzi. Thundermail pielāgo vērtēšanu, lai samazinātu kļūdaini pozitīvu rezultātu skaitu.</dd>
         <dt>Tīmekļa pasts</dt>
         <dd>Atvērtā koda (MPL 2.0) JMAP tīmekļa klients ar pārlūkprogrammas lokālo SQLite kešatmiņu, ko nodrošina IndexedDB. Agrīnā alfa versija kļuva pieejama 2026. gada jūlijā.</dd>
         <dt>SMTP pasta retranslācija</dt>
         <dd>Autentificēta SMTP iesniegšana ir pieejama 465. portā ar netiešu TLS un 587. portā ar STARTTLS. Lietotņu paroles ļauj klientiem, ierīcēm un pakalpojumiem sūtīt ziņojumus, neizmantojot galvenā konta paroli.</dd>
-        <dt>Servera puses filtrēšana</dt>
+        <dt>Servera puses atsijāšana</dt>
         <dd>Atbalsta ManageSieve (RFC 5804) servera puses Sieve skriptu augšupielādi un aktivizēšanu no saderīga klienta. Noteikumi tiek izpildīti piegādes laikā, pat ja jūsu pasta klienti ir bezsaistē.</dd>
         <dt>Neierobežots kalendāru skaits</dt>
         <dd>Nav plāna līmeņa ierobežojumu kalendāru skaitam. Sinhronizējiet, izmantojot CalDAV (RFC 4791) vai JMAP kalendāriem, kuru notikumu modelis ir JSCalendar; JMAP kalendāra paplašinājums pašlaik ir IETF interneta melnraksts.</dd>
@@ -207,7 +207,7 @@
         <dt>Aizņemšanas logs</dt>
         <dd>Izvēlieties tūlītēju, 12 stundu vai 1–5 dienu minimālo paziņojumu un 1–4 nedēļu rezervācijas horizontu. Robežas izmanto pagājušo pulksteņa laiku, nevis darba dienu aprēķinus.</dd>
         <dt>Sapulces ilgums</dt>
-        <dd>Katrā grafikā tiek izmantots viens fiksēts ilgums: 15, 30, 45, 60, 75 vai 90 minūtes. Laika nišas tiek ģenerētas vienu pēc otras pēc konfliktu filtrēšanas.</dd>
+        <dd>Katrā grafikā tiek izmantots viens noteikts ilgums: 15, 30, 45, 60, 75 vai 90 minūtes. Laika vietas tiek izveidotas viena pēc otras pēc nesaderību atsijāšanas.</dd>
         <dt>Vienots skats</dt>
         <dd>Nedēļas skatā ir redzami saistītā kalendāra notikumi, neapstiprinātie aizņemšanas pieprasījumi un aprēķinātās brīvās vietas. Pārvaldi paredzētās aizņemšanas bez nejaušas kalendāra vienumu labošanas!</dd>
         <dt>Aizņemšanu pārvaldība</dt>
