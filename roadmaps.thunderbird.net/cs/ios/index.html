@@ -984,8 +984,8 @@
 <h2><i class="ph ph-calendar-blank"></i>Naplánováno</h2>
 <ul>
 <li><strong>Podpora JMAP - Kompletní implementace</strong>Podpora protokolu JMAP jako jeden z prvních extra protokolů, které standardně dodáváme mimo IMAP. Aktuálně dáváme přednost IMAP, takže první verze pokrývá všechny uživatele pošty. Nyní je plánováno na rok 2027.</li>
-<li><strong>Databáze - Fáze 2</strong>Oddělte práci nad protokolem a frameworkem tak, abyste zajistili více funkcí databáze operací. První verze aplikace může být dodávána s použitím mezipaměti s minimální funkčností databáze.</li>
-<li><strong>Podpora šifrování e-mailů</strong>Počáteční podpora pro šifrované zprávy (OpenPGP a S/MIME s existujícími knihovnami). Toto bylo dříve součástí iniciativy Úplné čtení e-mailů a jejich psaní je naplánováno na rok 2027. Nejprve se zaměřujeme na jádro aplikace: k šifrování je potřeba aplikace, která spolehlivě načítá e-maily pro čtení a psaní, a protože každý poskytovatel má standardy (IMAP/SMTP/MIME) trochu jinak, ujišťujeme se, že je pokrytý a spolehlivý každý případ, než na tom stavíme.</li>
+<li><strong>Databáze - Fáze 2</strong>Vyčleněno z práce na protokolu a frameworku, aby bylo možné nabídnout pokročilejší databázové operace. První verze aplikace může být vydána s mezipamětí v operační paměti a pouze základními databázovými funkcemi.</li>
+<li><strong>Podpora šifrování e-mailů</strong>Základní podpora šifrovaných zpráv (OpenPGP a S/MIME s využitím stávajících knihoven). Původně byla součástí iniciativy zaměřené na plnohodnotné psaní a čtení e-mailů, nyní je však plánována na rok 2027. Nejprve se soustředíme na základní fungování aplikace: šifrování vyžaduje aplikaci, která spolehlivě načítá e-maily pro čtení i psaní. Protože každý poskytovatel implementuje poštovní standardy (IMAP/SMTP/MIME) trochu jinak, chceme před dalším rozšiřováním zajistit spolehlivou podporu všech případů.</li>
 </ul>
 <h2><i class="ph ph-rocket-launch"></i>Vydáno</h2>
 <ul>
@@ -993,7 +993,7 @@
 <li><strong>Automatické konfigurace</strong>Přidání vyhledávání MX záznamů DNS do knihovny funkcí automatické konfigurace, přesunout vyhledávání SRV záznamů do knihovny funkcí automatické konfigurace a odstranit základní knihovnu Autodiscover<div class="date-badge">Září 2025</div></li>
 <li><strong>Postup vytvoření účtu</strong>Zajistit plně automatizované i ruční nastavení, včetně automatického zjišťování a OAuth.<div class="date-badge">Březen 2026</div></li>
 <li><strong>Vytvoření protokolu a frameworku pro verzi pro iOS</strong>Nejprve implementujeme protokol IMAP, protože se jedná o nejrozšířenější protokol, který se v současnosti používá. Práce na protokolu a základní struktuře jsme již dokončili.<div class="date-badge">Červen 2026</div></li>
-<li><strong>Podpora JMAP - Průzkum</strong>Úvodní průzkum protokolu JMAP je dokončen. Kompletní lešení bude hotovo jako součást kompletní implementace.<div class="date-badge">Září 2026</div></li>
+<li><strong>Podpora JMAP - Průzkum</strong>Úvodní analýza protokolu JMAP je dokončena. Veškerá potřebná infrastruktura bude vytvořena v rámci úplné implementace.<div class="date-badge">Září 2026</div></li>
 </ul>
   
 
