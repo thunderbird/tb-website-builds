@@ -985,7 +985,7 @@
 <ul>
 <li><strong>JMAP 支援 - 完整實作</strong>除了 IMAP 之外，JMAP 將是首批預設提供的額外通訊協定之一。目前我們還在優先處理 IMAP，讓第一個版本就能滿足所有使用者。計畫將於 2027 年完成。</li>
 <li><strong>資料庫 - 第 2 階段</strong>將資料庫操作從通訊協定與框架的開發工作中拆分出來，以提供更完整的功能。應用程式第一版可採用記憶體內快取，僅提供基本的資料庫功能。</li>
-<li><strong>支援電子郵件加密功能</strong>Initial support for encrypted messages (OpenPGP and S/MIME with existing libraries). This was previously part of the Full Email Writing and Reading Experience initiative and is now planned for 2027. We are focusing on the core app experience first: encryption needs an app that reliably loads emails for reading and writing, and because every provider implements the mail standards (IMAP/SMTP/MIME) a little differently, we are making sure every case is covered and reliable before building on top of it.</li>
+<li><strong>支援電子郵件加密功能</strong>初步支援加密郵件（透過現有程式庫支援 OpenPGP 與 S/MIME）。這項功能原先屬於「完整的電子郵件撰寫與閱讀體驗」計畫，目前預定於 2027 年推出。我們會優先完善應用程式的核心體驗：加密功能必須建立在能可靠載入郵件以供閱讀與撰寫的應用程式之上；此外，各家服務供應商實作郵件標準（IMAP/SMTP/MIME）的方式略有不同，因此在進一步開發加密功能前，我們會先確保各種情況都能獲得可靠支援。</li>
 </ul>
 <h2><i class="ph ph-rocket-launch"></i>已推出</h2>
 <ul>
@@ -993,7 +993,7 @@
 <li><strong>自動設定</strong>對自動設定功能的程式庫加入 DNS MX 查詢機制，並將 SRV 紀錄查詢移動進自動設定程式庫，並刪除自動探索的核心程式庫<div class="date-badge">2025 年 9 月</div></li>
 <li><strong>帳號註冊流程</strong>實作自動探索與 OAuth，以提供完整的帳號自動或手動設定流程。<div class="date-badge">2026 年 3 月</div></li>
 <li><strong>iOS Create 通訊協定、架構</strong>因為 IMAP 它是目前最普及的通訊協定，我們優先實作。我們已完成通訊協定相關工作與基本框架。<div class="date-badge">2026 年六月</div></li>
-<li><strong>探索 JMAP 支援</strong>Initial exploration of the JMAP protocol is complete. The full scaffolding will be done as part of the complete implementation.<div class="date-badge">2026 年 9 月</div></li>
+<li><strong>探索 JMAP 支援</strong>JMAP 通訊協定的初步研究已完成。完整架構將於全面實作時一併建置。<div class="date-badge">2026 年 9 月</div></li>
 </ul>
   
 
