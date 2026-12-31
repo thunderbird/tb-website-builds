@@ -174,19 +174,19 @@
         <dd>Com tecnologia Stalwart; classifica as mensagens recebidas no servidor através de regras, indicadores de reputação e análise estatística. O Thundermail ajusta a pontuação para reduzir os falsos positivos.</dd>
         <dt>Webmail</dt>
         <dd>Cliente Web JMAP de código aberto (MPL 2.0) com uma cache SQLite local no navegador baseada em IndexedDB. A primeira versão alfa ficou disponível em julho de 2026.</dd>
-        <dt>SMTP Mail Relay</dt>
-        <dd>Authenticated SMTP submission is available on port 465 with implicit TLS and port 587 with STARTTLS. App passwords let clients, devices, and services send without using the main account password.</dd>
-        <dt>Server-side Filtering</dt>
-        <dd>Supports ManageSieve (RFC 5804) for uploading and activating server-side Sieve scripts from a compatible client. Rules execute at delivery time, even while your mail clients are offline.</dd>
-        <dt>Unlimited calendars</dt>
-        <dd>No plan-level limit on calendar count. Synchronize via CalDAV (RFC 4791) or JMAP for Calendars, whose event model is JSCalendar; the JMAP calendar extension is currently an IETF Internet-Draft.</dd>
-        <dt>Unlimited contacts</dt>
-        <dd>No plan-level limit on contact count. Synchronize via CardDAV (RFC 6352) or JMAP for Contacts (RFC 9610), whose ContactCard objects use the JSContact format (RFC 9553).</dd>
+        <dt>Reencaminhamento de correio por SMTP</dt>
+        <dd>A submissão SMTP autenticada está disponível na porta 465 com TLS implícito e na porta 587 com STARTTLS. As palavras-passe da aplicação permitem que clientes, dispositivos e serviços enviem sem utilizar a palavra-passe da conta principal.</dd>
+        <dt>Filtragem do lado do servidor</dt>
+        <dd>Suporta o ManagerSieve (RFC 5804) para carregar e ativar scripts Sieve do lado do servidor a partir de um cliente compatível. As regras são executadas no momento da entrega, mesmo quando os seus clientes de e-mail estão offline.</dd>
+        <dt>Calendários ilimitados</dt>
+        <dd>Não existe um limite ao nível do plano para o número de calendários. Sincronize através do CalDAV (RFC 4791) ou do JMAP para Calendários, cujo modelo de eventos é o JSCalendar; a extensão JMAP para calendários é, atualmente, um rascunho Internet-Draft da IETF.</dd>
+        <dt>Contactos ilimitados</dt>
+        <dd>Não há limite de contactos ao nível do plano. Sincronize através do CardDAV (RFC 6352) ou do JMAP para Contactos (RFC 9610), cujos objetos ContactCard utilizam o formato JSContact (RFC 9553).</dd>
       </dl>
     </details>
 
     <details class="spec-group">
-      <summary>Addresses & domains</summary>
+      <summary>Endereços e domínios</summary>
       <dl>
         <dt>Custom domains</dt>
         <dd>Bring up to three domains. Setup is guided, but DNS remains customer-managed: activation requires MX plus three hosted-DKIM CNAMEs; the wizard also supplies SPF, DMARC, service-discovery SRV, MTA-STS, and TLS-RPT records.</dd>
