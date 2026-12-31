@@ -191,18 +191,18 @@
         <dt>Domínios personalizados</dt>
         <dd>Adicione até três domínios. A configuração é orientada, mas a gestão do DNS continua a cargo do cliente: a ativação requer um registo MX e três CNAME de DKIM alojado; o assistente também fornece registos SPF, DMARC, SRV para descoberta de serviços, MTA-STS e TLS-RPT.</dd>
         <dt>Pseudónimos</dt>
-        <dd>Aliases are additional delivery addresses on the same mailbox, not separate accounts. A matching @tb.pro address is provisioned automatically with your primary @thundermail.com address; custom-domain addresses are managed separately.</dd>
-        <dt>Catch-all aliases and + addressing</dt>
-        <dd>Create one catch-all per verified custom domain to receive mail for otherwise undefined local parts. Catch-all is not available on the shared @thundermail.com or @tb.pro domains.</dd>
+        <dd>Pseudónimos são endereços de entrega adicionais na mesma caixa de correio, e não contas separadas. Um endereço @tb.pro correspondente é aprovisionado automaticamente com o seu endereço @thundermail.com primário; os endereços de domínios personalizados são geridos separadamente.</dd>
+        <dt>Pseudónimos universais e endereçamento com +</dt>
+        <dd>Criar um endereço genérico por cada domínio personalizado verificado para receber mensagens destinadas a endereços locais que não estejam definidos. Esta funcionalidade não está disponível nos domínios partilhados @thundermail.com ou @tb.pro.</dd>
       </dl>
     </details>
 
     <details class="spec-group">
       <summary>Agendamento</summary>
       <dl>
-        <dt>External calendar connection</dt>
-        <dd>Connect a CalDAV account via one-click "Connect with Thundermail" button or by server URL and credentials. Appointment performs service discovery, reads busy time, and writes confirmed bookings back to the source calendar; it is scheduling integration, not full calendar replication.</dd>
-        <dt>Availability rules</dt>
+        <dt>Ligação a um calendário externo</dt>
+        <dd>Ligue uma conta CalDAV através do botão "Ligar ao Thundermail" com um só clique ou utilizando o URL e as credenciais do servidor. O Appointment deteta o serviço, consulta os períodos de indisponibilidade e regista as reservas confirmadas no calendário de origem; é uma integração de agendamento, não uma replicação integral do calendário.</dd>
+        <dt>Regras de disponibilidade</dt>
         <dd>Recurring weekly rules support multiple time ranges per weekday and a selected time zone. One-off date overrides and blackout dates are not currently supported.</dd>
         <dt>Booking window</dt>
         <dd>Choose immediate, 12-hour, or 1-5-day minimum notice and a 1-4-week booking horizon. Bounds use elapsed clock time, not business-day calculations.</dd>
